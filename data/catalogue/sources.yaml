@@ -689,3 +689,33 @@
   url: https://www.amcompute.com/gpu-server-values
   used_for: "Residual value of used 8-GPU servers, % of the price new, conservative bands: HGX H100 27-53% (2026), 11-42% (2027), 5-14% (2028), 2-6% (2029), 1-3% (2030); HGX B200 6-11% after 48 months"
   type: Market price index
+- id: S118
+  title: "NVIDIA AI hardware benchmarks: MLPerf Inference results"
+  publisher: NVIDIA
+  url: https://developer.nvidia.com/ai-hardware-benchmarks
+  used_for: "Llama 2 70B: 1,136,100 tok/s offline on a CoreWeave GB300 NVL72 (72 GPUs), 15,779 per GPU; 944,902 tok/s in the server scenario"
+  type: Vendor benchmark (MLPerf)
+- id: S119
+  title: "MLPerf v5.1: NVIDIA HGX B200 on Lambda"
+  publisher: Lambda
+  url: https://lambda.ai/blog/lambda-mlperf-inference-v5.1
+  used_for: "Llama 2 70B offline: 102,725 tok/s on 8x B200 (12,841 per GPU); v5.0 best 98,858"
+  type: MLPerf submission
+- id: S120
+  title: "NVIDIA B300 chip page"
+  publisher: SemiAnalysis InferenceX (2026)
+  url: https://inferencex.semianalysis.com/chips/b300
+  used_for: "B300: 1,200 W TDP, 1.9 kW all-in per chip, 8 TB/s memory bandwidth, 268 GB usable HBM3e; cost per chip-hour $2.26 (hyperscaler), $2.52 (neocloud)"
+  type: Benchmark and cost model
+- id: S121
+  title: "AI Server for NVIDIA HGX B300, Liquid Cooled (Supermicro SYS-422GS-NB3RT-LCC)"
+  publisher: Cisco / Supermicro (September 2026)
+  url: https://www.cisco.com/site/us/en/solutions/global-partners/supermicro/nvidia-hgx-b300-liquid-cooled-ds.html
+  used_for: "4U liquid-cooled HGX B300 8-GPU server; direct-to-chip cooling fits 8 GPUs in 4U instead of 8U air-cooled; up to 64 liquid-cooled GPUs per rack (Supermicro)"
+  type: Vendor datasheet
+- id: S122
+  title: "NVIDIA HGX B300 price, specs and lead times; B300 GPU rental price per hour in 2026"
+  publisher: GPU Smith; Telnyx
+  url: https://gpusmith.com/articles/en/nvidia-hgx-b300-price-specs
+  used_for: "HGX B300 baseboard, OEM server and DGX B300 prices from $420,000 to $714,000; on-demand rental $7.10 to $17.80 per GPU-hour (Telnyx, October 2026)"
+  type: Price guide

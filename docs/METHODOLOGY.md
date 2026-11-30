@@ -259,7 +259,7 @@ Why a range for the liquid multiplier: Turner & Townsend measured liquid-cooled 
 
 Country and regional values, and how to calibrate a specific site with the Schneider Electric calculators: Annex A.
 
-**Owned capacity comes in whole servers.** GPUs are sold in servers, not one by one: 8 GPUs per HGX server (H200, B200) and 72 per GB300 NVL72 rack. For owned capacity, GPUs are rounded up to whole servers first; IT load, facility power, racks, energy, utilisation and cost are then all calculated from the rounded number. Rented GPUs are counted one by one.
+**Owned capacity comes in whole servers.** GPUs are sold in servers, not one by one: 8 GPUs per HGX server (H200, B200, B300) and 72 per GB300 NVL72 rack. For owned capacity, GPUs are rounded up to whole servers first; IT load, facility power, racks, energy, utilisation and cost are then all calculated from the rounded number. Rented GPUs are counted one by one.
 
 **One government data centre for Confidential and Restricted data (default).** In a small country, Confidential (T3) and Restricted (T4) data would realistically share one secure site. When both tiers would otherwise be owned, the tool moves the Confidential work into the Restricted site: data can always move to a more secure tier. After the merge, the site is sized as one tier: pooling uses the number of applications on the site (e.g. 3 applications give D = 0.83), servers are rounded once for the combined load, there is one facility, and one 2-FTE staff minimum instead of two. The option can be switched off in Setup.
 
@@ -488,7 +488,8 @@ Non-LLM units are stated explicitly: OCR per page; face verification per verific
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | P1 | HGX H200 8-GPU, air-cooled | Air | 41 | 1.4 | 625 / 819 / 1,591 (measured) | 1,152 / 1,930 / 2,978 (measured) | 5,000 / 8,000 / 12,000 (derived, derated) | 2.6 | 40,000 | 4500 | yes |
 | P3 | HGX B200 8-GPU, air-cooled | Air | 60 | 2.0 | 1,051 / 1,461 / 4,852 (measured) | 2,352 / 3,981 / 5,994 (measured) | 8,000 / 12,000 / 18,000 (derived, derated) | 3.69 | 50,000 | 4500 | yes |
-| P2 | GB300 NVL72, liquid-cooled rack | Liquid | 130 | 2.1 | 3,404 / 5,667 / 8,552 (measured) | 3,000 / 5,000 / 7,800 (derived, derated) | 12,000 / 16,000 / 18,370 (derived, derated) | 4.92 | 65,000 | 4500 | no |
+| P2 | GB300 NVL72, liquid-cooled rack | Liquid | 130 | 2.1 | 3,404 / 5,667 / 8,552 (measured) | 2,890 / 4,893 / 7,366 (measured) | 12,000 / 16,000 / 18,370 (derived, derated) | 4.92 | 65,000 | 4500 | no |
+| P4 | HGX B300 8-GPU, liquid-cooled | Liquid | 122 | 1.9 | 1,051 / 1,461 / 4,852 (measured) | 2,352 / 3,981 / 5,994 (measured) | 8,000 / 12,000 / 18,000 (derived, derated) | 4.81 | 60,000 | 4500 | no |
 
 Throughput figures come from independent, open benchmarks run at a fixed **interactivity** (output speed seen by each user): about 90-95 tokens/s per user for the large reasoning model and about 75 for the medium model, from SemiAnalysis InferenceX [S44]; small-model figures from MLPerf Inference v5.1 [S45] or derived (marked). Power per GPU is implied by the benchmark's tokens per MW or taken from the vendor's system rating. Measured figures are used as they are; the production derating (0.6) applies only to derived figures (Section 8).
 
@@ -973,10 +974,18 @@ Evidence per profile:
 **P2 · GB300 NVL72, liquid-cooled rack**
 
 - *L*: DeepSeek R1: 3,404 / 5,667 / 8,552 tok/s per GPU at 130 / 94 / 57 tok/s per user (S44): 5.6-7.3x H200 at the same interactivity. NVIDIA's own comparison (6,000 vs 90, 65x) uses an operating point where H200 barely runs (S02).
-- *M*: Derived: B200 70B figures x ~1.3 for Blackwell Ultra; a dense 70B model gains little from the 72-GPU NVLink domain. Low confidence: derated. Lower than L is not an error: L is a mixture-of-experts model with ~37B active parameters per token, so on a 72-GPU NVLink rack it can generate faster than a dense 70B model (InferenceX: gpt-oss 120B reaches >40,000 tok/s per GPU on GB200) (S44).
+- *M*: B200 70B figures (S44) x 1.229, the measured MLPerf Llama 2 70B ratio per GPU (offline): GB300 NVL72 1,136,100 tok/s for 72 GPUs = 15,779 (S118) vs 8x B200 102,725 tok/s = 12,841 (MLPerf v5.1, S119). Treated as measured (v0.9.14; was a derated x1.3 estimate). Caveats: rack-scale result, short-sequence batch workload, rounds may differ. Lower than L is not an error: L is a mixture-of-experts model with ~37B active parameters per token, so on a 72-GPU NVLink rack it can generate faster than a dense 70B model (InferenceX: gpt-oss 120B reaches >40,000 tok/s per GPU on GB200) (S44).
 - *S*: MLPerf Inference v5.1 Llama 3.1 8B: 16,099 tok/s per GPU server, 18,370 offline (S45); low is an assumption. Derated (not at a fixed interactivity).
 - *power*: 2.1 kW per GPU, implied by NVIDIA's 2.8M tok/s per MW at 6,000 tok/s per GPU (S02). Confirmed: SemiAnalysis gives 2.12 kW all-in per GB300 chip at 1,400 W TDP (S92); HPE rates the 72-GPU rack at 132 kW nominal, 1.83 kW per GPU before networking and storage (S93).
 - *price*: Rental scaled from H200 by the SemiAnalysis ownership cost ratio, $2.31 vs $1.22 per chip-hour (S44); NVIDIA gives a similar 1.9x ratio (S02). Capex $65,000 per GPU, consistent with the Epoch GB300 chip price of $38-49k (S88) x a rack-scale server factor of ~1.35-1.5 (NVLink switches, Grace CPUs, liquid cooling). Low confidence: no public rack price.
+
+**P4 · HGX B300 8-GPU, liquid-cooled**
+
+- *L*: Measured B200 figures (S44), no gain credited: B300 has the same 8 TB/s memory bandwidth as B200; its extra FP4 compute and memory (288 GB) help large models and long contexts, which a conservative profile does not count.
+- *M*: Measured B200 figures (S44), no gain credited (dense 70B decoding is limited by memory bandwidth, unchanged from B200).
+- *S*: As B200. Low confidence: derated.
+- *power*: 1.9 kW per GPU all-in at 1,200 W TDP (SemiAnalysis InferenceX, S120). Direct-to-chip liquid cooling: 8 GPUs in 4U instead of 8U air-cooled (S121); 8 servers, 64 GPUs per rack, ~122 kW.
+- *price*: Capex $60,000 per GPU ($480,000 per 8-GPU server, with liquid cooling): HGX B300 OEM servers and DGX B300 range from $420,000 to $714,000 (S122). Rental scaled from GB300 by the SemiAnalysis cost per chip-hour, $2.26 vs $2.31 (S120, S44); market on-demand B300 prices are higher, $7.10 to $17.80 per GPU-hour (S122). Low confidence.
 
 
 ### Cross-checks against new sources (v0.9.7)
@@ -990,9 +999,19 @@ The hardware defaults were checked against chip prices from Epoch AI [S88], vend
 | GB300 capex per GPU | $65,000 | Epoch chip price $38-49k [S88] × rack-scale server factor ~1.35-1.5 | Consistent; Low confidence (no public rack price) |
 | GB300 power per GPU | 2.1 kW all-in | 2.12 kW all-in per chip at 1,400 W TDP [S92]; HPE rack 132 kW nominal for 72 GPUs, 1.83 kW per GPU before network and storage [S93] | Confirmed |
 | B200 power per GPU | 2.0 kW all-in | 1,000 W TDP per GPU [S94]; all-in is about 2x TDP, as for H200 (1.4 kW for 700 W) | Consistent |
+| GB300 vs B200 on a dense 70B model (v0.9.14) | was B200 × 1.3, derived and derated | MLPerf Llama 2 70B offline: GB300 NVL72 15,779 tok/s per GPU [S118] vs 8x B200 12,841 [S119]: 1.229x | Now measured: B200 InferenceX figures × 1.229, no derating. Rack-scale result on a short-sequence batch workload |
 | GB300 vs H200 throughput | 4.6-7.3x per GPU (large model) | InferenceX at fixed interactivity [S44]; MLPerf about 5x [S45] | Unchanged; vendor 65x rejected (below) |
 
 Server factor = server price per GPU ÷ chip price: it covers CPUs, memory, NVLink switches, network cards, chassis and margin.
+
+### Liquid cooling: what it changes (v0.9.14)
+
+Three profiles cover liquid cooling against the air-cooled HGX B200:
+
+- **HGX B300 8-GPU, liquid-cooled (P4)**: the realistic first step, bought in 8-GPU servers. 1.9 kW per GPU all-in [S120], $60,000 per GPU [S122], cooling overhead 18% lower (PUE), facility 8.5% dearer per MW. Throughput is taken as the measured B200 figures: B300 has the same memory bandwidth, so no gain is credited for dense models.
+- **GB300 NVL72 (P2)**: 72 GPUs per rack. 1.229 times B200 per GPU on a dense 70B model (measured, above) and about 4 times on large mixture-of-experts models [S44].
+
+Liquid cooling on its own saves energy, not money: energy is a small share of the cost of owning, and liquid-cooled servers cost more. On a copilot for 1 million civil servants (India, 10 years, own + colocation): B200 air $4.77M, B300 liquid $5.09M, GB300 rack $19.36M (one rack, mostly idle). For 20 million: $54.74M, $60.11M and $63.67M. For a research agent on a large model for 200,000 users the GB300 rack wins: $19.51M against $35.32M for B200, because one rack does the work of 30 servers. Liquid cooling pays where the workload uses the rack-scale interconnect, where power or space is scarce, or above the density air cooling can remove. "Automatic" allows liquid profiles only on a reliable grid above 1 MW of IT.
 
 ### Vendor claims versus independent benchmarks
 
@@ -1124,5 +1143,10 @@ For a mixed government portfolio the tool now gives a liquid-versus-air gap of r
 | <a id="src-s115"></a>S115 | NVIDIA AI Enterprise licensing guide: pricing | NVIDIA | Software licence $4,500 per GPU for 1 year ($18,000 for 5 years); a 5-year subscription is included with H100 PCIe/NVL and H200 NVL, not with HGX servers | https://docs.nvidia.com/ai-enterprise/planning-resource/licensing-guide/latest/pricing.html |
 | <a id="src-s116"></a>S116 | Studies on on-premises versus cloud and API costs: ESG for Dell (2025); Lenovo GenAI TCO 2026 edition; Pan et al., Cost-Benefit Analysis of On-Premise LLM Deployment (arXiv 2509.18101) | Enterprise Strategy Group; Lenovo; Carnegie Mellon University | Owning is found cheaper against GPT-4o / frontier APIs (up to 4.1x, ESG) and hyperscaler on-demand instances (break-even in about 4 months above 20% utilisation, Lenovo); break-even from months (small models) to 5 years (large models) against commercial APIs (Pan et al.) | https://arxiv.org/abs/2509.18101 |
 | <a id="src-s117"></a>S117 | GPU server values and residual value bands (Rack Report, October 2026; GPU residual value report, June 2026) | American Compute | Residual value of used 8-GPU servers, % of the price new, conservative bands: HGX H100 27-53% (2026), 11-42% (2027), 5-14% (2028), 2-6% (2029), 1-3% (2030); HGX B200 6-11% after 48 months | https://www.amcompute.com/gpu-server-values |
+| <a id="src-s118"></a>S118 | NVIDIA AI hardware benchmarks: MLPerf Inference results | NVIDIA | Llama 2 70B: 1,136,100 tok/s offline on a CoreWeave GB300 NVL72 (72 GPUs), 15,779 per GPU; 944,902 tok/s in the server scenario | https://developer.nvidia.com/ai-hardware-benchmarks |
+| <a id="src-s119"></a>S119 | MLPerf v5.1: NVIDIA HGX B200 on Lambda | Lambda | Llama 2 70B offline: 102,725 tok/s on 8x B200 (12,841 per GPU); v5.0 best 98,858 | https://lambda.ai/blog/lambda-mlperf-inference-v5.1 |
+| <a id="src-s120"></a>S120 | NVIDIA B300 chip page | SemiAnalysis InferenceX (2026) | B300: 1,200 W TDP, 1.9 kW all-in per chip, 8 TB/s memory bandwidth, 268 GB usable HBM3e; cost per chip-hour $2.26 (hyperscaler), $2.52 (neocloud) | https://inferencex.semianalysis.com/chips/b300 |
+| <a id="src-s121"></a>S121 | AI Server for NVIDIA HGX B300, Liquid Cooled (Supermicro SYS-422GS-NB3RT-LCC) | Cisco / Supermicro (September 2026) | 4U liquid-cooled HGX B300 8-GPU server; direct-to-chip cooling fits 8 GPUs in 4U instead of 8U air-cooled; up to 64 liquid-cooled GPUs per rack (Supermicro) | https://www.cisco.com/site/us/en/solutions/global-partners/supermicro/nvidia-hgx-b300-liquid-cooled-ds.html |
+| <a id="src-s122"></a>S122 | NVIDIA HGX B300 price, specs and lead times; B300 GPU rental price per hour in 2026 | GPU Smith; Telnyx | HGX B300 baseboard, OEM server and DGX B300 prices from $420,000 to $714,000; on-demand rental $7.10 to $17.80 per GPU-hour (Telnyx, October 2026) | https://gpusmith.com/articles/en/nvidia-hgx-b300-price-specs |
 
 Additional sanity-check tools (not used as sources): AI-DC calculator, Netray, GPUAdvisor.
