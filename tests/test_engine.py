@@ -893,3 +893,12 @@ def test_out_of_warranty_servers_retired_when_redundant():
         if f["retired"]:                                                  # only old servers, and only when redundant
             assert f["buy"] or f["capacity"] >= r["sizing"][y]["gpus"]
     assert any(f["retired"] for f in r["fleet"].values())
+
+
+def test_liquid_profiles_v0914():
+    hw = {h["id"]: h for h in CAT["hardware"]}
+    p4, p2, p3 = hw["P4"], hw["P2"], hw["P3"]
+    assert p4["cooling"] == "Liquid" and p4["gpus_per_server"] == 8 and not p4["weak_grid_ok"]
+    assert p4["tokens_per_s_per_gpu"]["M"] == p3["tokens_per_s_per_gpu"]["M"]          # no gain credited
+    assert "M" in p2["measured"]
+    assert p2["tokens_per_s_per_gpu"]["M"]["base"] == round(p3["tokens_per_s_per_gpu"]["M"]["base"] * 1.229)  # MLPerf ratio

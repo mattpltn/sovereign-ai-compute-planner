@@ -5,6 +5,13 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.14] - 2026-11-30
+### Added
+- Hardware profile P4, HGX B300 8-GPU, liquid-cooled: liquid cooling in 8-GPU steps, without the 72-GPU rack minimum. 1.9 kW per GPU (S120), $60,000 per GPU (S122), measured B200 throughput with no gain credited. Sources S118-S122.
+- Methodology: "Liquid cooling: what it changes", with costs for the three profiles at three scales.
+### Changed
+- GB300 NVL72 on dense 70B models (class M) is now measured: B200 figures x 1.229, the MLPerf Llama 2 70B per-GPU ratio (S118, S119). It was a derated estimate, which made GB300 look slower than B200 on the copilot.
+
 ## [0.9.13] - 2026-11-30
 ### Fixed
 - The note under "Servers installed by year" still said servers were "replaced after 5 years, and never sold". It now states the policy used (kept in service to the end of their life, or sold at auction) and whether it was chosen automatically. Same fix in the export README and the methodology table.

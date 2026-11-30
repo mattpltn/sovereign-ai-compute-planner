@@ -257,7 +257,7 @@ Why a range for the liquid multiplier: Turner & Townsend measured liquid-cooled 
 
 Country and regional values, and how to calibrate a specific site with the Schneider Electric calculators: Annex A.
 
-**Owned capacity comes in whole servers.** GPUs are sold in servers, not one by one: 8 GPUs per HGX server (H200, B200) and 72 per GB300 NVL72 rack. For owned capacity, GPUs are rounded up to whole servers first; IT load, facility power, racks, energy, utilisation and cost are then all calculated from the rounded number. Rented GPUs are counted one by one.
+**Owned capacity comes in whole servers.** GPUs are sold in servers, not one by one: 8 GPUs per HGX server (H200, B200, B300) and 72 per GB300 NVL72 rack. For owned capacity, GPUs are rounded up to whole servers first; IT load, facility power, racks, energy, utilisation and cost are then all calculated from the rounded number. Rented GPUs are counted one by one.
 
 **One government data centre for Confidential and Restricted data (default).** In a small country, Confidential (T3) and Restricted (T4) data would realistically share one secure site. When both tiers would otherwise be owned, the tool moves the Confidential work into the Restricted site: data can always move to a more secure tier. After the merge, the site is sized as one tier: pooling uses the number of applications on the site (e.g. 3 applications give D = 0.83), servers are rounded once for the combined load, there is one facility, and one 2-FTE staff minimum instead of two. The option can be switched off in Setup.
 
@@ -662,9 +662,19 @@ The hardware defaults were checked against chip prices from Epoch AI [S88], vend
 | GB300 capex per GPU | $65,000 | Epoch chip price $38-49k [S88] × rack-scale server factor ~1.35-1.5 | Consistent; Low confidence (no public rack price) |
 | GB300 power per GPU | 2.1 kW all-in | 2.12 kW all-in per chip at 1,400 W TDP [S92]; HPE rack 132 kW nominal for 72 GPUs, 1.83 kW per GPU before network and storage [S93] | Confirmed |
 | B200 power per GPU | 2.0 kW all-in | 1,000 W TDP per GPU [S94]; all-in is about 2x TDP, as for H200 (1.4 kW for 700 W) | Consistent |
+| GB300 vs B200 on a dense 70B model (v0.9.14) | was B200 × 1.3, derived and derated | MLPerf Llama 2 70B offline: GB300 NVL72 15,779 tok/s per GPU [S118] vs 8x B200 12,841 [S119]: 1.229x | Now measured: B200 InferenceX figures × 1.229, no derating. Rack-scale result on a short-sequence batch workload |
 | GB300 vs H200 throughput | 4.6-7.3x per GPU (large model) | InferenceX at fixed interactivity [S44]; MLPerf about 5x [S45] | Unchanged; vendor 65x rejected (below) |
 
 Server factor = server price per GPU ÷ chip price: it covers CPUs, memory, NVLink switches, network cards, chassis and margin.
+
+### Liquid cooling: what it changes (v0.9.14)
+
+Three profiles cover liquid cooling against the air-cooled HGX B200:
+
+- **HGX B300 8-GPU, liquid-cooled (P4)**: the realistic first step, bought in 8-GPU servers. 1.9 kW per GPU all-in [S120], $60,000 per GPU [S122], cooling overhead 18% lower (PUE), facility 8.5% dearer per MW. Throughput is taken as the measured B200 figures: B300 has the same memory bandwidth, so no gain is credited for dense models.
+- **GB300 NVL72 (P2)**: 72 GPUs per rack. 1.229 times B200 per GPU on a dense 70B model (measured, above) and about 4 times on large mixture-of-experts models [S44].
+
+Liquid cooling on its own saves energy, not money: energy is a small share of the cost of owning, and liquid-cooled servers cost more. On a copilot for 1 million civil servants (India, 10 years, own + colocation): B200 air $4.77M, B300 liquid $5.09M, GB300 rack $19.36M (one rack, mostly idle). For 20 million: $54.74M, $60.11M and $63.67M. For a research agent on a large model for 200,000 users the GB300 rack wins: $19.51M against $35.32M for B200, because one rack does the work of 30 servers. Liquid cooling pays where the workload uses the rack-scale interconnect, where power or space is scarce, or above the density air cooling can remove. "Automatic" allows liquid profiles only on a reliable grid above 1 MW of IT.
 
 ### Vendor claims versus independent benchmarks
 
