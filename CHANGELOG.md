@@ -14,6 +14,8 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 - Hyperscaler rental unit per hardware: 1 GPU for H100, 8 for H200 and B200, 72 for a GB300 rack (was 8 for all).
 - Rented GPUs never fewer than one copy of the largest model in use: 2 H100 for 70B, 8 H200 or B200 or 4 B300 for ~670B. Also at a neocloud, which could bill one GPU for a model that cannot fit on it.
 - Full calculation (ZIP) and assumptions show the rental hardware, unit and minimum.
+### Fixed
+- Eurostat tariff sync rejected (HTTP 400): the time filter is now the last 6 half-years, with simpler requests tried if a filter is refused, and the API's message is logged. Doing Business 2019 prices synced for 172 countries on 30 November (v0.9.20).
 
 ## [0.9.20] - 2026-11-30
 ### Added
