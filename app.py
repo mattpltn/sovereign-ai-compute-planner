@@ -273,7 +273,7 @@ setup_panel = ui.nav_panel(
                 "hyperscaler": "Hyperscaler (AWS / Azure)", "neocloud": "Specialised GPU cloud (neocloud)"},
                 selected=D["gpu_rental_reference"]["value"]),
             ui.input_radio_buttons("rent_mode", "GPU rental contract", {
-                "reserved": "Reserved all year (24/7)", "on_demand": "On demand, switched off when not needed"},
+                "reserved": "Reserved all year (24/7)", "on_demand": "On demand, scaled to the work (one unit kept running)"},
                 selected=D["gpu_rental_mode"]["value"]),
             ui.input_select("sw", "Serving software on owned GPUs", {
                 "nvidia": "NVIDIA AI Enterprise licence ($4,500 per GPU per year)",
@@ -454,7 +454,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.18 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.19 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -954,6 +954,16 @@ def server(input, output, session):
                     f"{D['facility_buffer']['value']:.0%} spare capacity.",
                     class_="hint")
 
+    def _rental_note(b):
+        r = b["pv_parts"].get("GPU-as-a-service", {})
+        if not r.get("rental"):
+            return ""
+        return (f'GPU rental, for comparison: {usd(r["rental"])} of GPU-hours, {usd(r.get("staff", 0))} staff, '
+                f'{usd(r.get("software", 0))} software licence, {usd(r.get("cloud_overhead", 0))} cloud overhead '
+                '(support plan, storage, network, egress)'
+                + (f', {usd(r["night_share_value"])} idle hours shared' if r.get("night_share_value") else "")
+                + f'; {usd(sum(r.values()))} in total.')
+
     @render.ui
     def owned_parts():
         if not apps.get():
@@ -975,6 +985,7 @@ def server(input, output, session):
         return ui.div(ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th(""), ui.tags.th("Own + colocation"),
                                                              ui.tags.th("Own + own data centre"))),
                                     ui.tags.tbody(*rows), class_="table table-sm"),
+                      ui.p(_rental_note(b), class_="hint"),
                       ui.p(f"The IT part alone (servers, network and security equipment, software, maintenance) is {usd(gpu)} in both. The difference "
                            "between the two is the colocation fee against building and maintaining a facility. "
                            + ("An existing facility is assumed: no build cost." if input.own_dc_existing() else ""),
@@ -1096,7 +1107,10 @@ def server(input, output, session):
                                         + (f' · negotiated discount {num(input.api_disc()):g}%' if num(input.api_disc()) else "")),
                 ("GPU rental", f'{"Hyperscaler" if b["rental_reference"] == "hyperscaler" else "Neocloud"}, '
                                + (f'reserved all year at ${b["gpu_hour"]:.2f} per GPU-hour' if b["rental_mode"] == "reserved"
-                                  else f'on demand at ${b["gpu_hour_on_demand"]:.2f} per GPU-hour, billed for the hours of work')),
+                                  else f'on demand at ${b["gpu_hour_on_demand"]:.2f} per GPU-hour, billed for the hours of work / '
+                                       f'{b["on_demand_utilisation"]:.0%} used, at least one unit running')
+                               + (f' · rented by whole {b["rental_unit_gpus"]}-GPU server' if b["rental_unit_gpus"] > 1 else " · rented by the GPU")
+                               + f' · plus staff, licence and {D["cloud_overhead_share"]["value"]:.0%} cloud overhead'),
                 ("Owned servers", ("after 5 years: " + ("sold at auction for " + f'{b["resale_share"]:.0%} of their price'
                                    if b["end_policy"] == "sell" else f'kept in service, {b["server_life"]} years in total')
                                    + (" (the cheaper option, chosen automatically)" if b.get("end_policy_auto") else ""))
@@ -1262,6 +1276,8 @@ def server(input, output, session):
                 ("api_commit_discount_pct", num(input.api_disc()) or 0, "Setup (S111)"),
                 ("gpu_rental_reference", b["rental_reference"], "Setup (S112, S113, S11)"),
                 ("gpu_rental_mode", b["rental_mode"], "Setup"),
+                ("rental_unit_gpus", b["rental_unit_gpus"], "hyperscalers rent whole servers"),
+                ("on_demand_utilisation_used", b["on_demand_utilisation"], "1 / (burst x SLA headroom), capped"),
                 ("gpu_hour_usd_reserved", b["gpu_hour"], ""), ("gpu_hour_usd_on_demand", b["gpu_hour_on_demand"], ""),
                 ("software_stack", input.sw(), "Setup (S115)"),
                 ("server_life_years", b["server_life"], "Setup (S114)"),

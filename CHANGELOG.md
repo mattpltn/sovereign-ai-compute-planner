@@ -5,6 +5,14 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.19] - 2026-11-30
+### Changed
+- GPU rental delivers the same tokens at the same service level as the API it is compared with. Hyperscalers rent whole 8-GPU servers (a GB300 as the rack), neoclouds single GPUs (S124). On demand keeps one unit running all year at the reserved price, and bills the hours above it at the on-demand price, divided by the utilisation autoscaling can reach: 1 / (burst x SLA headroom) for interactive applications, 0.45 for the staff copilot, capped at 0.6. It was the hours of work / 0.6, as if the fleet followed every minute of demand.
+- Hardware is chosen by the cost of owning; GPU rental is priced on the same GPUs.
+### Added
+- Operations costs for rented GPUs, also for GPUs the API option rents where no API exists: staff (1 FTE + 1 per 200 GPUs), the serving software licence (none with open source), and 10% cloud overhead (support plan, storage, network, egress; S123). Shown under "Where the money goes" and in the CSV export.
+- Sources S123 (AWS support pricing) and S124 (P6-B200 sizes, regions and price).
+
 ## [0.9.18] - 2026-11-30
 ### Changed
 - Owned servers kept in service: up to 10 years by default (was 8), the whole horizon, so a kept server is never replaced at end of life within the 10 years. Selling at auction after 5 years is still compared automatically.

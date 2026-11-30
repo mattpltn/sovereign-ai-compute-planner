@@ -93,6 +93,28 @@ def api_reference_prices(d, ref, market):
     return {c: {"input": t[c]["input"] * up, "output": t[c]["output"] * up} for c in ("S", "M", "L")}
 
 
+def _on_demand_utilisation(p, dem, nt, eff, cap):
+    """Share of billed on-demand GPU-hours that do work, weighted by each workload's GPU-hours (v0.9.19).
+
+    Autoscaling follows hourly demand, not bursts: in each hour the rented fleet is sized for the burst and SLA
+    headroom the application was sized for, so an interactive workload uses at most 1 / (burst x SLA headroom) of
+    it, capped at on_demand_utilisation. Batch work runs at the cap."""
+    meta = {a["id"]: a for a in p.apps}
+    w_sum = billed = 0.0
+    for r in dem:
+        a = meta.get(r["id"], {})
+        w = r["avg_eq_tps"] / eff[r["model_class"]]
+        w_sum += w
+        billed += w / min(cap, 1 / (a.get("burst", 1) * a.get("sla_headroom", 1)))
+    nmeta = {w["id"]: w for w in p.nontoken}
+    for x in nt:
+        w = x["gpu_hours_day"]
+        u = min(cap, 1 / nmeta.get(x["id"], {}).get("burst", 1)) if x["mode"] == "Interactive" else cap
+        w_sum += w
+        billed += w / u
+    return w_sum / billed if billed else cap
+
+
 def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     """Year-by-year cost of each option for the applications in `ids` (all if None), pooled together."""
     f0 = p.finance or {}
@@ -130,7 +152,12 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     rm = d["gpu_rental_multipliers"]["value"][rent_ref]
     rate = base_rate * (rm["reserved"] if not q.get("gpu_hour_usd") else 1.0)       # rented all year (and API fallback)
     rate_od = base_rate * (rm["on_demand"] if not q.get("gpu_hour_usd") else 1.0)   # rented only when needed
-    od_util = d["on_demand_utilisation"]["value"]
+    od_cap = d["on_demand_utilisation"]["value"]
+    # Smallest rentable unit: a hyperscaler rents whole servers (8-GPU HGX, 72-GPU rack), a neocloud single GPUs.
+    unit = d["gpu_rental_unit"]["value"][rent_ref]
+    inst = hw.get("gpus_per_server", 1) if unit == "server" else int(unit)
+    r_fte_min, r_gpus_fte = d["rental_fte_min"]["value"], d["rental_gpus_per_fte"]["value"]
+    cloud_oh = d["cloud_overhead_share"]["value"]
     software_gpu = 0.0 if pick("software_stack") == "open_source" else hw["software_per_gpu_year_usd"]
     end_policy = policy                                      # keep in service, or replace and sell at auction
     life = int(pick("server_life_years")) if end_policy == "keep" else R
@@ -167,10 +194,14 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
                 no_api_gpus += w["peak_gpus"] if w["mode"] == "Interactive" else w["gpu_hours_day"] / 24
         below = no_api_gpus < d["gpu_threshold"]["value"]      # tiny work runs on existing servers, as elsewhere
         sz[y]["api_units"] = api_nt
-        sz[y]["api_gpu_fallback"] = 0.0 if below else _roundup(no_api_gpus / (1 + cg) ** (y - 1)) * 8760 * rate
+        # Rented all year in whole rentable units, with the same staff, licence and cloud costs as GPU rental (v0.9.19).
+        fb = 0 if below or not no_api_gpus else _roundup(_roundup(no_api_gpus / (1 + cg) ** (y - 1)) / inst) * inst
+        sz[y]["api_gpu_fallback"] = fb * 8760 * rate * (1 + cloud_oh)
+        sz[y]["api_gpu_fallback_fixed"] = (fb * software_gpu + (r_fte_min + fb / r_gpus_fte) * fte_cost) if fb else 0.0
         sz[y]["api_nt"] = sz[y]["api_units"] + sz[y]["api_gpu_fallback"]
         sz[y]["busy_h"] = sz[y]["utilisation"] * sz[y]["gpus"] * 24
         sz[y]["below_threshold"] = bool(sz[y].get("below_threshold"))
+    od_util = _on_demand_utilisation(p, dem, nt, sz[yrs[0]]["eff_tps"], od_cap)
     disc = {y: 1 / (1 + r_) ** (y - 1) for y in yrs}
     price = {y: (1 - dec_hw) ** (y - 1) for y in yrs}          # GPU rental and server purchases
     price_api = {y: (1 - dec_api) ** (y - 1) for y in yrs}     # API tokens and per-unit API prices
@@ -179,7 +210,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     # at the same price per GPU. Sizing (sz[y]["gpus"]) is in year-1 GPUs.
     gain = {y: (1 + cg) ** (y - 1) for y in yrs}
     for y in yrs:
-        sz[y]["gpus_rented"] = _roundup(sz[y]["gpus"] / gain[y]) if sz[y]["gpus"] else 0
+        sz[y]["gpus_rented"] = _roundup(_roundup(sz[y]["gpus"] / gain[y]) / inst) * inst if sz[y]["gpus"] else 0
 
     # Owned fleet: whole servers bought when the pooled need exceeds the installed capacity; each cohort is
     # replaced after the refresh period if still needed, by newer servers that do more per GPU. Never sold.
@@ -220,19 +251,34 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     for y in yrs:
         s, f = sz[y], fleet[y]
         # API: tokens priced per million; non-LLM rented as cloud GPU-hours
-        yearly["API"][y] = (s["api_llm"] + s["api_units"]) * price_api[y] * api_disc + s["api_gpu_fallback"] * price[y]
-        # GPU-as-a-service: reserved = the GPUs needed this year, rented all year; on demand = only the GPU-hours
-        # of work, with autoscaling headroom (od_util), never more than renting all year.
+        yearly["API"][y] = (s["api_llm"] + s["api_units"]) * price_api[y] * api_disc + s["api_gpu_fallback"] * price[y] + s["api_gpu_fallback_fixed"]
+        # GPU-as-a-service delivers the same tokens at the same service level as the API (v0.9.19).
+        # Reserved: the GPUs for the peak, in whole rentable units, all year. On demand: the hours of work divided by
+        # the utilisation autoscaling can reach (bursts and SLA headroom are not followed), never less than one unit
+        # kept running (a loaded model answers the first request) and never more than renting the peak all year.
         work_h = s["busy_h"] * 365 / gain[y]                 # GPU-hours of work on GPUs of that year
         if rent_mode == "on_demand":
-            rent = min(s["gpus_rented"] * 8760, work_h / od_util) * rate_od
+            # The unit kept running all year is reserved (cheaper than on demand for 24/7 use); hours above it are
+            # on demand. Never more than reserving the peak all year.
+            floor_h = inst * 8760 if s["gpus_rented"] else 0.0
+            hrs = min(s["gpus_rented"] * 8760, max(floor_h, work_h / od_util)) if s["gpus_rented"] else 0.0
+            rent = min(s["gpus_rented"] * 8760 * rate, floor_h * rate + (hrs - floor_h) * rate_od)
             idle_rent = 0.0
         else:
-            rent = s["gpus_rented"] * 8760 * rate
-            idle_rent = max(0.0, s["gpus_rented"] * 8760 - work_h)
+            hrs = s["gpus_rented"] * 8760
+            rent = hrs * rate
+            idle_rent = max(0.0, hrs - work_h)
         night_rent = share_night * idle_rent
-        yearly["GPU-as-a-service"][y] = (rent - night_rent * night_rate) * price[y]
-        s["gpu_hours_billed"] = rent / (rate_od if rent_mode == "on_demand" else rate) if rent else 0.0
+        avg_rented = hrs / 8760                              # GPUs rented on average over the year
+        rparts = dict(rental=rent * price[y], night_share_value=-night_rent * night_rate * price[y],
+                      staff=(r_fte_min + avg_rented / r_gpus_fte) * fte_cost if hrs else 0.0,
+                      software=avg_rented * software_gpu)
+        rparts["cloud_overhead"] = cloud_oh * rparts["rental"]
+        if not rparts["night_share_value"]:
+            rparts.pop("night_share_value")
+        parts["GPU-as-a-service"][y] = rparts
+        yearly["GPU-as-a-service"][y] = sum(rparts.values())
+        s["gpu_hours_billed"], s["gpus_rented_avg"] = hrs, avg_rented
         g = f["gpus"]
         util = min(1.0, s["busy_h"] / (f["capacity"] * 24)) if g else 0.0   # busy share of installed capacity
         idle_h = (1 - util) * g * 8760                       # idle GPU-hours of the installed fleet
@@ -256,7 +302,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         yearly["Owned + colocation"][y] = sum(colo.values())
         yearly["Owned + own data centre"][y] = sum(own.values())
     pv = {o: sum(disc[y] * yearly[o][y] for y in yrs) for o in OPTIONS}
-    pv_parts = {o: {} for o in ("Owned + colocation", "Owned + own data centre")}
+    pv_parts = {o: {} for o in ("GPU-as-a-service", "Owned + colocation", "Owned + own data centre")}
     for o in pv_parts:
         for y in yrs:
             for kk, v in parts[o][y].items():
@@ -266,6 +312,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
                 colo=colo_price(dict(p.country, _quotes=q), d, scenario, peak_it_kw),
                 facility_capex=build, facility_maint_year=fac_maint, build_per_mw=per_mw, build_curve=bc,
                 gpu_hour=rate, gpu_hour_on_demand=rate_od, rental_reference=rent_ref, rental_mode=rent_mode,
+                rental_unit_gpus=inst, on_demand_utilisation=od_util,
                 api_reference=ref, api_prices_used=prices, server_life=max(life, R),
                 end_policy=end_policy, resale_share=resale, night_share=share_night, night_rate=night_rate,
                 capex_gpu=capex_gpu, first_year=first, compute_gain=cg, gain=gain,
@@ -273,7 +320,10 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
 
 
 def _hardware(p, catalogue, d, api_prices, meta, ids=None):
-    """Hardware with the lowest cost among the GPU options (rental and owned) for this set of applications.
+    """Hardware with the lowest cost of owning for this set of applications; GPU rental uses the same hardware.
+
+    v0.9.19: chosen by the owned options only. Rental and owning on the same GPUs compare like with like, and a
+    rental price on a cheaper GPU no longer changes which servers the owned options buy.
 
     The API option does not depend on the hardware, so it is left out of the choice (v0.9.11: when the API was the
     cheapest, every profile tied and the first one was kept)."""
@@ -286,7 +336,7 @@ def _hardware(p, catalogue, d, api_prices, meta, ids=None):
     best = None
     for h in candidate_hardware(p, hw_list, probe["it_kw"] / 1000, d):
         e = evaluate(p, d, h, api_prices, meta, "base", ids)
-        key = min(v for o, v in e["pv"].items() if o != "API")
+        key = min(v for o, v in e["pv"].items() if o.startswith("Owned"))
         if best is None or key < best[0]:
             best = (key, h)
     return best[1]
