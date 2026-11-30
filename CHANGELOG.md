@@ -5,6 +5,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.18] - 2026-11-30
+### Changed
+- Owned servers kept in service: up to 10 years by default (was 8), the whole horizon, so a kept server is never replaced at end of life within the 10 years. Selling at auction after 5 years is still compared automatically.
+
 ## [0.9.17] - 2026-11-30
 ### Changed
 - Servers chart: purchases that replace servers at the end of their life are marked ↻N, separate from additions (+N), and the note explains that a replacement is needed even when use is low, because the smallest unit is one server.
