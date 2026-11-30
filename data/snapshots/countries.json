@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "synced_at": "2026-11-25",
+  "synced_at": "2026-11-30",
   "log": [
    "population (SP.POP.TOTL): 262 countries",
    "internet_share (IT.NET.USER.ZS): 242 countries",
@@ -61,13 +61,13 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 108785,
+  "population": 106807,
   "internet_share": 0.9717,
   "rural_population": 41612,
   "merch_imports_usd": 1604000000,
@@ -78,7 +78,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -92,7 +92,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 43844111,
+  "population": 32792523,
   "internet_share": 0.1609499931,
   "outages_per_month": 11.5,
   "firms_with_outages_share": 0.4183390808,
@@ -111,7 +111,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -125,7 +125,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 39040039,
+  "population": 27160769,
   "internet_share": 0.4070479965,
   "outages_per_month": 4.7,
   "firms_with_outages_share": 0.6141448212,
@@ -144,7 +144,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -158,7 +158,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2349580,
+  "population": 2773767,
   "internet_share": 0.8586389923,
   "outages_per_month": 1.5,
   "firms_with_outages_share": 0.33159011839999997,
@@ -177,13 +177,13 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 82904,
+  "population": 73737,
   "internet_share": 0.9439759827,
   "rural_population": 9161,
   "merch_imports_usd": 2183000000,
@@ -194,7 +194,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -204,7 +204,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 11513149,
+  "population": 8059440,
   "internet_share": 1.0,
   "labour_force": 7602907,
   "unemployment_share": 0.02174,
@@ -219,7 +219,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2017",
@@ -233,7 +233,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 45851378,
+  "population": 43024071,
   "internet_share": 0.8966715228,
   "outages_per_month": 0.8,
   "firms_with_outages_share": 0.6510769653,
@@ -252,7 +252,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2020",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -266,7 +266,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3086700,
+  "population": 3013800,
   "internet_share": 0.8133930206,
   "outages_per_month": 2.5,
   "firms_with_outages_share": 0.5613683701,
@@ -285,13 +285,13 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 1990",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 46029,
+  "population": 53466,
   "internet_share": 0.0,
   "rural_population": 8970,
   "merch_imports_usd": 678000000,
@@ -302,7 +302,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -310,7 +310,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 94209,
+  "population": 88765,
   "internet_share": 0.7273040009,
   "outages_per_month": 2.8,
   "firms_with_outages_share": 0.9190149689,
@@ -323,7 +323,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -336,7 +336,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 27614411,
+  "population": 23475686,
   "internet_share": 0.9613140106,
   "firms_with_outages_share": 0.5660778809,
   "labour_force": 15125385,
@@ -354,7 +354,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -367,7 +367,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 9208163,
+  "population": 8546356,
   "internet_share": 0.9192573373,
   "firms_with_outages_share": 0.0952804184,
   "labour_force": 4753079,
@@ -385,7 +385,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -399,7 +399,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10246996,
+  "population": 9535079,
   "internet_share": 0.9080000181,
   "outages_per_month": 2.1,
   "firms_with_outages_share": 0.1025782299,
@@ -418,7 +418,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -432,7 +432,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 14390003,
+  "population": 10799785,
   "internet_share": 0.08595999718,
   "outages_per_month": 16.6,
   "firms_with_outages_share": 0.9388008881000001,
@@ -451,7 +451,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2020",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -465,7 +465,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 11941781,
+  "population": 11209057,
   "internet_share": 0.9577579144,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.2729482841,
@@ -484,7 +484,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -498,7 +498,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 14814460,
+  "population": 11030004,
   "internet_share": 0.3398379898,
   "outages_per_month": 28,
   "firms_with_outages_share": 0.8614924622,
@@ -517,7 +517,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -531,7 +531,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 24074580,
+  "population": 18229461,
   "internet_share": 0.2825270081,
   "outages_per_month": 9.8,
   "firms_with_outages_share": 0.9248812103,
@@ -550,7 +550,7 @@
   "region": "South Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2022",
@@ -564,7 +564,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 175686899,
+  "population": 157964929,
   "internet_share": 0.5342171316000001,
   "outages_per_month": 64.5,
   "firms_with_outages_share": 0.7135041046,
@@ -583,7 +583,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -597,7 +597,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 6433302,
+  "population": 7073572,
   "internet_share": 0.82438955,
   "outages_per_month": 0.8,
   "firms_with_outages_share": 0.2019131088,
@@ -616,7 +616,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -627,7 +627,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1600366,
+  "population": 1314562,
   "internet_share": 1.0,
   "firms_with_outages_share": 0.1521687126,
   "labour_force": 919501,
@@ -643,7 +643,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
@@ -655,7 +655,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 403033,
+  "population": 382298,
   "internet_share": 0.9247270203,
   "outages_per_month": 2.2,
   "firms_with_outages_share": 0.7499667358000001,
@@ -672,7 +672,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -686,7 +686,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3140095,
+  "population": 3564829,
   "internet_share": 0.8610091103,
   "outages_per_month": 1.3,
   "firms_with_outages_share": 0.14629148479999998,
@@ -705,7 +705,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2018",
@@ -717,7 +717,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 9085991,
+  "population": 9448515,
   "internet_share": 0.9426182128,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.2481485176,
@@ -734,7 +734,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -746,7 +746,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 422924,
+  "population": 348923,
   "internet_share": 0.8000582262,
   "outages_per_month": 2.5,
   "firms_with_outages_share": 0.7992089081,
@@ -763,13 +763,13 @@
   "region": "North America",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 64555,
+  "population": 63529,
   "internet_share": 0.9837,
   "rural_population": 0,
   "merch_imports_usd": 1245000000,
@@ -780,7 +780,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -794,7 +794,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 12581843,
+  "population": 10848888,
   "internet_share": 0.7970469666,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.3242686081,
@@ -813,7 +813,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -827,7 +827,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 212812405,
+  "population": 200085127,
   "internet_share": 0.8446347227,
   "outages_per_month": 1.6,
   "firms_with_outages_share": 0.5963993073,
@@ -846,7 +846,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -858,7 +858,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 282623,
+  "population": 278348,
   "internet_share": 0.7036470032,
   "outages_per_month": 1.1,
   "firms_with_outages_share": 0.6302742386,
@@ -875,7 +875,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -886,7 +886,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 466330,
+  "population": 416750,
   "internet_share": 0.9629828800999999,
   "firms_with_outages_share": 0.4442594528,
   "labour_force": 237763,
@@ -902,7 +902,7 @@
   "region": "South Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -916,7 +916,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 796682,
+  "population": 733139,
   "internet_share": 0.9127739716000001,
   "outages_per_month": 0.4,
   "firms_with_outages_share": 0.18569210049999998,
@@ -935,7 +935,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -949,7 +949,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2562122,
+  "population": 2172044,
   "internet_share": 0.5745950036,
   "outages_per_month": 4.1,
   "firms_with_outages_share": 0.6415776825,
@@ -968,7 +968,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2011",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -982,7 +982,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5513282,
+  "population": 4623182,
   "internet_share": 0.1378250027,
   "outages_per_month": 29,
   "firms_with_outages_share": 0.8927954865,
@@ -1001,7 +1001,7 @@
   "region": "North America",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1014,7 +1014,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 41651653,
+  "population": 35434066,
   "internet_share": 0.94353302,
   "firms_with_outages_share": 0.31433410640000004,
   "labour_force": 22846475,
@@ -1032,7 +1032,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1045,7 +1045,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 9092436,
+  "population": 8188649,
   "internet_share": 0.9732103854999999,
   "firms_with_outages_share": 0.1029571915,
   "labour_force": 5165662,
@@ -1063,14 +1063,14 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
    "agri_employment_share": "World Bank API SL.AGR.EMPL.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 168466,
+  "population": 162726,
   "labour_force": 81617,
   "unemployment_share": 0.061689999999999995,
   "agri_employment_share": 0.020609894726436997,
@@ -1082,7 +1082,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1096,7 +1096,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 19859921,
+  "population": 17864195,
   "internet_share": 0.95590243,
   "outages_per_month": 0.7,
   "firms_with_outages_share": 0.5283522034,
@@ -1115,7 +1115,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2012",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1129,7 +1129,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1406585000,
+  "population": 1371860000,
   "internet_share": 0.9159999999999999,
   "outages_per_month": 0.1,
   "firms_with_outages_share": 0.03657439232,
@@ -1148,7 +1148,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -1160,7 +1160,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 32711547,
+  "population": 24527395,
   "internet_share": 0.4143219902,
   "outages_per_month": 3.5,
   "firms_with_outages_share": 0.8034918213000001,
@@ -1177,7 +1177,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1191,7 +1191,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 29879337,
+  "population": 22059893,
   "internet_share": 0.4625880051,
   "outages_per_month": 7.6,
   "firms_with_outages_share": 0.9330515289,
@@ -1210,7 +1210,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1222,7 +1222,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 112832473,
+  "population": 78403242,
   "internet_share": 0.1967350006,
   "outages_per_month": 12.3,
   "firms_with_outages_share": 0.7736276245,
@@ -1239,7 +1239,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1253,7 +1253,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 6484437,
+  "population": 4975880,
   "internet_share": 0.4725159836,
   "outages_per_month": 21.5,
   "firms_with_outages_share": 0.7710931395999999,
@@ -1272,7 +1272,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -1286,7 +1286,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 53425635,
+  "population": 46565429,
   "internet_share": 0.7934543299000001,
   "outages_per_month": 0.8,
   "firms_with_outages_share": 0.3055766869,
@@ -1305,7 +1305,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1318,7 +1318,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 882847,
+  "population": 711503,
   "internet_share": 0.3251750183,
   "firms_with_outages_share": 0.9169716644,
   "labour_force": 310841,
@@ -1336,7 +1336,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1350,7 +1350,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 527326,
+  "population": 512326,
   "internet_share": 0.7473519896999999,
   "outages_per_month": 3.2,
   "firms_with_outages_share": 0.3956323624,
@@ -1369,7 +1369,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -1383,7 +1383,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5152950,
+  "population": 4767119,
   "internet_share": 0.8717019653,
   "outages_per_month": 1.3,
   "firms_with_outages_share": 0.5141728973,
@@ -1402,7 +1402,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -1412,7 +1412,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10937203,
+  "population": 11285775,
   "internet_share": 0.7047699738,
   "labour_force": 4855941,
   "unemployment_share": 0.01746,
@@ -1427,13 +1427,13 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 156263,
+  "population": 155909,
   "internet_share": 0.681272162511339,
   "rural_population": 13325,
   "merch_imports_usd": 2327000000,
@@ -1444,13 +1444,13 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 75844,
+  "population": 60160,
   "internet_share": 0.8106769325081611,
   "rural_population": 0,
   "merch_imports_usd": 2109000000,
@@ -1461,7 +1461,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1475,7 +1475,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1370754,
+  "population": 1201801,
   "internet_share": 0.8960099246,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.1350728035,
@@ -1494,7 +1494,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1508,7 +1508,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10886878,
+  "population": 10525347,
   "internet_share": 0.8768776013999999,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.38299976350000003,
@@ -1527,7 +1527,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1540,7 +1540,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 83491249,
+  "population": 80982500,
   "internet_share": 0.9349999579,
   "firms_with_outages_share": 0.058405089380000004,
   "labour_force": 43549178,
@@ -1558,7 +1558,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1572,7 +1572,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1184076,
+  "population": 1002717,
   "internet_share": 0.6529889679,
   "outages_per_month": 1.6,
   "firms_with_outages_share": 0.5658783721999999,
@@ -1591,7 +1591,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
@@ -1599,7 +1599,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 65871,
+  "population": 70373,
   "internet_share": 0.8204689788999999,
   "outages_per_month": 2.8,
   "firms_with_outages_share": 1.0,
@@ -1612,7 +1612,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1625,7 +1625,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 6009169,
+  "population": 5643475,
   "internet_share": 0.9976915157,
   "firms_with_outages_share": 0.313266716,
   "labour_force": 3294817,
@@ -1643,7 +1643,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1657,7 +1657,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 11520487,
+  "population": 10315528,
   "internet_share": 0.9100224459999999,
   "outages_per_month": 7.4,
   "firms_with_outages_share": 0.4014577103,
@@ -1676,7 +1676,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -1686,7 +1686,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 47435312,
+  "population": 39205031,
   "internet_share": 0.774178009,
   "labour_force": 13556625,
   "unemployment_share": 0.11632999999999999,
@@ -1701,7 +1701,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -1715,7 +1715,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 18289896,
+  "population": 16035124,
   "internet_share": 0.7717273115000001,
   "outages_per_month": 1.2,
   "firms_with_outages_share": 0.7481625366,
@@ -1734,7 +1734,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2020",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1748,7 +1748,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 118365995,
+  "population": 97528654,
   "internet_share": 0.7464839935,
   "outages_per_month": 0.8,
   "firms_with_outages_share": 0.3562733841,
@@ -1767,7 +1767,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2020",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2009",
@@ -1779,7 +1779,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3607003,
+  "population": 3095173,
   "internet_share": 0.1434939957,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.2054837227,
@@ -1796,7 +1796,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1809,7 +1809,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 49355143,
+  "population": 46460733,
   "internet_share": 0.957574516,
   "firms_with_outages_share": 0.1879100037,
   "labour_force": 24759183,
@@ -1827,7 +1827,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -1841,7 +1841,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1366475,
+  "population": 1314545,
   "internet_share": 0.9223796204,
   "outages_per_month": 0.1,
   "firms_with_outages_share": 0.2616258049,
@@ -1860,7 +1860,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1874,7 +1874,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 135472051,
+  "population": 101115610,
   "internet_share": 0.2194129944,
   "outages_per_month": 8.2,
   "firms_with_outages_share": 0.8586965942,
@@ -1893,7 +1893,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1906,7 +1906,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5646436,
+  "population": 5461512,
   "internet_share": 0.9372405196,
   "firms_with_outages_share": 0.37967956540000003,
   "labour_force": 2886946,
@@ -1924,7 +1924,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -1936,7 +1936,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 933154,
+  "population": 917585,
   "internet_share": 0.7470520019999999,
   "outages_per_month": 1.4,
   "firms_with_outages_share": 0.8488577271,
@@ -1953,7 +1953,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -1966,7 +1966,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 68720337,
+  "population": 66312067,
   "internet_share": 0.8865381638,
   "firms_with_outages_share": 0.3009887505,
   "labour_force": 31862995,
@@ -1984,13 +1984,13 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 54900,
+  "population": 48427,
   "internet_share": 0.975819589384468,
   "rural_population": 33136,
   "merch_imports_usd": 1666000000,
@@ -2001,7 +2001,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2009",
@@ -2010,7 +2010,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 113683,
+  "population": 108396,
   "internet_share": 0.3952360153,
   "outages_per_month": 4.8,
   "firms_with_outages_share": 0.8515315246999999,
@@ -2024,7 +2024,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -2038,7 +2038,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2593130,
+  "population": 1978399,
   "internet_share": 0.6872090149000001,
   "outages_per_month": 4.6,
   "firms_with_outages_share": 0.8709931183,
@@ -2057,7 +2057,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -2070,7 +2070,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 69487000,
+  "population": 64619000,
   "internet_share": 0.954720993,
   "firms_with_outages_share": 0.1428833008,
   "labour_force": 35409108,
@@ -2088,7 +2088,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2102,7 +2102,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3935766,
+  "population": 3719414,
   "internet_share": 0.8379855689,
   "outages_per_month": 2.2,
   "firms_with_outages_share": 0.4239107132,
@@ -2121,7 +2121,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2135,7 +2135,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 35064272,
+  "population": 28041592,
   "internet_share": 0.7217569733000001,
   "outages_per_month": 8.4,
   "firms_with_outages_share": 0.7376318358999999,
@@ -2154,13 +2154,13 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2016",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2016",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2016"
   },
-  "population": 40126,
+  "population": 32813,
   "internet_share": 0.9444447158181509,
   "rural_population": 0,
   "merch_imports_usd": 830000000,
@@ -2171,7 +2171,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -2185,7 +2185,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 15099727,
+  "population": 11472924,
   "internet_share": 0.3330469894,
   "outages_per_month": 4.5,
   "firms_with_outages_share": 0.9110287476000001,
@@ -2204,7 +2204,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2218,7 +2218,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2822093,
+  "population": 2164528,
   "internet_share": 0.4949430084,
   "outages_per_month": 21.1,
   "firms_with_outages_share": 0.8694114685,
@@ -2237,7 +2237,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2006",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -2251,7 +2251,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2249515,
+  "population": 1741122,
   "internet_share": 0.2977739906,
   "outages_per_month": 5.2,
   "firms_with_outages_share": 0.7217525482,
@@ -2270,7 +2270,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -2281,7 +2281,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1938431,
+  "population": 1399828,
   "internet_share": 0.6329930115,
   "firms_with_outages_share": 0.3332280731,
   "labour_force": 737977,
@@ -2297,7 +2297,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2311,7 +2311,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10413962,
+  "population": 10892413,
   "internet_share": 0.8626968886,
   "outages_per_month": 0.9,
   "firms_with_outages_share": 0.2125569153,
@@ -2330,7 +2330,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -2338,7 +2338,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 117303,
+  "population": 114132,
   "internet_share": 0.7016159821,
   "outages_per_month": 0.7,
   "firms_with_outages_share": 0.5969668578999999,
@@ -2351,13 +2351,13 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 56831,
+  "population": 56295,
   "internet_share": 0.694824617821988,
   "rural_population": 6494,
   "merch_imports_usd": 1022000000,
@@ -2368,7 +2368,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -2382,7 +2382,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 18687881,
+  "population": 15681725,
   "internet_share": 0.6022140121,
   "outages_per_month": 1.3,
   "firms_with_outages_share": 0.7073220062,
@@ -2401,7 +2401,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -2411,7 +2411,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 168999,
+  "population": 165486,
   "internet_share": 0.805054655600831,
   "labour_force": 78007,
   "unemployment_share": 0.055689999999999996,
@@ -2426,7 +2426,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
@@ -2438,7 +2438,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 835986,
+  "population": 754229,
   "internet_share": 0.8300080109,
   "outages_per_month": 8.5,
   "firms_with_outages_share": 0.8180511475,
@@ -2455,7 +2455,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -2466,7 +2466,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7498900,
+  "population": 7229500,
   "internet_share": 0.9575536970999999,
   "firms_with_outages_share": 0.039392087459999996,
   "labour_force": 3790314,
@@ -2482,7 +2482,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2016",
@@ -2496,7 +2496,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 11005850,
+  "population": 9063122,
   "internet_share": 0.5862269974000001,
   "outages_per_month": 2.4,
   "firms_with_outages_share": 0.6982650757000001,
@@ -2515,7 +2515,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2529,7 +2529,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3876200,
+  "population": 4201598,
   "internet_share": 0.8363240029000001,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.1765062904,
@@ -2548,7 +2548,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -2560,7 +2560,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 11906095,
+  "population": 10373235,
   "internet_share": 0.47861400600000004,
   "labour_force": 5268189,
   "unemployment_share": 0.14944000000000002,
@@ -2577,7 +2577,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2591,7 +2591,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 9514251,
+  "population": 9833038,
   "internet_share": 0.9377898628,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.2753034592,
@@ -2610,7 +2610,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -2624,7 +2624,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 285721236,
+  "population": 258877399,
   "internet_share": 0.7278075543999999,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.1269912815,
@@ -2643,10 +2643,10 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025"
   },
-  "population": 84118,
+  "population": 83892,
   "rural_population": 40262
  },
  "IND": {
@@ -2654,7 +2654,7 @@
   "region": "South Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -2668,7 +2668,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1463865525,
+  "population": 1312277191,
   "internet_share": 0.7,
   "outages_per_month": 13.8,
   "firms_with_outages_share": 0.1537491417,
@@ -2687,7 +2687,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -2700,7 +2700,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5484367,
+  "population": 4657740,
   "internet_share": 0.9718769836,
   "firms_with_outages_share": 0.3021655464,
   "labour_force": 2912741,
@@ -2718,7 +2718,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -2730,7 +2730,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 92417681,
+  "population": 81502045,
   "internet_share": 0.8534040070000001,
   "labour_force": 29521716,
   "unemployment_share": 0.08301,
@@ -2747,7 +2747,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2011",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2022",
@@ -2759,7 +2759,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 47020774,
+  "population": 36550059,
   "internet_share": 0.8147450256000001,
   "outages_per_month": 40.9,
   "firms_with_outages_share": 0.4134790039,
@@ -2776,7 +2776,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -2789,7 +2789,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 392404,
+  "population": 327386,
   "internet_share": 0.98209198,
   "firms_with_outages_share": 0.1837255669,
   "labour_force": 242507,
@@ -2807,7 +2807,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -2819,7 +2819,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10122800,
+  "population": 8215700,
   "internet_share": 0.8818242225,
   "outages_per_month": 0.1,
   "firms_with_outages_share": 0.08329169272999999,
@@ -2836,7 +2836,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -2850,7 +2850,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 58915656,
+  "population": 60320707,
   "internet_share": 0.892207202,
   "outages_per_month": 0,
   "firms_with_outages_share": 0.09594126701,
@@ -2869,7 +2869,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -2883,7 +2883,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2837077,
+  "population": 2793749,
   "internet_share": 0.9010870361000001,
   "outages_per_month": 2.5,
   "firms_with_outages_share": 0.8758823395,
@@ -2902,7 +2902,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -2916,7 +2916,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 11520684,
+  "population": 8791710,
   "internet_share": 0.9562244984999999,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.1422720337,
@@ -2935,7 +2935,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -2946,7 +2946,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 123366734,
+  "population": 127276000,
   "internet_share": 0.8554153081,
   "firms_with_outages_share": 0.10485398289999999,
   "labour_force": 69477012,
@@ -2962,7 +2962,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -2976,7 +2976,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 20843754,
+  "population": 17816285,
   "internet_share": 0.9339167254,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.32453647609999997,
@@ -2995,7 +2995,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3009,7 +3009,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 57532493,
+  "population": 46051440,
   "internet_share": 0.34976225130000005,
   "outages_per_month": 3.8,
   "firms_with_outages_share": 0.7461010742,
@@ -3028,7 +3028,7 @@
   "region": "Europe & Central Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3040,7 +3040,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7343064,
+  "population": 5905848,
   "internet_share": 0.920286026,
   "outages_per_month": 0.9,
   "firms_with_outages_share": 0.4538615036,
@@ -3057,7 +3057,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3071,7 +3071,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 17847982,
+  "population": 15396772,
   "internet_share": 0.6847530365,
   "outages_per_month": 1.4,
   "firms_with_outages_share": 0.42824741359999996,
@@ -3090,14 +3090,14 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 136488,
+  "population": 115326,
   "internet_share": 0.8944029999,
   "firms_with_outages_share": 0.8799652863,
   "rural_population": 49975,
@@ -3109,7 +3109,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
@@ -3117,7 +3117,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 46922,
+  "population": 47089,
   "internet_share": 0.7688400269,
   "outages_per_month": 4.2,
   "firms_with_outages_share": 0.9403080749999999,
@@ -3130,7 +3130,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -3141,7 +3141,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 51684564,
+  "population": 50746659,
   "internet_share": 0.9789563776999999,
   "firms_with_outages_share": 0.046734356879999994,
   "labour_force": 29865575,
@@ -3157,7 +3157,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -3168,7 +3168,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 4865298,
+  "population": 3665876,
   "internet_share": 1.0,
   "firms_with_outages_share": 0.03472869635,
   "labour_force": 2927890,
@@ -3184,7 +3184,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -3196,7 +3196,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7873046,
+  "population": 6703172,
   "internet_share": 0.6559269714,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.4146328354,
@@ -3213,7 +3213,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2019",
@@ -3227,7 +3227,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023"
   },
-  "population": 5849421,
+  "population": 6346990,
   "internet_share": 0.8063400269000001,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.044121861459999995,
@@ -3246,7 +3246,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3260,7 +3260,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5731206,
+  "population": 4564293,
   "internet_share": 0.32233600619999997,
   "outages_per_month": 4.5,
   "firms_with_outages_share": 0.6448472595,
@@ -3279,7 +3279,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -3289,7 +3289,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7458555,
+  "population": 6427252,
   "internet_share": 0.8195449829,
   "labour_force": 2616929,
   "unemployment_share": 0.18758,
@@ -3304,7 +3304,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3316,7 +3316,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 180149,
+  "population": 174138,
   "internet_share": 0.6820500183,
   "outages_per_month": 3,
   "firms_with_outages_share": 0.5021802521000001,
@@ -3333,11 +3333,11 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025"
   },
-  "population": 41024,
+  "population": 37248,
   "internet_share": 0.982641983,
   "rural_population": 35022
  },
@@ -3346,7 +3346,7 @@
   "region": "South Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2011",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3360,7 +3360,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 21756000,
+  "population": 20778000,
   "internet_share": 0.5459,
   "outages_per_month": 4.1,
   "firms_with_outages_share": 0.3812524033,
@@ -3379,7 +3379,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3393,7 +3393,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2363325,
+  "population": 2080089,
   "internet_share": 0.5179660034,
   "outages_per_month": 2.2,
   "firms_with_outages_share": 0.6455149841,
@@ -3412,7 +3412,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3426,7 +3426,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2888774,
+  "population": 2937253,
   "internet_share": 0.8916116293,
   "outages_per_month": 0.3,
   "firms_with_outages_share": 0.2727332497,
@@ -3445,7 +3445,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2020",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2020",
@@ -3459,7 +3459,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 686970,
+  "population": 556319,
   "internet_share": 0.9912902211,
   "outages_per_month": 0.1,
   "firms_with_outages_share": 0.22791467669999999,
@@ -3478,7 +3478,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -3492,7 +3492,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1847785,
+  "population": 1993782,
   "internet_share": 0.9270757011,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.199266243,
@@ -3511,7 +3511,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -3521,7 +3521,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 685900,
+  "population": 621700,
   "internet_share": 0.8982640076,
   "labour_force": 401572,
   "unemployment_share": 0.02347,
@@ -3536,12 +3536,12 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2021",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2021"
   },
-  "population": 24941,
+  "population": 37450,
   "rural_population": 0,
   "merch_imports_usd": 806000000,
   "merch_exports_usd": 139000000
@@ -3551,7 +3551,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3565,7 +3565,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 38430770,
+  "population": 34204780,
   "internet_share": 0.912,
   "outages_per_month": 0.3,
   "firms_with_outages_share": 0.10887113570000001,
@@ -3584,11 +3584,11 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025"
   },
-  "population": 38341,
+  "population": 36128,
   "internet_share": 0.9904489899,
   "rural_population": 0
  },
@@ -3597,7 +3597,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -3611,7 +3611,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2360527,
+  "population": 2857815,
   "internet_share": 0.7736879729999999,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.5093729401,
@@ -3630,7 +3630,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2022",
@@ -3644,7 +3644,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 32740678,
+  "population": 24764348,
   "internet_share": 0.18677900309999998,
   "outages_per_month": 6.7,
   "firms_with_outages_share": 0.5238755417000001,
@@ -3663,7 +3663,7 @@
   "region": "South Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -3676,7 +3676,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 529676,
+  "population": 413617,
   "internet_share": 0.8523999786,
   "firms_with_outages_share": 0.7149152374000001,
   "labour_force": 272320,
@@ -3694,7 +3694,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3708,7 +3708,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 131946900,
+  "population": 119784261,
   "internet_share": 0.8312233799000001,
   "outages_per_month": 1.6,
   "firms_with_outages_share": 0.2844305992,
@@ -3727,13 +3727,13 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 36282,
+  "population": 49796,
   "internet_share": 0.65915802,
   "rural_population": 7581,
   "merch_imports_usd": 111000000,
@@ -3744,7 +3744,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3756,7 +3756,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1820909,
+  "population": 1917557,
   "internet_share": 0.9309999999999999,
   "outages_per_month": 1.1,
   "firms_with_outages_share": 0.1866334343,
@@ -3773,7 +3773,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -3787,7 +3787,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 25198821,
+  "population": 18020267,
   "internet_share": 0.3680149841,
   "outages_per_month": 4.2,
   "firms_with_outages_share": 0.8710353087999999,
@@ -3806,7 +3806,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -3820,7 +3820,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 579704,
+  "population": 433481,
   "internet_share": 0.9386029816,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.5505377197,
@@ -3839,7 +3839,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2020",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2016",
@@ -3853,7 +3853,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 54850648,
+  "population": 50681634,
   "internet_share": 0.45447700500000004,
   "outages_per_month": 11,
   "firms_with_outages_share": 0.9491378021,
@@ -3872,7 +3872,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -3886,7 +3886,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 623129,
+  "population": 623744,
   "internet_share": 0.8888258428,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.5539978027,
@@ -3905,7 +3905,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3919,7 +3919,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3568978,
+  "population": 2963113,
   "internet_share": 0.8512349700999999,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.2717803383,
@@ -3938,13 +3938,13 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 1990",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 43541,
+  "population": 52178,
   "internet_share": 0.0,
   "rural_population": 3406,
   "merch_imports_usd": 512000000,
@@ -3955,7 +3955,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -3969,7 +3969,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 35631653,
+  "population": 25788475,
   "internet_share": 0.20527299880000002,
   "outages_per_month": 1.6,
   "firms_with_outages_share": 0.5878262328999999,
@@ -3988,7 +3988,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -4002,7 +4002,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5315065,
+  "population": 3848514,
   "internet_share": 0.4577939987,
   "outages_per_month": 5.3,
   "firms_with_outages_share": 0.8426553345000001,
@@ -4021,7 +4021,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4035,7 +4035,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1243741,
+  "population": 1261208,
   "internet_share": 0.7330793533000001,
   "outages_per_month": 1.2,
   "firms_with_outages_share": 0.4038035202,
@@ -4054,7 +4054,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -4068,7 +4068,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 22216120,
+  "population": 16621538,
   "internet_share": 0.1896159935,
   "outages_per_month": 6.7,
   "firms_with_outages_share": 0.8911867522999999,
@@ -4087,7 +4087,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -4099,7 +4099,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 35977838,
+  "population": 30696137,
   "internet_share": 0.980206059,
   "outages_per_month": 0.1,
   "firms_with_outages_share": 0.2231538391,
@@ -4116,7 +4116,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -4130,7 +4130,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3092816,
+  "population": 2312139,
   "internet_share": 0.6487460327,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.5367754364,
@@ -4149,7 +4149,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -4159,7 +4159,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 295333,
+  "population": 281224,
   "internet_share": 0.8200584080351859,
   "labour_force": 131488,
   "unemployment_share": 0.11173999999999999,
@@ -4174,7 +4174,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -4188,7 +4188,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 27917831,
+  "population": 19215909,
   "internet_share": 0.1555760002,
   "outages_per_month": 22,
   "firms_with_outages_share": 0.7511286925999999,
@@ -4207,7 +4207,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -4221,7 +4221,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 237527782,
+  "population": 185896915,
   "internet_share": 0.4121139908,
   "outages_per_month": 32.8,
   "firms_with_outages_share": 0.8249201202,
@@ -4240,7 +4240,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2016",
@@ -4254,7 +4254,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7007502,
+  "population": 6066492,
   "internet_share": 0.6139550018,
   "outages_per_month": 1.6,
   "firms_with_outages_share": 0.4994366074,
@@ -4273,7 +4273,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -4284,7 +4284,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 18087633,
+  "population": 16865008,
   "internet_share": 0.9700679778999999,
   "firms_with_outages_share": 0.2017000389,
   "labour_force": 10347056,
@@ -4300,7 +4300,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -4313,7 +4313,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5610870,
+  "population": 5137232,
   "internet_share": 0.99,
   "firms_with_outages_share": 0.3550731277,
   "labour_force": 3094897,
@@ -4331,7 +4331,7 @@
   "region": "South Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4345,7 +4345,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 29618118,
+  "population": 27672370,
   "internet_share": 0.4632189941,
   "outages_per_month": 8.7,
   "firms_with_outages_share": 0.7583725739,
@@ -4364,13 +4364,13 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 12025,
+  "population": 10742,
   "internet_share": 0.8301170349,
   "rural_population": 0,
   "merch_imports_usd": 67000000,
@@ -4381,7 +4381,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -4392,7 +4392,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5324700,
+  "population": 4516500,
   "internet_share": 0.9351930237,
   "firms_with_outages_share": 0.36023097989999997,
   "labour_force": 3076335,
@@ -4408,7 +4408,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -4418,7 +4418,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5494691,
+  "population": 4002439,
   "internet_share": 0.9525174678,
   "labour_force": 2843365,
   "unemployment_share": 0.03251,
@@ -4433,7 +4433,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2022",
@@ -4447,7 +4447,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 255219554,
+  "population": 214264647,
   "internet_share": 0.57253,
   "outages_per_month": 75.2,
   "firms_with_outages_share": 0.5067600250000001,
@@ -4466,7 +4466,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -4480,7 +4480,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 4571189,
+  "population": 3892101,
   "internet_share": 0.7277149962999999,
   "outages_per_month": 0.6,
   "firms_with_outages_share": 0.227487812,
@@ -4499,7 +4499,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4513,7 +4513,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 34576665,
+  "population": 30115826,
   "internet_share": 0.8195705992000001,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.33512283330000003,
@@ -4532,7 +4532,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4546,7 +4546,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 116786962,
+  "population": 103767130,
   "internet_share": 0.6726300914,
   "outages_per_month": 0.1,
   "firms_with_outages_share": 0.4393493652,
@@ -4565,13 +4565,13 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 17663,
+  "population": 17715,
   "internet_share": 0.8392549896,
   "rural_population": 3659,
   "merch_imports_usd": 162000000,
@@ -4582,7 +4582,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -4596,7 +4596,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10762817,
+  "population": 8523441,
   "internet_share": 0.1881159973,
   "outages_per_month": 41.9,
   "firms_with_outages_share": 0.4722895432,
@@ -4615,7 +4615,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -4629,7 +4629,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 36435861,
+  "population": 38011735,
   "internet_share": 0.8858496366999999,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.049570593829999995,
@@ -4648,7 +4648,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2022",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -4656,7 +4656,7 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3184835,
+  "population": 3585017,
   "internet_share": 0.8729178106000001,
   "labour_force": 1209307,
   "unemployment_share": 0.05991,
@@ -4669,7 +4669,7 @@
   "region": "East Asia & Pacific",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2004",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -4679,7 +4679,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 26571036,
+  "population": 25451262,
   "internet_share": 0.0,
   "labour_force": 17696854,
   "unemployment_share": 0.03545,
@@ -4694,7 +4694,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4708,7 +4708,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10804871,
+  "population": 10401062,
   "internet_share": 0.8848704454,
   "outages_per_month": 0.3,
   "firms_with_outages_share": 0.09837311744999999,
@@ -4727,7 +4727,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4741,7 +4741,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7013078,
+  "population": 6069811,
   "internet_share": 0.8157806793,
   "outages_per_month": 1.7,
   "firms_with_outages_share": 0.7565008545,
@@ -4760,7 +4760,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2023",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4770,7 +4770,7 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022"
   },
-  "population": 5413596,
+  "population": 4173398,
   "internet_share": 0.8663765334,
   "outages_per_month": 16.2,
   "firms_with_outages_share": 0.4221687698,
@@ -4785,7 +4785,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -4795,7 +4795,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 282465,
+  "population": 276387,
   "internet_share": 0.727038953132942,
   "labour_force": 120628,
   "unemployment_share": 0.11662,
@@ -4810,7 +4810,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -4821,7 +4821,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2972215,
+  "population": 2151745,
   "internet_share": 0.9808540344,
   "firms_with_outages_share": 0.0,
   "labour_force": 2198274,
@@ -4837,7 +4837,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4851,7 +4851,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 19020271,
+  "population": 19908979,
   "internet_share": 0.9129048551,
   "outages_per_month": 1.2,
   "firms_with_outages_share": 0.2999352455,
@@ -4870,7 +4870,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2019",
@@ -4884,7 +4884,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 143513328,
+  "population": 144237223,
   "internet_share": 0.9436495368,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.1514780903,
@@ -4903,7 +4903,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -4917,7 +4917,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 14569341,
+  "population": 11364757,
   "internet_share": 0.3170330048,
   "outages_per_month": 2.4,
   "firms_with_outages_share": 0.6058708954,
@@ -4936,7 +4936,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -4949,7 +4949,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 36973555,
+  "population": 28309273,
   "internet_share": 1.0,
   "firms_with_outages_share": 0.0066709458830000005,
   "labour_force": 18383677,
@@ -4967,7 +4967,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2014",
@@ -4979,7 +4979,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022"
   },
-  "population": 51662147,
+  "population": 38823318,
   "internet_share": 0.1860000038,
   "outages_per_month": 3.4,
   "firms_with_outages_share": 0.9371907043000001,
@@ -4996,7 +4996,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5010,7 +5010,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 18931966,
+  "population": 14152102,
   "internet_share": 0.6011780167,
   "outages_per_month": 6,
   "firms_with_outages_share": 0.5503804779,
@@ -5029,7 +5029,7 @@
   "region": "East Asia & Pacific",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -5040,7 +5040,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 6111175,
+  "population": 5469724,
   "internet_share": 0.9437757177999999,
   "firms_with_outages_share": 0.001183119342,
   "labour_force": 3760133,
@@ -5056,7 +5056,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -5070,7 +5070,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 838645,
+  "population": 616908,
   "internet_share": 0.2904070091,
   "outages_per_month": 4.9,
   "firms_with_outages_share": 0.8134392548,
@@ -5089,7 +5089,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -5103,7 +5103,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 8819794,
+  "population": 6876385,
   "internet_share": 0.2510499954,
   "outages_per_month": 9.1,
   "firms_with_outages_share": 0.6622390747,
@@ -5122,7 +5122,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -5136,7 +5136,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 6365503,
+  "population": 6162955,
   "internet_share": 0.6647769927999999,
   "outages_per_month": 1.2,
   "firms_with_outages_share": 0.36237014770000003,
@@ -5155,11 +5155,11 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025"
   },
-  "population": 34109,
+  "population": 32655,
   "internet_share": 0.9735220337,
   "rural_population": 959
  },
@@ -5168,7 +5168,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -5181,7 +5181,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 19654739,
+  "population": 13339491,
   "internet_share": 0.2794020081,
   "firms_with_outages_share": 0.5256361388999999,
   "labour_force": 3555419,
@@ -5199,7 +5199,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5211,7 +5211,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 6549143,
+  "population": 7131787,
   "internet_share": 0.8769071293999999,
   "outages_per_month": 0.7,
   "firms_with_outages_share": 0.32598590850000003,
@@ -5228,7 +5228,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2019",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2014",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5240,7 +5240,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023"
   },
-  "population": 12188788,
+  "population": 11235073,
   "internet_share": 0.06671000004,
   "outages_per_month": 1.5,
   "firms_with_outages_share": 0.6836896514999999,
@@ -5257,7 +5257,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -5270,7 +5270,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 240254,
+  "population": 196767,
   "internet_share": 0.5911759949000001,
   "firms_with_outages_share": 0.7570522308,
   "labour_force": 35075,
@@ -5288,7 +5288,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2023",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -5300,7 +5300,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 639850,
+  "population": 575373,
   "internet_share": 0.8740000000000001,
   "outages_per_month": 2.8,
   "firms_with_outages_share": 0.6168092728,
@@ -5317,7 +5317,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -5331,7 +5331,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 5413813,
+  "population": 5418649,
   "internet_share": 0.8982507032,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.1465464878,
@@ -5350,7 +5350,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5364,7 +5364,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 2130986,
+  "population": 2061980,
   "internet_share": 0.9076355487,
   "outages_per_month": 0.3,
   "firms_with_outages_share": 0.18394493099999998,
@@ -5383,7 +5383,7 @@
   "region": "Europe & Central Asia",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -5396,7 +5396,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10596620,
+  "population": 9696110,
   "internet_share": 0.9576629783,
   "firms_with_outages_share": 0.3274107361,
   "labour_force": 5701347,
@@ -5414,7 +5414,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5428,7 +5428,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1256174,
+  "population": 1136299,
   "internet_share": 0.6340309906,
   "outages_per_month": 3.7,
   "firms_with_outages_share": 0.5849438095,
@@ -5447,12 +5447,12 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 43923,
+  "population": 36672,
   "rural_population": 0,
   "merch_imports_usd": 1302000000,
   "merch_exports_usd": 221000000
@@ -5462,14 +5462,14 @@
   "region": "Sub-Saharan Africa ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 122730,
+  "population": 91359,
   "internet_share": 0.8781800079,
   "firms_with_outages_share": 0.38265468599999997,
   "rural_population": 66909,
@@ -5481,7 +5481,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2018",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -5491,7 +5491,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 25620427,
+  "population": 20273659,
   "internet_share": 0.3377000046,
   "labour_force": 6764801,
   "unemployment_share": 0.13569,
@@ -5506,13 +5506,13 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 1990",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 46855,
+  "population": 35050,
   "internet_share": 0.0,
   "rural_population": 2626,
   "merch_imports_usd": 485000000,
@@ -5523,7 +5523,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2018",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -5537,7 +5537,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 21003705,
+  "population": 14188678,
   "internet_share": 0.1262689972,
   "outages_per_month": 4.5,
   "firms_with_outages_share": 0.9617499542,
@@ -5556,7 +5556,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -5570,7 +5570,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 8591626,
+  "population": 6937644,
   "internet_share": 0.3948320007,
   "outages_per_month": 5.5,
   "firms_with_outages_share": 0.8613388824,
@@ -5589,7 +5589,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -5603,7 +5603,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 71619863,
+  "population": 70216367,
   "internet_share": 0.9086718789,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.1319123936,
@@ -5622,7 +5622,7 @@
   "region": "Europe & Central Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5636,7 +5636,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 10786734,
+  "population": 8425552,
   "internet_share": 0.5579339981,
   "outages_per_month": 1.3,
   "firms_with_outages_share": 0.2523687744,
@@ -5655,7 +5655,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -5666,7 +5666,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 7618847,
+  "population": 6075283,
   "internet_share": 0.1799029922,
   "firms_with_outages_share": 0.18797510150000002,
   "labour_force": 2202574,
@@ -5682,7 +5682,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2021",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2021",
@@ -5694,7 +5694,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1418517,
+  "population": 1181903,
   "internet_share": 0.3504199982,
   "outages_per_month": 0.8,
   "firms_with_outages_share": 0.3348143005,
@@ -5711,7 +5711,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5723,7 +5723,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 103742,
+  "population": 106609,
   "internet_share": 0.674417038,
   "outages_per_month": 2,
   "firms_with_outages_share": 0.8653012085,
@@ -5740,7 +5740,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -5752,7 +5752,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 1367764,
+  "population": 1345343,
   "internet_share": 0.8215989684999999,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.4888788223,
@@ -5769,7 +5769,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2020",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5783,7 +5783,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 12348573,
+  "population": 11274288,
   "internet_share": 0.765,
   "outages_per_month": 0.9,
   "firms_with_outages_share": 0.35465217590000003,
@@ -5802,7 +5802,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2025",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5816,7 +5816,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 85878556,
+  "population": 77181884,
   "internet_share": 0.8977024002999999,
   "outages_per_month": 0.7,
   "firms_with_outages_share": 0.32764358520000003,
@@ -5835,13 +5835,13 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
   },
-  "population": 9492,
+  "population": 10984,
   "internet_share": 0.3520000076,
   "rural_population": 3280,
   "merch_imports_usd": 27000000,
@@ -5852,7 +5852,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -5866,7 +5866,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 70545865,
+  "population": 50351512,
   "internet_share": 0.3116209984,
   "outages_per_month": 8.9,
   "firms_with_outages_share": 0.34125465390000004,
@@ -5885,7 +5885,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -5899,7 +5899,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 51384894,
+  "population": 36395539,
   "internet_share": 0.08949831060999999,
   "outages_per_month": 6.3,
   "firms_with_outages_share": 0.7993642425999999,
@@ -5918,7 +5918,7 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2019",
@@ -5932,7 +5932,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2021"
   },
-  "population": 38980376,
+  "population": 45972380,
   "internet_share": 0.8247489928999999,
   "outages_per_month": 0.5,
   "firms_with_outages_share": 0.3014723206,
@@ -5951,7 +5951,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2017",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -5965,7 +5965,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 3384688,
+  "population": 3356334,
   "internet_share": 0.9199109007,
   "outages_per_month": 0.8,
   "firms_with_outages_share": 0.4021897125,
@@ -5984,7 +5984,7 @@
   "region": "North America",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
@@ -5997,7 +5997,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 341784857,
+  "population": 319257560,
   "internet_share": 0.9469380188,
   "firms_with_outages_share": 0.22634540560000002,
   "labour_force": 174833917,
@@ -6015,7 +6015,7 @@
   "region": "Europe & Central Asia",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
@@ -6029,7 +6029,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 37053428,
+  "population": 30222994,
   "internet_share": 0.8950550079,
   "outages_per_month": 1.9,
   "firms_with_outages_share": 0.1470072174,
@@ -6048,7 +6048,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -6060,7 +6060,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 99924,
+  "population": 107535,
   "internet_share": 0.7619010162,
   "outages_per_month": 1.7,
   "firms_with_outages_share": 0.72091362,
@@ -6077,7 +6077,7 @@
   "region": "Latin America & Caribbean ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2010",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
@@ -6091,7 +6091,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 28516896,
+  "population": 30254079,
   "internet_share": 0.7667890167,
   "outages_per_month": 2.6,
   "firms_with_outages_share": 0.6464469909999999,
@@ -6110,11 +6110,11 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025"
   },
-  "population": 39732,
+  "population": 32962,
   "internet_share": 0.777042682926829,
   "rural_population": 16928
  },
@@ -6123,7 +6123,7 @@
   "region": "Latin America & Caribbean ",
   "income": "High income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
@@ -6131,7 +6131,7 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 103792,
+  "population": 107882,
   "internet_share": 0.643774942980087,
   "labour_force": 47132,
   "unemployment_share": 0.11442999999999999,
@@ -6144,7 +6144,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2015",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -6158,7 +6158,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 101598527,
+  "population": 91679578,
   "internet_share": 0.8415,
   "outages_per_month": 0.2,
   "firms_with_outages_share": 0.4301397705,
@@ -6177,7 +6177,7 @@
   "region": "East Asia & Pacific",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2015",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -6189,7 +6189,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 335169,
+  "population": 260240,
   "internet_share": 0.2235140038,
   "outages_per_month": 1.6,
   "firms_with_outages_share": 0.7727687836,
@@ -6206,7 +6206,7 @@
   "region": "East Asia & Pacific",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2014",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2009",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
@@ -6218,7 +6218,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 219306,
+  "population": 200037,
   "internet_share": 0.2120000076,
   "outages_per_month": 4.6,
   "firms_with_outages_share": 0.6630813599,
@@ -6247,14 +6247,14 @@
   "region": "Europe & Central Asia",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2018",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "public_employment_share": "World Bank API BI.EMP.TOTL.PB.ZS, 2014",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025"
   },
-  "population": 1576876,
+  "population": 1812788,
   "internet_share": 0.8944303197348791,
   "outages_per_month": 3.8,
   "firms_with_outages_share": 0.4969766617,
@@ -6266,7 +6266,7 @@
   "region": "Middle East, North Africa, Afghanistan & Pakistan",
   "income": "Low income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2019",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2013",
@@ -6278,7 +6278,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 41773878,
+  "population": 30226309,
   "internet_share": 0.1749099922,
   "outages_per_month": 38.8,
   "firms_with_outages_share": 0.9381377410999999,
@@ -6295,7 +6295,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Upper middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2007",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2020",
@@ -6309,7 +6309,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 64747319,
+  "population": 55594838,
   "internet_share": 0.7835759735000001,
   "outages_per_month": 0.9,
   "firms_with_outages_share": 0.9202373505,
@@ -6328,7 +6328,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -6342,7 +6342,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 21913874,
+  "population": 15895315,
   "internet_share": 0.1710099983,
   "outages_per_month": 13.3,
   "firms_with_outages_share": 0.8964607239,
@@ -6361,7 +6361,7 @@
   "region": "Sub-Saharan Africa ",
   "income": "Lower middle income",
   "_sources": {
-   "population": "World Bank API SP.POP.TOTL, 2025",
+   "population": "World Bank API SP.POP.TOTL, 2014",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2016",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
@@ -6375,7 +6375,7 @@
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
   },
-  "population": 16950795,
+  "population": 14207359,
   "internet_share": 0.4164279938,
   "outages_per_month": 4.5,
   "firms_with_outages_share": 0.5253521347,
