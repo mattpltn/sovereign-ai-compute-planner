@@ -186,6 +186,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     cohorts, fleet, sold = [], {}, {}
     for y in yrs:
         sold[y] = sum(n * k * capex_gpu * price[b] for b, n in cohorts if y - b >= max(life, R)) * resale
+        aged_out = sum(n for b, n in cohorts if y - b >= max(life, R))   # end of life (or sold) this year
         cohorts = [(b, n) for b, n in cohorts if y - b < max(life, R)]
         need_cap = (sz[y]["gpus"] + spare * k * gain[y]) if sz[y]["gpus"] else 0
         have_cap = sum(n * k * gain[b] for b, n in cohorts)
@@ -203,7 +204,8 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         active = sum(n for _, n in cohorts) if (need_cap or cohorts) else 0
         cap = sum(n * k * gain[b] for b, n in cohorts)
         old = sum(n for b, n in cohorts if y - b >= R)       # past the refresh period: kept, out of warranty
-        fleet[y] = dict(servers=active, gpus=active * k, buy=buy, retired=retired, capacity=cap, gpus_old=old * k)
+        replaced = min(buy, aged_out)                        # purchases that replace servers at end of life
+        fleet[y] = dict(servers=active, gpus=active * k, buy=buy, replaced=replaced, aged_out=aged_out, retired=retired, capacity=cap, gpus_old=old * k)
     peak_it_kw = max((f["gpus"] for f in fleet.values()), default=0) * kw_gpu
     first = next((y for y in yrs if fleet[y]["gpus"]), None)
     # Own data centre: built once, in the first year of use, for the peak installed IT load plus a spare buffer.

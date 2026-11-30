@@ -454,7 +454,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.16 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.17 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -899,7 +899,9 @@ def server(input, output, session):
         sv = [max(a, c) for a, c in zip(sv, capy)]
         for y in yrs:
             f_ = b["fleet"][y]
-            lab = " ".join(t for t in (f'+{f_["buy"]}' if f_["buy"] else "",
+            add = f_["buy"] - f_.get("replaced", 0)
+            lab = " ".join(t for t in (f'↻{f_["replaced"]}' if f_.get("replaced") else "",
+                                       f'+{add}' if add else "",
                                        f'−{f_["retired"]}' if f_.get("retired") else "") if t)
             if lab:
                 ax.text(y, f_["servers"] + 0.03, lab, ha="center", va="bottom", fontsize=7)
@@ -941,7 +943,9 @@ def server(input, output, session):
                 f"the rest of the day. A smaller server size, GPU rental, or sharing idle hours (Setup) would use it better."
                 if uses and avg_u < 0.5 else "")
         return ui.p(f"Percent under each year (used at peak): share of the installed capacity used at the busiest hour, red below 50%.{idle} "
-                    f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N); "
+                    f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N) and to replace "
+                    f"servers at the end of their life (↻N: a replacement, not an addition, even when use is low; "
+                    f"the smallest unit of this hardware is one server); "
                     f"servers past the refresh period are retired as soon as newer ones cover the need (−N). Servers are "
                     f"{end}{why}. Servers bought in later years do "
                     f"{b['compute_gain']:.0%} more work per GPU for each year of purchase, so fewer are needed. Peak IT load "

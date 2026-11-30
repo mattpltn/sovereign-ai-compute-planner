@@ -902,3 +902,11 @@ def test_liquid_profiles_v0914():
     assert p4["tokens_per_s_per_gpu"]["M"] == p3["tokens_per_s_per_gpu"]["M"]          # no gain credited
     assert "M" in p2["measured"]
     assert p2["tokens_per_s_per_gpu"]["M"]["base"] == round(p3["tokens_per_s_per_gpu"]["M"]["base"] * 1.229)  # MLPerf ratio
+
+
+def test_replacements_counted_separately():
+    big = [dict(COP, uid="cop", volume=400000)]
+    r = _opts(big, {"cop": {"start_year": 1, "growth": 0}},
+              finance={"server_end_policy": "keep", "server_life_years": 8, "compute_gain_per_year": 0.0})["total"]["base"]
+    f9 = r["fleet"][9]
+    assert f9["aged_out"] == r["fleet"][1]["buy"] and f9["replaced"] == f9["buy"] > 0      # year-1 servers replaced

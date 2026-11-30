@@ -5,6 +5,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.17] - 2026-11-30
+### Changed
+- Servers chart: purchases that replace servers at the end of their life are marked ↻N, separate from additions (+N), and the note explains that a replacement is needed even when use is low, because the smallest unit is one server.
+
 ## [0.9.16] - 2026-11-30
 ### Fixed
 - Evidence tab, "Country inputs" and "Global defaults": "Missing optional dependency 'Jinja2'" in the published (Shinylive) app. Shiny renders these tables through pandas styling, which needs Jinja2; it is now in requirements.txt and bundled from the Pyodide distribution.
