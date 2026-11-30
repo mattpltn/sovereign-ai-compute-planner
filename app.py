@@ -454,7 +454,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.19 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.20 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -1527,11 +1527,51 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
 
     @render.table
     def country_tbl():
+        """Country inputs as used, formatted, with source and year (v0.9.20)."""
         c, _ = country()
-        src = c.get("_sources", {})
-        keys = ["population", "internet_share", "outages_per_month", "electricity_usd_kwh"]
-        return pd.DataFrame([{"Input": k, "Value": c.get(k), "Source": src.get(k, src.get("all", "default / user"))}
-                             for k in keys])
+        raw = COUNTRIES[input.iso()]
+        src = raw.get("_sources", {})
+        rows = []
+
+        def add(label, value, source):
+            rows.append({"Input": label, "Value": value, "Source": source})
+
+        pop = c.get("population")
+        add("Population", f"{pop / 1e6:,.1f}M" if pop else "no data", src.get("population", ""))
+        net = c.get("internet_share")
+        add("Internet use", f"{net:.0%}" if net is not None else "no data", src.get("internet_share", ""))
+        g = input.grid()
+        o_raw, o = raw.get("outages_per_month"), c.get("outages_per_month")
+        if g != "auto":
+            add("Outages per month", f"{o:g} (set in Setup)", "Setup: grid reliability")
+        elif o is not None:
+            add("Outages per month", f"{o:.1f}", src.get("outages_per_month", ""))
+        elif o_raw is not None:
+            add("Outages per month", f"{o_raw:.1f}: not used, data older than 2020", src.get("outages_per_month", ""))
+        else:
+            add("Outages per month", "no data", "")
+        fs = c.get("firms_with_outages_share")
+        if fs is not None and g == "auto":
+            add("Firms with outages", f"{fs:.0%}" + ("" if o is not None else ": decides the grid"),
+                src.get("firms_with_outages_share", ""))
+        k = c.get("electricity_usd_kwh")
+        if num(input.kwh()):
+            add("Electricity tariff", f"${k:.3f}/kWh", "Setup: entered")
+        elif k:
+            add("Electricity tariff", f"${k:.3f}/kWh", src.get("electricity_usd_kwh", ""))
+        else:
+            e = D["costs"]["electricity_usd_kwh"]
+            add("Electricity tariff", f'${e["base"]:.2f}/kWh (default; ${e["low"]:.2f} to ${e["high"]:.2f} by scenario)',
+                f'no country tariff: global default ({e.get("source", "")}). Enter the tariff in Setup')
+        cs, ps = c.get("civil_servants"), c.get("public_employment_share")
+        if cs:
+            add("Civil servants (all public employees)", f"{sig2(cs):,.0f}", src.get("civil_servants", ""))
+        if ps is not None:
+            y = re.findall(r"(?:19|20)\d\d", src.get("public_employment_share", ""))
+            old = y and int(y[-1]) < 2015
+            add("Public employment share", f"{ps:.0%}" + (": old data, check before use" if old else ""),
+                src.get("public_employment_share", ""))
+        return pd.DataFrame(rows)
 
     @render.table
     def defaults_tbl():

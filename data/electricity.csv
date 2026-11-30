@@ -1,3 +1,24 @@
-iso3,usd_kwh,year
-# Curated business electricity tariffs (USD/kWh). No free API exists (GlobalPetrolPrices feed is paid).
-# Add rows from the utility tariff sheet or https://www.globalpetrolprices.com/electricity_prices/ with the year.
+iso3,usd_kwh,year,source
+# Curated business electricity tariffs (USD/kWh), large commercial or industrial customers. Checked by hand, with source and year.
+# Takes precedence over Eurostat (synced) and Doing Business 2019 (synced). Add rows from the regulator's tariff schedule,
+# a regional regulators' report, or GlobalPetrolPrices business price pages (1,000,000 kWh a year), with the year.
+# COMESA Market Monitoring Report 2026 (RAERESA), section 4.3 industrial tariffs, approximate (S126)
+ZWE,0.22,2026,COMESA Market Monitoring Report 2026 industrial tariff (S126)
+MUS,0.147,2026,COMESA Market Monitoring Report 2026 industrial tariff (S126)
+SWZ,0.144,2026,COMESA Market Monitoring Report 2026 industrial tariff (S126)
+KEN,0.09,2026,COMESA Market Monitoring Report 2026 industrial tariff (S126)
+ZMB,0.0996,2026,COMESA Market Monitoring Report 2026 industrial tariff (S126)
+ETH,0.0223,2026,COMESA Market Monitoring Report 2026 industrial tariff (S126)
+UGA,0.055,2026,COMESA Market Monitoring Report 2026 industrial tariff for large consumers (S126)
+BDI,0.103,2026,COMESA Market Monitoring Report 2026 commercial tariff (S126; no industrial figure)
+# PURC Ghana Regulatory Brief Issue 18 (October 2025), composite commercial/industrial tariff (S127)
+GHA,0.149,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+NGA,0.044,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+LBR,0.242,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+SLE,0.291,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+TGO,0.233,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+BEN,0.130,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+BFA,0.190,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+CIV,0.252,2025,PURC Regulatory Brief 18 commercial/industrial composite (S127)
+# GlobalPetrolPrices business price, 1,000,000 kWh a year, all taxes (S20)
+KAZ,0.099,2026,GlobalPetrolPrices business price March 2026 (S20)

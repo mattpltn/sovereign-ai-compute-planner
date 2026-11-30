@@ -123,7 +123,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 39040039,
   "internet_share": 0.4070479965,
@@ -137,7 +138,8 @@
   "merch_imports_usd": 14965000000,
   "merch_exports_usd": 32492000000,
   "civil_servants": 1535306.1186474317,
-  "agri_workers_est": 7282614.124085001
+  "agri_workers_est": 7282614.124085001,
+  "electricity_usd_kwh": 0.1455
  },
  "ALB": {
   "name": "Albania",
@@ -430,7 +432,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 commercial tariff (S126; no industrial figure), 2026"
   },
   "population": 14390003,
   "internet_share": 0.08595999718,
@@ -444,7 +447,8 @@
   "merch_imports_usd": 1188000000,
   "merch_exports_usd": 332000000,
   "civil_servants": 179470.5572299246,
-  "agri_workers_est": 5333859.890230092
+  "agri_workers_est": 5333859.890230092,
+  "electricity_usd_kwh": 0.103
  },
  "BEL": {
   "name": "Belgium",
@@ -496,7 +500,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 14814460,
   "internet_share": 0.3398379898,
@@ -510,7 +515,8 @@
   "merch_imports_usd": 4951000000,
   "merch_exports_usd": 3988000000,
   "civil_servants": 172644.01329747032,
-  "agri_workers_est": 2631353.8552403254
+  "agri_workers_est": 2631353.8552403254,
+  "electricity_usd_kwh": 0.13
  },
  "BFA": {
   "name": "Burkina Faso",
@@ -529,7 +535,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 24074580,
   "internet_share": 0.2825270081,
@@ -543,7 +550,8 @@
   "merch_imports_usd": 7572000000,
   "merch_exports_usd": 11076000000,
   "civil_servants": 270913.00076336856,
-  "agri_workers_est": 4954978.620058523
+  "agri_workers_est": 4954978.620058523,
+  "electricity_usd_kwh": 0.19
  },
  "BGD": {
   "name": "Bangladesh",
@@ -947,7 +955,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 2562122,
   "internet_share": 0.5745950036,
@@ -961,7 +970,8 @@
   "merch_imports_usd": 6395000000,
   "merch_exports_usd": 5119000000,
   "civil_servants": 246828.62897205696,
-  "agri_workers_est": 163305.36572955543
+  "agri_workers_est": 163305.36572955543,
+  "electricity_usd_kwh": 0.1455
  },
  "CAF": {
   "name": "Central African Republic",
@@ -980,7 +990,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 5513282,
   "internet_share": 0.1378250027,
@@ -994,7 +1005,8 @@
   "merch_imports_usd": 573000000,
   "merch_exports_usd": 255000000,
   "civil_servants": 82444.10695369082,
-  "agri_workers_est": 1285912.6599338027
+  "agri_workers_est": 1285912.6599338027,
+  "electricity_usd_kwh": 0.1455
  },
  "CAN": {
   "name": "Canada",
@@ -1158,7 +1170,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 32711547,
   "internet_share": 0.4143219902,
@@ -1170,7 +1183,8 @@
   "rural_population": 14867742,
   "merch_imports_usd": 19275000000,
   "merch_exports_usd": 28471000000,
-  "agri_workers_est": 5790671.041340806
+  "agri_workers_est": 5790671.041340806,
+  "electricity_usd_kwh": 0.252
  },
  "CMR": {
   "name": "Cameroon",
@@ -1189,7 +1203,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 29879337,
   "internet_share": 0.4625880051,
@@ -1203,7 +1218,8 @@
   "merch_imports_usd": 9400000000,
   "merch_exports_usd": 5100000000,
   "civil_servants": 847369.5902408344,
-  "agri_workers_est": 4626121.7602634635
+  "agri_workers_est": 4626121.7602634635,
+  "electricity_usd_kwh": 0.1455
  },
  "COD": {
   "name": "Congo, Dem. Rep.",
@@ -1220,7 +1236,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 112832473,
   "internet_share": 0.1967350006,
@@ -1232,7 +1249,8 @@
   "rural_population": 61929724,
   "merch_imports_usd": 28100000000,
   "merch_exports_usd": 32100000000,
-  "agri_workers_est": 21934305.085500773
+  "agri_workers_est": 21934305.085500773,
+  "electricity_usd_kwh": 0.1455
  },
  "COG": {
   "name": "Congo, Rep.",
@@ -1251,7 +1269,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 6484437,
   "internet_share": 0.4725159836,
@@ -1265,7 +1284,8 @@
   "merch_imports_usd": 7900000000,
   "merch_exports_usd": 7500000000,
   "civil_servants": 233728.25297842143,
-  "agri_workers_est": 769343.7521447025
+  "agri_workers_est": 769343.7521447025,
+  "electricity_usd_kwh": 0.1455
  },
  "COL": {
   "name": "Colombia",
@@ -1316,7 +1336,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 882847,
   "internet_share": 0.3251750183,
@@ -1329,7 +1350,8 @@
   "merch_imports_usd": 371000000,
   "merch_exports_usd": 48000000,
   "civil_servants": 52280.72019665212,
-  "agri_workers_est": 100324.32289718863
+  "agri_workers_est": 100324.32289718863,
+  "electricity_usd_kwh": 0.1455
  },
  "CPV": {
   "name": "Cabo Verde",
@@ -1348,7 +1370,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 527326,
   "internet_share": 0.7473519896999999,
@@ -1362,7 +1385,8 @@
   "merch_imports_usd": 2043000000,
   "merch_exports_usd": 96000000,
   "civil_servants": 42060.95636174925,
-  "agri_workers_est": 18436.034510411017
+  "agri_workers_est": 18436.034510411017,
+  "electricity_usd_kwh": 0.1455
  },
  "CRI": {
   "name": "Costa Rica",
@@ -1777,7 +1801,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 3607003,
   "internet_share": 0.1434939957,
@@ -1789,7 +1814,8 @@
   "rural_population": 2361128,
   "merch_imports_usd": 524000000,
   "merch_exports_usd": 631000000,
-  "agri_workers_est": 919940.3363291147
+  "agri_workers_est": 919940.3363291147,
+  "electricity_usd_kwh": 0.1455
  },
  "ESP": {
   "name": "Spain",
@@ -1872,7 +1898,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff (S126), 2026"
   },
   "population": 135472051,
   "internet_share": 0.2194129944,
@@ -1886,7 +1913,8 @@
   "merch_imports_usd": 23012000000,
   "merch_exports_usd": 7585000000,
   "civil_servants": 3851326.7781000133,
-  "agri_workers_est": 33014004.48078994
+  "agri_workers_est": 33014004.48078994,
+  "electricity_usd_kwh": 0.0223
  },
  "FIN": {
   "name": "Finland",
@@ -2036,7 +2064,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 2593130,
   "internet_share": 0.6872090149000001,
@@ -2050,7 +2079,8 @@
   "merch_imports_usd": 4000000000,
   "merch_exports_usd": 11600000000,
   "civil_servants": 152520.38434652676,
-  "agri_workers_est": 194559.42750661276
+  "agri_workers_est": 194559.42750661276,
+  "electricity_usd_kwh": 0.1455
  },
  "GBR": {
   "name": "United Kingdom",
@@ -2133,7 +2163,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 35064272,
   "internet_share": 0.7217569733000001,
@@ -2147,7 +2178,8 @@
   "merch_imports_usd": 17452000000,
   "merch_exports_usd": 31107000000,
   "civil_servants": 814690.1640502469,
-  "agri_workers_est": 4444694.843326031
+  "agri_workers_est": 4444694.843326031,
+  "electricity_usd_kwh": 0.149
  },
  "GIB": {
   "name": "Gibraltar",
@@ -2183,7 +2215,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 15099727,
   "internet_share": 0.3330469894,
@@ -2197,7 +2230,8 @@
   "merch_imports_usd": 8344000000,
   "merch_exports_usd": 15104000000,
   "civil_servants": 174670.0194963363,
-  "agri_workers_est": 2121171.5369536346
+  "agri_workers_est": 2121171.5369536346,
+  "electricity_usd_kwh": 0.1455
  },
  "GMB": {
   "name": "Gambia, The",
@@ -2216,7 +2250,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 2822093,
   "internet_share": 0.4949430084,
@@ -2230,7 +2265,8 @@
   "merch_imports_usd": 894000000,
   "merch_exports_usd": 514000000,
   "civil_servants": 19996.252557279342,
-  "agri_workers_est": 207932.3688965528
+  "agri_workers_est": 207932.3688965528,
+  "electricity_usd_kwh": 0.1455
  },
  "GNB": {
   "name": "Guinea-Bissau",
@@ -2249,7 +2285,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 2249515,
   "internet_share": 0.2977739906,
@@ -2263,7 +2300,8 @@
   "merch_imports_usd": 489000000,
   "merch_exports_usd": 313000000,
   "civil_servants": 46824.86628556179,
-  "agri_workers_est": 534497.5187506523
+  "agri_workers_est": 534497.5187506523,
+  "electricity_usd_kwh": 0.1455
  },
  "GNQ": {
   "name": "Equatorial Guinea",
@@ -2279,7 +2317,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 1938431,
   "internet_share": 0.6329930115,
@@ -2290,7 +2329,8 @@
   "rural_population": 550978,
   "merch_imports_usd": 1700000000,
   "merch_exports_usd": 2600000000,
-  "agri_workers_est": 374236.60176173894
+  "agri_workers_est": 374236.60176173894,
+  "electricity_usd_kwh": 0.1455
  },
  "GRC": {
   "name": "Greece",
@@ -2974,7 +3014,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "GlobalPetrolPrices business price March 2026 (S20), 2026"
   },
   "population": 20843754,
   "internet_share": 0.9339167254,
@@ -2988,7 +3029,8 @@
   "merch_imports_usd": 64459000000,
   "merch_exports_usd": 78793000000,
   "civil_servants": 3543053.712386847,
-  "agri_workers_est": 1079022.0350324921
+  "agri_workers_est": 1079022.0350324921,
+  "electricity_usd_kwh": 0.099
  },
  "KEN": {
   "name": "Kenya",
@@ -3007,7 +3049,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff (S126), 2026"
   },
   "population": 57532493,
   "internet_share": 0.34976225130000005,
@@ -3021,7 +3064,8 @@
   "merch_imports_usd": 21614000000,
   "merch_exports_usd": 8601000000,
   "civil_servants": 1756630.4708964163,
-  "agri_workers_est": 10698560.999658262
+  "agri_workers_est": 10698560.999658262,
+  "electricity_usd_kwh": 0.09
  },
  "KGZ": {
   "name": "Kyrgyz Republic",
@@ -3258,7 +3302,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 5731206,
   "internet_share": 0.32233600619999997,
@@ -3272,7 +3317,8 @@
   "merch_imports_usd": 2494000000,
   "merch_exports_usd": 2068000000,
   "civil_servants": 192157.1297485669,
-  "agri_workers_est": 1067784.157553518
+  "agri_workers_est": 1067784.157553518,
+  "electricity_usd_kwh": 0.242
  },
  "LBY": {
   "name": "Libya",
@@ -3391,7 +3437,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 2363325,
   "internet_share": 0.5179660034,
@@ -3405,7 +3452,8 @@
   "merch_imports_usd": 1875000000,
   "merch_exports_usd": 773000000,
   "civil_servants": 101512.32294174578,
-  "agri_workers_est": 229843.59954282644
+  "agri_workers_est": 229843.59954282644,
+  "electricity_usd_kwh": 0.1455
  },
  "LTU": {
   "name": "Lithuania",
@@ -3642,7 +3690,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 32740678,
   "internet_share": 0.18677900309999998,
@@ -3656,7 +3705,8 @@
   "merch_imports_usd": 5240000000,
   "merch_exports_usd": 2498000000,
   "civil_servants": 422504.7705795814,
-  "agri_workers_est": 11469695.92660494
+  "agri_workers_est": 11469695.92660494,
+  "electricity_usd_kwh": 0.1455
  },
  "MDV": {
   "name": "Maldives",
@@ -3785,7 +3835,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 25198821,
   "internet_share": 0.3680149841,
@@ -3799,7 +3850,8 @@
   "merch_imports_usd": 6977000000,
   "merch_exports_usd": 4855000000,
   "civil_servants": 420412.8275380669,
-  "agri_workers_est": 5606595.66001009
+  "agri_workers_est": 5606595.66001009,
+  "electricity_usd_kwh": 0.1455
  },
  "MLT": {
   "name": "Malta",
@@ -3967,7 +4019,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 35631653,
   "internet_share": 0.20527299880000002,
@@ -3981,7 +4034,8 @@
   "merch_imports_usd": 9210000000,
   "merch_exports_usd": 8100000000,
   "civil_servants": 567466.7187000458,
-  "agri_workers_est": 10673703.860720353
+  "agri_workers_est": 10673703.860720353,
+  "electricity_usd_kwh": 0.1455
  },
  "MRT": {
   "name": "Mauritania",
@@ -4000,7 +4054,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 5315065,
   "internet_share": 0.4577939987,
@@ -4014,7 +4069,8 @@
   "merch_imports_usd": 5685000000,
   "merch_exports_usd": 4510000000,
   "civil_servants": 130513.97007466514,
-  "agri_workers_est": 359684.92111206707
+  "agri_workers_est": 359684.92111206707,
+  "electricity_usd_kwh": 0.1455
  },
  "MUS": {
   "name": "Mauritius",
@@ -4033,7 +4089,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff (S126), 2026"
   },
   "population": 1243741,
   "internet_share": 0.7330793533000001,
@@ -4047,7 +4104,8 @@
   "merch_imports_usd": 6936000000,
   "merch_exports_usd": 2342000000,
   "civil_servants": 107382.76970445023,
-  "agri_workers_est": 27665.844477436694
+  "agri_workers_est": 27665.844477436694,
+  "electricity_usd_kwh": 0.147
  },
  "MWI": {
   "name": "Malawi",
@@ -4066,7 +4124,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 22216120,
   "internet_share": 0.1896159935,
@@ -4080,7 +4139,8 @@
   "merch_imports_usd": 3661000000,
   "merch_exports_usd": 947000000,
   "civil_servants": 189303.54203656965,
-  "agri_workers_est": 5134228.751318047
+  "agri_workers_est": 5134228.751318047,
+  "electricity_usd_kwh": 0.1455
  },
  "MYS": {
   "name": "Malaysia",
@@ -4128,7 +4188,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 3092816,
   "internet_share": 0.6487460327,
@@ -4142,7 +4203,8 @@
   "merch_imports_usd": 8425000000,
   "merch_exports_usd": 7024000000,
   "civil_servants": 187997.77885317142,
-  "agri_workers_est": 207837.81215580905
+  "agri_workers_est": 207837.81215580905,
+  "electricity_usd_kwh": 0.1455
  },
  "NCL": {
   "name": "New Caledonia",
@@ -4186,7 +4248,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 27917831,
   "internet_share": 0.1555760002,
@@ -4200,7 +4263,8 @@
   "merch_imports_usd": 2700000000,
   "merch_exports_usd": 1900000000,
   "civil_servants": 235495.8859937766,
-  "agri_workers_est": 8703552.239393555
+  "agri_workers_est": 8703552.239393555,
+  "electricity_usd_kwh": 0.1455
  },
  "NGA": {
   "name": "Nigeria",
@@ -4219,7 +4283,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 237527782,
   "internet_share": 0.4121139908,
@@ -4233,7 +4298,8 @@
   "merch_imports_usd": 41450000000,
   "merch_exports_usd": 55468000000,
   "civil_servants": 9057484.932695461,
-  "agri_workers_est": 37896345.70938388
+  "agri_workers_est": 37896345.70938388,
+  "electricity_usd_kwh": 0.044
  },
  "NIC": {
   "name": "Nicaragua",
@@ -4915,7 +4981,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 14569341,
   "internet_share": 0.3170330048,
@@ -4929,7 +4996,8 @@
   "merch_imports_usd": 5070000000,
   "merch_exports_usd": 2450000000,
   "civil_servants": 326882.2441629011,
-  "agri_workers_est": 1815416.2925035274
+  "agri_workers_est": 1815416.2925035274,
+  "electricity_usd_kwh": 0.1455
  },
  "SAU": {
   "name": "Saudi Arabia",
@@ -4977,7 +5045,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 51662147,
   "internet_share": 0.1860000038,
@@ -4989,7 +5058,8 @@
   "rural_population": 33614005,
   "merch_imports_usd": 6200000000,
   "merch_exports_usd": 2800000000,
-  "agri_workers_est": 4027064.8382570045
+  "agri_workers_est": 4027064.8382570045,
+  "electricity_usd_kwh": 0.1455
  },
  "SEN": {
   "name": "Senegal",
@@ -5008,7 +5078,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 18931966,
   "internet_share": 0.6011780167,
@@ -5022,7 +5093,8 @@
   "merch_imports_usd": 11947000000,
   "merch_exports_usd": 10243000000,
   "civil_servants": 221341.81592940504,
-  "agri_workers_est": 1763799.6184080278
+  "agri_workers_est": 1763799.6184080278,
+  "electricity_usd_kwh": 0.1455
  },
  "SGP": {
   "name": "Singapore",
@@ -5101,7 +5173,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 8819794,
   "internet_share": 0.2510499954,
@@ -5115,7 +5188,8 @@
   "merch_imports_usd": 1893000000,
   "merch_exports_usd": 1534000000,
   "civil_servants": 169410.741701212,
-  "agri_workers_est": 1264735.437454296
+  "agri_workers_est": 1264735.437454296,
+  "electricity_usd_kwh": 0.291
  },
  "SLV": {
   "name": "El Salvador",
@@ -5179,7 +5253,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 19654739,
   "internet_share": 0.2794020081,
@@ -5192,7 +5267,8 @@
   "merch_imports_usd": 3930000000,
   "merch_exports_usd": 1300000000,
   "civil_servants": 892023.3033146041,
-  "agri_workers_est": 865344.254999846
+  "agri_workers_est": 865344.254999846,
+  "electricity_usd_kwh": 0.1455
  },
  "SRB": {
   "name": "Serbia",
@@ -5238,7 +5314,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 12188788,
   "internet_share": 0.06671000004,
@@ -5250,7 +5327,8 @@
   "rural_population": 9545727,
   "merch_imports_usd": 1271000000,
   "merch_exports_usd": 955000000,
-  "agri_workers_est": 2832840.6654392444
+  "agri_workers_est": 2832840.6654392444,
+  "electricity_usd_kwh": 0.1455
  },
  "STP": {
   "name": "Sao Tome and Principe",
@@ -5268,7 +5346,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 240254,
   "internet_share": 0.5911759949000001,
@@ -5281,7 +5360,8 @@
   "merch_imports_usd": 183000000,
   "merch_exports_usd": 38000000,
   "civil_servants": 5527.199929901185,
-  "agri_workers_est": 3843.994090235928
+  "agri_workers_est": 3843.994090235928,
+  "electricity_usd_kwh": 0.1455
  },
  "SUR": {
   "name": "Suriname",
@@ -5426,7 +5506,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff (S126), 2026"
   },
   "population": 1256174,
   "internet_share": 0.6340309906,
@@ -5440,7 +5521,8 @@
   "merch_imports_usd": 2090000000,
   "merch_exports_usd": 2370000000,
   "civil_servants": 50065.87502647558,
-  "agri_workers_est": 41240.73591969588
+  "agri_workers_est": 41240.73591969588,
+  "electricity_usd_kwh": 0.144
  },
  "SXM": {
   "name": "Sint Maarten (Dutch part)",
@@ -5467,14 +5549,16 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2023",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 122730,
   "internet_share": 0.8781800079,
   "firms_with_outages_share": 0.38265468599999997,
   "rural_population": 66909,
   "merch_imports_usd": 1520000000,
-  "merch_exports_usd": 550000000
+  "merch_exports_usd": 550000000,
+  "electricity_usd_kwh": 0.1455
  },
  "SYR": {
   "name": "Syrian Arab Republic",
@@ -5535,7 +5619,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 21003705,
   "internet_share": 0.1262689972,
@@ -5549,7 +5634,8 @@
   "merch_imports_usd": 2200000000,
   "merch_exports_usd": 4000000000,
   "civil_servants": 160580.61282095406,
-  "agri_workers_est": 4788495.311402753
+  "agri_workers_est": 4788495.311402753,
+  "electricity_usd_kwh": 0.1455
  },
  "TGO": {
   "name": "Togo",
@@ -5568,7 +5654,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "PURC Regulatory Brief 18 commercial/industrial composite (S127), 2025"
   },
   "population": 8591626,
   "internet_share": 0.3948320007,
@@ -5582,7 +5669,8 @@
   "merch_imports_usd": 3400000000,
   "merch_exports_usd": 1800000000,
   "civil_servants": 121044.66752074135,
-  "agri_workers_est": 1090808.8106138979
+  "agri_workers_est": 1090808.8106138979,
+  "electricity_usd_kwh": 0.233
  },
  "THA": {
   "name": "Thailand",
@@ -5864,7 +5952,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 70545865,
   "internet_share": 0.3116209984,
@@ -5878,7 +5967,8 @@
   "merch_imports_usd": 14810000000,
   "merch_exports_usd": 9956000000,
   "civil_servants": 1105837.0566399114,
-  "agri_workers_est": 21642750.940563016
+  "agri_workers_est": 21642750.940563016,
+  "electricity_usd_kwh": 0.1455
  },
  "UGA": {
   "name": "Uganda",
@@ -5897,7 +5987,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff for large consumers (S126), 2026"
   },
   "population": 51384894,
   "internet_share": 0.08949831060999999,
@@ -5911,7 +6002,8 @@
   "merch_imports_usd": 18400000000,
   "merch_exports_usd": 12500000000,
   "civil_servants": 767282.1285542748,
-  "agri_workers_est": 14755241.657051964
+  "agri_workers_est": 14755241.657051964,
+  "electricity_usd_kwh": 0.055
  },
  "UKR": {
   "name": "Ukraine",
@@ -6307,7 +6399,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
   },
   "population": 64747319,
   "internet_share": 0.7835759735000001,
@@ -6321,7 +6414,8 @@
   "merch_imports_usd": 128080000000,
   "merch_exports_usd": 116399000000,
   "civil_servants": 3516728.530456052,
-  "agri_workers_est": 977220.0892761446
+  "agri_workers_est": 977220.0892761446,
+  "electricity_usd_kwh": 0.1455
  },
  "ZMB": {
   "name": "Zambia",
@@ -6340,7 +6434,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff (S126), 2026"
   },
   "population": 21913874,
   "internet_share": 0.1710099983,
@@ -6354,7 +6449,8 @@
   "merch_imports_usd": 13171000000,
   "merch_exports_usd": 13314000000,
   "civil_servants": 661916.9923529943,
-  "agri_workers_est": 4109959.1908084094
+  "agri_workers_est": 4109959.1908084094,
+  "electricity_usd_kwh": 0.0996
  },
  "ZWE": {
   "name": "Zimbabwe",
@@ -6373,7 +6469,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "COMESA Market Monitoring Report 2026 industrial tariff (S126), 2026"
   },
   "population": 16950795,
   "internet_share": 0.4164279938,
@@ -6387,6 +6484,7 @@
   "merch_imports_usd": 10112000000,
   "merch_exports_usd": 9707000000,
   "civil_servants": 385217.40581911284,
-  "agri_workers_est": 3376920.904015669
+  "agri_workers_est": 3376920.904015669,
+  "electricity_usd_kwh": 0.22
  }
 }

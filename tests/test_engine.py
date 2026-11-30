@@ -943,3 +943,33 @@ def test_replacements_counted_separately():
               finance={"server_end_policy": "keep", "server_life_years": 8, "compute_gain_per_year": 0.0})["total"]["base"]
     f9 = r["fleet"][9]
     assert f9["aged_out"] == r["fleet"][1]["buy"] and f9["replaced"] == f9["buy"] > 0      # year-1 servers replaced
+
+
+def test_electricity_tariff_layers_v0920():
+    from sync.worldbank import apply_tariffs, parse_eurostat
+    # JSON-stat 2.0, as nrg_pc_205 returns it: dims freq, product, nrg_cons, unit, tax, currency, geo, time
+    dims = ["freq", "product", "nrg_cons", "unit", "tax", "currency", "geo", "time"]
+    one = lambda k: {"category": {"index": {k: 0}}}
+    payload = {"id": dims, "size": [1, 1, 1, 1, 1, 1, 3, 2],
+               "dimension": {"freq": one("S"), "product": one("6000"), "nrg_cons": one("MWH2000-19999"),
+                             "unit": one("KWH"), "tax": one("X_VAT"), "currency": one("EUR"),
+                             "geo": {"category": {"index": {"GE": 0, "EL": 1, "FR": 2}}},
+                             "time": {"category": {"index": {"2025-S1": 0, "2025-S2": 1}}}},
+               "value": {"0": 0.07, "1": 0.08, "2": 0.15, "4": 0.12}}       # FR 2025-S2 missing: keeps S1
+    es = parse_eurostat(payload, {"GE": "GEO", "FR": "FRA"}, 1.1)
+    assert es["GEO"] == (pytest.approx(0.088), "2025-S2")
+    assert es["GRC"] == (pytest.approx(0.165), "2025-S1")                 # EL is Greece
+    assert es["FRA"] == (pytest.approx(0.132), "2025-S1")
+    mk = lambda r: {"region": r, "_sources": {}}
+    data = {"KAZ": mk("ECA"), "GEO": mk("ECA"), "ARM": mk("ECA"), "AZE": mk("ECA"), "UZB": mk("ECA"),
+            "TKM": mk("ECA"), "XEX": {"region": "x", "_sources": {}, "electricity_usd_kwh": 0.15}}
+    n = apply_tariffs(data, {"KAZ": (0.099, "2026", "GlobalPetrolPrices (S20)")}, es,
+                      {"GEO": (9.0, "2019"), "ARM": (10.0, "2019"), "AZE": (8.0, "2019")})
+    assert data["KAZ"]["electricity_usd_kwh"] == 0.099 and "S20" in data["KAZ"]["_sources"]["electricity_usd_kwh"]
+    assert data["GEO"]["electricity_usd_kwh"] == pytest.approx(0.088)          # Eurostat beats Doing Business
+    assert data["ARM"]["electricity_usd_kwh"] == pytest.approx(0.10)           # US cents -> USD
+    assert "old" in data["ARM"]["_sources"]["electricity_usd_kwh"]
+    assert data["UZB"]["electricity_usd_kwh"] == pytest.approx(0.0935)        # median of 0.08, 0.088, 0.099, 0.10
+    assert "regional median of 4" in data["UZB"]["_sources"]["electricity_usd_kwh"]
+    assert data["XEX"]["electricity_usd_kwh"] == 0.15                          # test country untouched
+    assert n == {"curated": 1, "eurostat": 1, "doing_business": 2, "regional_median": 2}

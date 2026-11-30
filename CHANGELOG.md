@@ -5,6 +5,12 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.20] - 2026-11-30
+### Added
+- Electricity tariff by country, from the first available of: Setup, a curated table (COMESA 2026 industrial tariffs for 8 Eastern and Southern African countries S126, Ghana PURC 2025 composite tariffs for 8 West African countries S127, Kazakhstan from GlobalPetrolPrices S20), Eurostat non-household 2-20 GWh excluding VAT (synced, S125), Doing Business 2019 price of electricity (synced, labelled old, S128), the regional median. Until now every country used the $0.15 global default.
+### Changed
+- Country inputs table: values formatted (20.8M, 93%, $0.099/kWh); outage data older than 2020 shown as not used; share of firms with outages shown when it decides the grid; the tariff actually used and its source, including the default; civil servants and the public employment share, flagged when older than 2015.
+
 ## [0.9.19] - 2026-11-30
 ### Changed
 - GPU rental delivers the same tokens at the same service level as the API it is compared with. Hyperscalers rent whole 8-GPU servers (a GB300 as the rack), neoclouds single GPUs (S124). On demand keeps one unit running all year at the reserved price, and bills the hours above it at the on-demand price, divided by the utilisation autoscaling can reach: 1 / (burst x SLA headroom) for interactive applications, 0.45 for the staff copilot, capped at 0.6. It was the hours of work / 0.6, as if the fleet followed every minute of demand.
