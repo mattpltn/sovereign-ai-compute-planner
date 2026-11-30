@@ -903,6 +903,13 @@ def server(input, output, session):
                                        f'−{f_["retired"]}' if f_.get("retired") else "") if t)
             if lab:
                 ax.text(y, f_["servers"] + 0.03, lab, ha="center", va="bottom", fontsize=7)
+            if f_["capacity"]:                                   # busiest-hour use of what is installed
+                u = b["sizing"][y]["gpu_need"] / f_["capacity"]
+                ax.annotate(f"{u:.0%}", xy=(y, 0), xycoords=("data", "axes fraction"), xytext=(0, -16),
+                            textcoords="offset points", ha="center", va="top", fontsize=6,
+                            color="#991b1b" if u < 0.5 else "#475569")
+        ax.annotate("used at peak", xy=(0, 0), xycoords="axes fraction", xytext=(-4, -16), textcoords="offset points",
+                    ha="right", va="top", fontsize=6, color="#64748b")
         ax.set_xticks(yrs, [f"Y{y}" for y in yrs], fontsize=7)
         ax.tick_params(axis="y", labelsize=7)
         ax.yaxis.get_major_locator().set_params(integer=True)
@@ -912,7 +919,7 @@ def server(input, output, session):
         ax.set_axisbelow(True)
         ax.legend(fontsize=7, frameon=False, loc="upper left", ncol=1)
         ax.set_ylim(0, max(sv + [1]) * 1.6)
-        fig.subplots_adjust(left=0.07, right=0.98, top=0.95, bottom=0.12)
+        fig.subplots_adjust(left=0.12, right=0.98, top=0.95, bottom=0.22)
         return fig
 
     @render.ui
@@ -928,7 +935,13 @@ def server(input, output, session):
             end = (f"kept in service after the {R}-year refresh period, out of warranty, "
                    f"up to {b['server_life']} years old")
         why = (" (the cheaper of keeping and selling for this portfolio)" if b.get("end_policy_auto") else " (Setup choice)")
-        return ui.p(f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N); "
+        uses = [b["sizing"][y]["gpu_need"] / f["capacity"] for y, f in b["fleet"].items() if f["capacity"]]
+        avg_u = sum(uses) / len(uses) if uses else 0.0
+        idle = (f" Installed capacity is mostly idle: on average {avg_u:.0%} of it is used at the busiest hour, and less "
+                f"the rest of the day. A smaller server size, GPU rental, or sharing idle hours (Setup) would use it better."
+                if uses and avg_u < 0.5 else "")
+        return ui.p(f"Percent under each year (used at peak): share of the installed capacity used at the busiest hour, red below 50%.{idle} "
+                    f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N); "
                     f"servers past the refresh period are retired as soon as newer ones cover the need (−N). Servers are "
                     f"{end}{why}. Servers bought in later years do "
                     f"{b['compute_gain']:.0%} more work per GPU for each year of purchase, so fewer are needed. Peak IT load "
