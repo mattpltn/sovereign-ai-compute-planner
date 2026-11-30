@@ -498,8 +498,9 @@ A government can also commit for several years and negotiate a discount. Publish
 
 The same multiples are applied to B200 and GB300 (assumption). *Reserved* rents the GPUs all year, 24/7, at the reserved price. *On demand* (default) follows the work, with four rules that make the rented capacity deliver the same tokens, at the same service level, as the API it is compared with (v0.9.19):
 
-- *Whole rentable units.* Hyperscalers rent B200 and H200 only as whole 8-GPU servers: AWS sells P6-B200 in a single size, p6-b200.48xlarge, $113.93 an hour for 8 GPUs, offered only in US regions [S124]. The tool rents hyperscaler capacity by whole server (8 GPUs; 72 for a GB300 rack) and neocloud capacity by the GPU.
-- *One unit always running.* An interactive service keeps at least one unit with the model loaded: a new instance and a 70B model take minutes to start, too long for the first request. That unit runs all year and is billed at the reserved price, the cheaper way to pay for 24/7 use.
+- *Whole rentable units.* Hyperscalers rent B200 and H200 only as whole 8-GPU servers: AWS sells P6-B200 in a single size, p6-b200.48xlarge, $113.93 an hour for 8 GPUs, offered only in US regions [S124]. H100 is the exception: AWS (p5.4xlarge, since August 2025) and Azure (NC40ads H100 v5) rent a single H100, at $6.88 and $6.98 an hour on demand in US East, $4.42 with a 1-year AWS reservation; Google's 1-, 2- and 4-GPU H100 are Spot or Flex-start only, not usable for a production service [S129]. The tool rents hyperscaler capacity by the unit of each hardware profile (1 GPU for H100, 8 for H200 and B200, 72 for a GB300 rack) and neocloud capacity by the GPU (v0.9.21).
+- *One copy of the largest model.* Whatever the unit, the rented fleet never has fewer GPUs than one copy of the largest model in use needs: 2 H100 for a 70B model in 8-bit (about 70 GB of weights on 80 GB GPUs, which need tensor parallelism [S130]), 8 H200 or B200 and 4 B300 for a ~670B model (about 700 GB). This also applies at a neocloud (v0.9.21; before, a neocloud could bill one GPU for a model that cannot fit on it).
+- *One unit always running.* An interactive service keeps at least that minimum running, with the model loaded: a new instance and a 70B model take minutes to start, too long for the first request. That unit runs all year and is billed at the reserved price, the cheaper way to pay for 24/7 use.
 - *Autoscaling does not follow bursts.* Above that unit, billed hours are the hours of work divided by the utilisation autoscaling can reach. Applications are sized for minute-scale bursts and SLA headroom that autoscaling (minutes to start) cannot track, so in any hour the rented fleet carries that headroom: an interactive application uses at most 1 ÷ (burst × SLA headroom) of it, 0.45 for the staff copilot, capped at 0.6 (assumption, Low). Batch work uses the cap. The portfolio's figure is weighted by GPU-hours of work. Taking the larger of the running unit and the scaled hours, rather than their sum, is a lower bound on what is billed.
 - *Never more than reserving the peak all year.*
 
@@ -513,7 +514,7 @@ Large on-demand capacity is not always available at hyperscalers, and B200 is no
 
 The API price already includes all of these; integration work on the government side is the same for every option and is not counted.
 
-**One hardware profile for rental and owning.** Since v0.9.19 the hardware is the cheapest for the owned options, and GPU rental is priced on the same GPUs. Before, the cheapest of rental and owning chose it, and a cheap rental on another GPU could change which servers the owned options bought.
+**Hardware for rental and for owning (v0.9.21).** The owned options take the hardware that is cheapest to own (v0.9.19), and GPU rental takes the hardware that is cheapest to rent, chosen separately among all profiles, including an H100 profile that exists only for rental (H100 is the previous generation and no longer the cheapest to buy) and whatever the country's grid, since rented GPUs sit in the provider's data centre. The two choices do not affect each other. The H100 profile takes H200 throughput × 0.78: MLPerf v4.0 put 8 H200 at 31,712 tokens/s on Llama 2 70B against 21,806 for 8 H100, of which up to 14% came from a 1,000 W thermal solution [S130]. Its base price, $2.00 per GPU-hour, is the AWS 1-year reserved price divided by the hyperscaler multiple, which then reproduces $4.43 reserved and $7.12 on demand at a hyperscaler, close to the AWS and Azure list prices [S129]. H100 cannot hold the ~670B model and is not offered for it.
 
 **Serving software on owned GPUs.** By default the NVIDIA AI Enterprise licence, $4,500 per GPU per year [S115], because serving skills are scarce in most low- and middle-income countries. The open-source option (vLLM or SGLang on Kubernetes) has no licence fee; staff is unchanged, which may understate the skills it needs.
 
@@ -534,13 +535,16 @@ Keeping servers is often the dearer policy. Newer GPUs do much more work each (2
 |---|---|---|---|
 | Before v0.9.11 (open market, neocloud, servers replaced at 5 years) | $2.57M | $2.35M | $4.81M |
 | v0.9.11 to v0.9.18 defaults (rental billed for the hours of work ÷ 0.6, no operations cost) | $3.04M | $1.53M | $4.77M |
-| v0.9.19 defaults (hyperscaler on demand: whole 8-GPU servers, one kept running, operations costs) | $3.04M | $5.28M | $4.77M |
+| v0.9.19 defaults (hyperscaler on demand: whole 8-GPU B200 servers, one kept running, operations costs) | $3.04M | $5.28M | $4.77M |
+| v0.9.21 defaults (rental on its cheapest hardware: 8 H200 at a hyperscaler) | $3.04M | $4.11M | $4.77M |
 | Same, GPUs reserved all year | $3.04M | $8.34M | $4.77M |
 | Same, neocloud on demand (single GPUs) | $3.04M | $1.16M | $4.77M |
-| Defaults + open-source software + 30% of idle hours shared | $3.04M | $5.02M | $3.74M |
-| Frontier API + open-source software + 30% of idle hours shared | $5.38M | $5.02M | $3.74M |
+| Defaults + open-source software + 30% of idle hours shared | $3.04M | $3.84M | $3.74M |
+| Frontier API + open-source software + 30% of idle hours shared | $5.38M | $3.84M | $3.74M |
 
-The v0.9.18 rental figure billed 31,810 GPU-hours in year 1 for work needing 19 GPUs at the peak: as if the fleet tracked every minute of demand and dropped to nothing at night. With v0.9.19 rules, year 1 costs $728,752 against $829,521 for the API: one 8-GPU server reserved all year carries the average load, and staff, licence and overhead add $155,705. Over 10 years the API wins, because API prices fall faster and the reserved server does not shrink as newer GPUs need fewer of them. A neocloud renting single GPUs in-country stays the cheapest option, where one exists. At 50,000 users the API costs $0.15M over 10 years and hyperscaler rental $3.93M: the smallest hyperscaler unit is far larger than the work.
+The v0.9.18 rental figure billed 31,810 GPU-hours in year 1 for work needing 19 GPUs at the peak: as if the fleet tracked every minute of demand and dropped to nothing at night. With v0.9.21 rules, year 1 costs $719,905 against $829,521 for the API: one 8-GPU H200 server reserved all year carries the average load, and staff, licence and overhead add $163,134. Over 10 years the API wins, because API prices fall faster and the reserved server does not shrink as newer GPUs need fewer of them. A neocloud renting single GPUs in-country stays the cheapest option, where one exists.
+
+At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10 years (v0.9.19: $3.93M on a whole 8-GPU server), against $0.15M for the API and $2.10M to own. A portfolio that includes a ~670B model (the process and research agents) still needs a full 8-GPU H200 copy at a hyperscaler, rented all year: in the Laos example portfolio that copy alone puts hyperscaler rental at $3.93M over 10 years, the most expensive option; without the two agents it is $1.12M on 2 H100s.
 
 Shared idle hours apply to owned and reserved GPUs only.
 

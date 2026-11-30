@@ -755,4 +755,16 @@
   url: https://databank.worldbank.org/source/doing-business
   used_for: "Electricity tariff fallback, synced: monthly bill of a commercial warehouse in the largest business city, 2019; old and likely higher than a data centre's tariff"
   type: Database (World Bank API)
+- id: S129
+  title: "Single-GPU H100 cloud instances: AWS EC2 p5.4xlarge (August 2025) and Azure NC40ads H100 v5"
+  publisher: Amazon Web Services; Microsoft Azure; prices via instances.vantage.sh and azurespeed.com (2026)
+  url: https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-p5-single-gpu-instances-now-available
+  used_for: "H100 rental profile (P0) and the 1-GPU hyperscaler unit: p5.4xlarge 1 x H100, US East $6.88/h on demand, $4.418 1-year reserved, $2.972 3-year; NC40ads H100 v5 1 x H100 NVL $6.98/h. Google offers 1/2/4-GPU H100 only as Spot or Flex-start"
+  type: Price list
+- id: S130
+  title: "MLPerf Inference v4.0, Llama 2 70B: H200 vs H100"
+  publisher: MLCommons results as reported by NVIDIA and Tom's Hardware (March 2024)
+  url: https://www.tomshardware.com/pc-components/gpus/nvidia-hopper-h200-breaks-mlperf-benchmark-record-with-tensorrt-not-blackwell-submissions-yet-sorry
+  used_for: "H100 throughput = H200 x 0.78: 8 x H100 21,806 tok/s vs 8 x H200 31,712 (+45%), up to 14% of which from a 1,000 W thermal solution; H200 removes the tensor parallelism H100 needs for 70B (2 H100 per copy)"
+  type: Benchmark
 

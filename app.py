@@ -238,7 +238,7 @@ setup_panel = ui.nav_panel(
                  "Volumes you enter are never changed.", class_="hint"),
             ui.card_header("Hardware"),
             ui.input_select("hw", None, {"auto": "Automatic (cheapest allowed; air-cooled only on weak or unknown grids and sites under 1 MW)",
-                                         **{h["id"]: f'{h["id"]} · {h["name"]}' for h in CAT["hardware"]}}),
+                                         **{h["id"]: f'{h["id"]} · {h["name"]}' for h in CAT["hardware"] if not h.get("rental_only")}}),
             ui.input_radio_buttons("speed", "Response speed per user",
                                    {"low": "Fast (~130 tok/s)", "base": "Standard (~95 tok/s)", "high": "Relaxed (~55 tok/s)"},
                                    selected="base", inline=True),
@@ -454,7 +454,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.20 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.21 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -958,7 +958,7 @@ def server(input, output, session):
         r = b["pv_parts"].get("GPU-as-a-service", {})
         if not r.get("rental"):
             return ""
-        return (f'GPU rental, for comparison: {usd(r["rental"])} of GPU-hours, {usd(r.get("staff", 0))} staff, '
+        return (f'GPU rental, for comparison (on {b["rental_hardware_name"]}): {usd(r["rental"])} of GPU-hours, {usd(r.get("staff", 0))} staff, '
                 f'{usd(r.get("software", 0))} software licence, {usd(r.get("cloud_overhead", 0))} cloud overhead '
                 '(support plan, storage, network, egress)'
                 + (f', {usd(r["night_share_value"])} idle hours shared' if r.get("night_share_value") else "")
@@ -1007,6 +1007,11 @@ def server(input, output, session):
             "from providers that mostly process data outside the country, often in the United States, and may move it "
             "between regions. In-region or in-country processing, where a provider offers it, can cost more and must be "
             "agreed in the contract.",
+            ui.br(), ui.br(),
+            ui.tags.b("Hyperscaler GPU rental is usually not in-country either. "),
+            "Most client countries have no hyperscaler region, and the newest GPUs are offered in few regions (B200 at "
+            "AWS only in the United States in 2026). The rental prices are US list prices; the GPUs would sit in the "
+            "nearest region that offers them, with the same data-location question as the API.",
             ui.br(), ui.br(),
             ui.tags.b("Some options may not be available. "),
             "Export controls, sanctions and GPU supply limits can rule out an option or delay it, whatever its cost. "
@@ -1109,7 +1114,10 @@ def server(input, output, session):
                                + (f'reserved all year at ${b["gpu_hour"]:.2f} per GPU-hour' if b["rental_mode"] == "reserved"
                                   else f'on demand at ${b["gpu_hour_on_demand"]:.2f} per GPU-hour, billed for the hours of work / '
                                        f'{b["on_demand_utilisation"]:.0%} used, at least one unit running')
-                               + (f' · rented by whole {b["rental_unit_gpus"]}-GPU server' if b["rental_unit_gpus"] > 1 else " · rented by the GPU")
+                               + f' · on {b["rental_hardware_name"]}'
+                               + (f', rented by whole {b["rental_unit_gpus"]}-GPU server' if b["rental_unit_gpus"] > 1 else ", rented by the GPU")
+                               + (f', at least {b["rental_floor_gpus"]} GPUs to hold one copy of the largest model'
+                                  if b["rental_floor_gpus"] > b["rental_unit_gpus"] else "")
                                + f' · plus staff, licence and {D["cloud_overhead_share"]["value"]:.0%} cloud overhead'),
                 ("Owned servers", ("after 5 years: " + ("sold at auction for " + f'{b["resale_share"]:.0%} of their price'
                                    if b["end_policy"] == "sell" else f'kept in service, {b["server_life"]} years in total')
@@ -1220,8 +1228,9 @@ def server(input, output, session):
                          "servers_installed": f["servers"], "servers_bought": f["buy"], "gpus_installed": f["gpus"],
                          "capacity_installed_year1_gpus": f["capacity"], "work_per_gpu_bought_this_year": b["gain"][y],
                          "gpus_rented_gpu_as_a_service": s_["gpus_rented"],
-                         "gpu_rental_unit_gpus": b["rental_unit_gpus"],
-                         "gpu_hours_of_work": s_["busy_h"] * 365 / b["gain"][y],
+                         "gpu_rental_hardware": b["rental_hardware"], "gpu_rental_unit_gpus": b["rental_unit_gpus"],
+                         "gpu_rental_minimum_gpus": b["rental_floor_gpus"],
+                         "gpu_hours_of_work": s_.get("rental_work_h", s_["busy_h"] * 365 / b["gain"][y]),
                          "gpu_hours_billed_gpu_as_a_service": s_.get("gpu_hours_billed", 0.0),
                          "gpus_rented_on_average": s_.get("gpus_rented_avg", 0.0),
                          "it_load_kw": f["gpus"] * hw["kw_per_gpu"], "facility_load_kw": f["gpus"] * hw["kw_per_gpu"] * b["pue"],
@@ -1281,7 +1290,9 @@ def server(input, output, session):
                 ("api_commit_discount_pct", num(input.api_disc()) or 0, "Setup (S111)"),
                 ("gpu_rental_reference", b["rental_reference"], "Setup (S112, S113, S11)"),
                 ("gpu_rental_mode", b["rental_mode"], "Setup"),
-                ("rental_unit_gpus", b["rental_unit_gpus"], "hyperscalers rent whole servers"),
+                ("gpu_rental_hardware", b["rental_hardware_name"], "cheapest rental hardware (S129, S130)"),
+                ("rental_unit_gpus", b["rental_unit_gpus"], "smallest rentable unit for this hardware (S124, S129)"),
+                ("rental_minimum_gpus", b["rental_floor_gpus"], "one copy of the largest model in use"),
                 ("on_demand_utilisation_used", b["on_demand_utilisation"], "1 / (burst x SLA headroom), capped"),
                 ("gpu_hour_usd_reserved", b["gpu_hour"], ""), ("gpu_hour_usd_on_demand", b["gpu_hour_on_demand"], ""),
                 ("software_stack", input.sw(), "Setup (S115)"),
@@ -1313,10 +1324,13 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
                                refresh period they are kept in service or sold at auction (see 7_assumptions). kW = GPUs x kW per GPU (x PUE for the facility).
                                Energy uses the GPUs installed: (idle share + (1 - idle share) x utilisation of GPUs
                                installed) x kW x 8,760 h x PUE x tariff.
-                               GPU rental delivers the same work as the API. GPUs rented = GPUs needed / work per GPU,
-                               rounded up to whole rentable units (8-GPU server at a hyperscaler, 1 GPU at a neocloud).
+                               GPU rental delivers the same work as the API, on its own cheapest hardware (can differ
+                               from the owned servers; see 7_assumptions). GPUs rented = GPUs needed / work per GPU,
+                               rounded up to whole rentable units (hyperscaler: 1 GPU for H100, 8 for H200 and B200,
+                               72 for a GB300 rack; neocloud: 1 GPU), and at least one copy of the largest model
+                               (minimum GPUs, e.g. 2 H100 for a 70B model, 8 H200 for a ~670B model).
                                Reserved: billed GPU-hours = GPUs rented x 8,760.
-                               On demand: billed GPU-hours = max(unit x 8,760, GPU-hours of work / on-demand utilisation),
+                               On demand: billed GPU-hours = max(minimum GPUs x 8,760, GPU-hours of work / on-demand utilisation),
                                at most GPUs rented x 8,760; the unit kept running is paid at the reserved price, the rest
                                at the on-demand price. On-demand utilisation = 1 / (burst x SLA headroom) per interactive
                                application, capped at 0.6, weighted by GPU-hours of work (value in 7_assumptions).
