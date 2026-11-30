@@ -5,6 +5,12 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.22] - 2026-11-30
+### Changed
+- Servers chart: one unit for bars and line. The bar is the capacity installed, in year-1 servers, with the number of physical servers in white inside it; the line is the need at the busiest hour, so it never rises above the bar. Before, bars counted servers while the line counted work, so from year 6 two newer servers sat below a need of 5. The dashed capacity line is gone (it is now the bar); the legend sits above the chart.
+### Fixed
+- Servers sold at the end of the refresh period without a replacement were not labelled: now shown as −N.
+
 ## [0.9.21] - 2026-11-30
 ### Added
 - H100 single-GPU rental profile (rental only): H200 throughput x 0.78 (MLPerf v4.0, S130), $2.00 base per GPU-hour, $4.43 reserved and $7.12 on demand at a hyperscaler, matching AWS p5.4xlarge and Azure NC40ads H100 v5 (S129). Not offered for the ~670B model.
