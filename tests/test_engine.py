@@ -583,6 +583,17 @@ def _opts(apps, meta, iso="GHA", **kw):
     return compare(p, CAT, D, None, meta)
 
 
+def _eval(apps, meta, hw_id, iso="GHA", **kw):
+    """One hardware profile, base scenario: for checks that must not depend on the hardware choice."""
+    from engine.options import evaluate
+    c = dict(COUNTRIES_[iso], iso3=iso)
+    p = with_no_placement(build_profile(c, "Base", apps, ARCH, dict(D["class_to_tier"])))
+    for k, v in kw.items():
+        setattr(p, k, v)
+    hw = next(h for h in CAT["hardware"] if h["id"] == hw_id)
+    return evaluate(p, D, hw, D["api_prices_fallback"], meta, "base")
+
+
 APPS3 = [dict(COP, uid="cop", volume=40000), dict(uid="tut", name="Tutor", type="tutor", volume=200000, data_class=2),
          dict(uid="doc", name="Docs", type="document_extraction", volume=10000, data_class=3)]
 META3 = {"cop": {"start_year": 1, "growth": 0.1}, "tut": {"start_year": 3, "growth": 0.3}, "doc": {"start_year": 2, "growth": 0}}
@@ -627,8 +638,9 @@ def test_fleet_covers_need_and_refreshes():
 def test_compute_gain_lowers_rental_and_owned_costs():
     flat = {"cop": {"start_year": 1, "growth": 0}}
     big = [dict(COP, uid="cop", volume=400000)]                     # enough GPUs for the gain to show
-    a = _opts(big, flat, finance=dict(_gain(0.0), server_life_years=5))["total"]["base"]
-    b = _opts(big, flat, finance=dict(_gain(0.25), server_life_years=5))["total"]["base"]
+    nc = dict(server_life_years=5, gpu_rental_reference="neocloud")          # single GPUs: the gain shows in rentals
+    a = _opts(big, flat, finance=dict(_gain(0.0), **nc))["total"]["base"]
+    b = _opts(big, flat, finance=dict(_gain(0.25), **nc))["total"]["base"]
     assert b["gain"][6] == pytest.approx(1.25 ** 5)
     assert b["pv"]["API"] == pytest.approx(a["pv"]["API"])        # API prices have their own decline
     assert b["pv"]["GPU-as-a-service"] < a["pv"]["GPU-as-a-service"]
@@ -654,8 +666,8 @@ def test_colocation_price_lookup():
 
 
 def test_existing_data_centre_drops_build():
-    a = _opts(APPS3, META3)["total"]["base"]
-    b = _opts(APPS3, META3, gov_dc="ready")["total"]["base"]
+    a = _eval(APPS3, META3, "P3")
+    b = _eval(APPS3, META3, "P3", gov_dc="ready")
     assert a["pv_parts"]["Owned + own data centre"]["facility_build"] > 0
     assert b["pv_parts"]["Owned + own data centre"]["facility_build"] == 0
     assert b["pv"]["Owned + colocation"] == pytest.approx(a["pv"]["Owned + colocation"])
@@ -837,16 +849,37 @@ def test_api_reference_prices():
 
 
 def test_gpu_rental_reference_and_on_demand():
-    run_ = lambda **f: _opts(APPS3[:1], FLAT, finance=f)["total"]["base"]
+    run_ = lambda **f: _eval(APPS3[:1], FLAT, "P3", finance=f)
     neo, hyp = (run_(gpu_rental_reference="neocloud", gpu_rental_mode="reserved"),
                 run_(gpu_rental_reference="hyperscaler", gpu_rental_mode="reserved"))
     assert hyp["gpu_hour"] == pytest.approx(neo["gpu_hour"] * 2.216)
-    assert hyp["pv"]["GPU-as-a-service"] == pytest.approx(neo["pv"]["GPU-as-a-service"] * 2.216)
+    assert neo["rental_unit_gpus"] == 1 and hyp["rental_unit_gpus"] == 8          # hyperscalers rent whole servers
+    assert hyp["sizing"][1]["gpus_rented"] % 8 == 0
     od = run_(gpu_rental_reference="hyperscaler", gpu_rental_mode="on_demand")
     assert od["gpu_hour_on_demand"] == pytest.approx(neo["gpu_hour"] * 3.56)
-    s = od["sizing"][1]                                             # billed hours: work / 0.6, at most all year
-    assert s["gpu_hours_billed"] <= s["gpus_rented"] * 8760 + 1e-6
-    assert s["gpu_hours_billed"] == pytest.approx(min(s["gpus_rented"] * 8760, s["busy_h"] * 365 / 0.6))
+    s = od["sizing"][1]                     # billed: work / utilisation, at least one unit all year, at most the peak
+    work = s["busy_h"] * 365
+    assert s["gpu_hours_billed"] == pytest.approx(min(s["gpus_rented"] * 8760, max(8 * 8760, work / od["on_demand_utilisation"])))
+    assert od["on_demand_utilisation"] == pytest.approx(1 / (2 * 1.1))             # copilot: burst 2, SLA headroom 1.1
+    h = s["gpu_hours_billed"]                       # the unit kept running is reserved, the rest on demand
+    rent = od["yearly_parts"]["GPU-as-a-service"][1]["rental"]
+    assert rent == pytest.approx(min(s["gpus_rented"] * 8760 * od["gpu_hour"],
+                                     8 * 8760 * od["gpu_hour"] + (h - 8 * 8760) * od["gpu_hour_on_demand"]))
+
+
+def test_rental_carries_operations_costs():
+    r = _eval(APPS3[:1], FLAT, "P3", finance={"gpu_rental_reference": "neocloud"})
+    y1 = r["yearly_parts"]["GPU-as-a-service"][1]
+    assert set(y1) == {"rental", "staff", "software", "cloud_overhead"}
+    assert y1["cloud_overhead"] == pytest.approx(0.10 * y1["rental"])
+    avg = r["sizing"][1]["gpus_rented_avg"]
+    assert y1["staff"] == pytest.approx((1 + avg / 200) * D["cost_per_fte_usd"]["value"])
+    assert r["yearly"]["GPU-as-a-service"][1] == pytest.approx(sum(y1.values()))
+    os_ = _eval(APPS3[:1], FLAT, "P3", finance={"gpu_rental_reference": "neocloud", "software_stack": "open_source"})
+    assert os_["yearly_parts"]["GPU-as-a-service"][1]["software"] == 0
+    # Apples to apples: rental delivers at least the work the API is paid for
+    s = r["sizing"][1]
+    assert s["gpu_hours_billed"] >= s["busy_h"] * 365 - 1e-6
 
 
 def test_software_stack_and_server_life():

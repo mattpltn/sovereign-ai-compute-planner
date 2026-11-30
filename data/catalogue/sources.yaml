@@ -719,3 +719,16 @@
   url: https://gpusmith.com/articles/en/nvidia-hgx-b300-price-specs
   used_for: "HGX B300 baseboard, OEM server and DGX B300 prices from $420,000 to $714,000; on-demand rental $7.10 to $17.80 per GPU-hour (Telnyx, October 2026)"
   type: Price guide
+- id: S123
+  title: "AWS Support plan pricing"
+  publisher: Amazon Web Services (2026)
+  url: https://aws.amazon.com/premiumsupport/pricing
+  used_for: "Support billed as a sliding share of monthly AWS charges: Business 10% to $10k, 7% to $80k, 5% to $250k, 3% above; Enterprise 10% to $150k, 7% to $500k, 5% to $1M, 3% above, with monthly minimums"
+  type: Price list
+- id: S124
+  title: "Amazon EC2 P6-B200 instances: sizes, regions and price"
+  publisher: Amazon Web Services; Vantage instance pricing (2026)
+  url: https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-ec2-p6-b200-aws-govcloud
+  used_for: "P6-B200 offered in one size, p6-b200.48xlarge (8 B200 GPUs), in US West (Oregon), US East (N. Virginia, Ohio) and GovCloud (US-West) (May 2026); on demand $113.9328 an hour (instances.vantage.sh), $14.24 per GPU-hour"
+  type: Product announcement and price list
+

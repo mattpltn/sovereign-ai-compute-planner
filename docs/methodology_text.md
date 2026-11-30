@@ -369,6 +369,7 @@ API / managed(y)    = price(y) × [ growth(y) × Σ ( uncached input (M) × inpu
                                                    + output (M) × output price ) × API multiplier
                                    + non-LLM and batch GPUs(y) × 8,760 × $/GPU-hour ]
 GPU-as-a-service(y) = price(y) × GPUs(y) × 8,760 × $/GPU-hour
+  (v0.1 tier view. The four-option view, Section 11a, adds rentable units, on-demand billing and operations costs)
 Owned:
   facility capex (year 1)      = IT MW in the last year × facility cost per MW
   GPU purchase (each refresh)  = GPUs needed at the end of the cycle × capex per GPU × price(first year of cycle)
@@ -417,7 +418,7 @@ The global demand growth setting is replaced by these per-application rates (old
 | Option | Cost each year |
 |---|---|
 | API | Language-model tokens × API prices (cached input at a discount, Section 11). Other AI work at per-unit cloud API prices (table below). Work with no cloud API is priced as rented GPUs (marked † in the results); below 0.25 GPU it runs on existing servers. |
-| GPU rental (GPU-as-a-service) | On demand (default): hours of work ÷ 0.6 × on-demand price, never more than renting all year. Reserved: GPUs needed that year (newer GPUs do more each, below) × 8,760 hours × reserved price. Rented capacity follows demand year by year. |
+| GPU rental (GPU-as-a-service) | On demand (default): one rentable unit reserved all year, plus the hours of work ÷ utilisation reached by autoscaling above it at the on-demand price, never more than reserving the peak all year. Reserved: GPUs needed that year (newer GPUs do more each, below), in whole rentable units, × 8,760 hours × reserved price. Both add staff, software licence and cloud overhead (v0.9.19). Rented capacity follows demand year by year. |
 | Own + colocation | Server purchases (whole 8-GPU servers, bought when the pooled need exceeds what is installed; after 5 years kept in service or sold at auction, below; optionally one spare server, N+1) + network, storage and security equipment (15% of each server purchase) + software + GPU maintenance + staff + energy (IT energy × PUE × tariff, paid to the operator) + colocation fee (installed IT kW × price per kW per month × 12). |
 | Own + own data centre | The same server, software, maintenance, staff and energy lines + facility build in the first year with demand + facility maintenance every year from then on. If an existing facility has spare power and cooling (Setup), there is no build and no facility maintenance cost. |
 
@@ -495,7 +496,24 @@ A government can also commit for several years and negotiate a discount. Publish
 | AWS p5en | $7.91 [S113] | up to -40% [S113] |
 | Average used | $9.255 = 3.56 × neocloud | $5.76 = 2.216 × neocloud |
 
-The same multiples are applied to B200 and GB300 (assumption). *On demand* (default) bills only the hours of work, switching GPUs off when they are not needed, divided by 0.6 for autoscaling headroom (assumption, Low), at the on-demand price, and never more than renting all year. *Reserved* rents the GPUs all year, 24/7, at the reserved price. On demand suits work concentrated in office hours; large on-demand capacity is not always available at hyperscalers.
+The same multiples are applied to B200 and GB300 (assumption). *Reserved* rents the GPUs all year, 24/7, at the reserved price. *On demand* (default) follows the work, with four rules that make the rented capacity deliver the same tokens, at the same service level, as the API it is compared with (v0.9.19):
+
+- *Whole rentable units.* Hyperscalers rent B200 and H200 only as whole 8-GPU servers: AWS sells P6-B200 in a single size, p6-b200.48xlarge, $113.93 an hour for 8 GPUs, offered only in US regions [S124]. The tool rents hyperscaler capacity by whole server (8 GPUs; 72 for a GB300 rack) and neocloud capacity by the GPU.
+- *One unit always running.* An interactive service keeps at least one unit with the model loaded: a new instance and a 70B model take minutes to start, too long for the first request. That unit runs all year and is billed at the reserved price, the cheaper way to pay for 24/7 use.
+- *Autoscaling does not follow bursts.* Above that unit, billed hours are the hours of work divided by the utilisation autoscaling can reach. Applications are sized for minute-scale bursts and SLA headroom that autoscaling (minutes to start) cannot track, so in any hour the rented fleet carries that headroom: an interactive application uses at most 1 ÷ (burst × SLA headroom) of it, 0.45 for the staff copilot, capped at 0.6 (assumption, Low). Batch work uses the cap. The portfolio's figure is weighted by GPU-hours of work. Taking the larger of the running unit and the scaled hours, rather than their sum, is a lower bound on what is billed.
+- *Never more than reserving the peak all year.*
+
+Large on-demand capacity is not always available at hyperscalers, and B200 is not offered in most client-country regions; reserving removes the first risk, not the second.
+
+**Operating rented GPUs (v0.9.19).** Renting GPUs is running your own model on someone else's hardware. Three costs are added to the rental, and to the GPUs the API option rents for work with no API:
+
+- *Staff:* 1 FTE plus 1 per 200 GPUs rented on average (serving stack, autoscaling, model updates, security, on-call), half the owned ratios because there is no hardware to run (assumption, Low).
+- *Software:* the same serving licence as owned GPUs (NVIDIA AI Enterprise, $4,500 per GPU per year [S115]), per GPU rented on average; none with the open-source option.
+- *Cloud overhead:* 10% of the rental for the support plan and the services around the GPUs. AWS support is billed as a sliding share of the monthly bill, 10% on the first slice down to 3% above it, about 5-7% for a $20,000 to $500,000 monthly bill [S123]; storage, load balancing, logging and egress add about 3-5% (assumption, Low).
+
+The API price already includes all of these; integration work on the government side is the same for every option and is not counted.
+
+**One hardware profile for rental and owning.** Since v0.9.19 the hardware is the cheapest for the owned options, and GPU rental is priced on the same GPUs. Before, the cheapest of rental and owning chose it, and a cheap rental on another GPU could change which servers the owned options bought.
 
 **Serving software on owned GPUs.** By default the NVIDIA AI Enterprise licence, $4,500 per GPU per year [S115], because serving skills are scarce in most low- and middle-income countries. The open-source option (vLLM or SGLang on Kubernetes) has no licence fee; staff is unchanged, which may understate the skills it needs.
 
@@ -515,12 +533,16 @@ Keeping servers is often the dearer policy. Newer GPUs do much more work each (2
 | Settings | API | GPU rental | Own + colocation |
 |---|---|---|---|
 | Before v0.9.11 (open market, neocloud, servers replaced at 5 years) | $2.57M | $2.35M | $4.81M |
-| v0.9.11 defaults (hyperscaler API; hyperscaler GPUs on demand; servers replaced and sold, the cheaper policy here) | $3.04M | $1.53M | $4.77M |
-| Same, GPUs reserved all year | $3.04M | $5.21M | $4.77M |
-| Defaults + open-source software + 30% of idle hours shared | $3.04M | $1.53M | $3.74M |
-| Frontier API + open-source software + 30% of idle hours shared | $5.38M | $1.53M | $3.74M |
+| v0.9.11 to v0.9.18 defaults (rental billed for the hours of work ÷ 0.6, no operations cost) | $3.04M | $1.53M | $4.77M |
+| v0.9.19 defaults (hyperscaler on demand: whole 8-GPU servers, one kept running, operations costs) | $3.04M | $5.28M | $4.77M |
+| Same, GPUs reserved all year | $3.04M | $8.34M | $4.77M |
+| Same, neocloud on demand (single GPUs) | $3.04M | $1.16M | $4.77M |
+| Defaults + open-source software + 30% of idle hours shared | $3.04M | $5.02M | $3.74M |
+| Frontier API + open-source software + 30% of idle hours shared | $5.38M | $5.02M | $3.74M |
 
-On demand is the cheapest way to serve office-hour demand: GPUs are paid only while they work, even at 3.56 times the neocloud price. It assumes the hyperscaler has the capacity when needed, which is not guaranteed for large fleets; reserving removes that risk at a higher cost. Shared idle hours apply to owned and reserved GPUs only.
+The v0.9.18 rental figure billed 31,810 GPU-hours in year 1 for work needing 19 GPUs at the peak: as if the fleet tracked every minute of demand and dropped to nothing at night. With v0.9.19 rules, year 1 costs $728,752 against $829,521 for the API: one 8-GPU server reserved all year carries the average load, and staff, licence and overhead add $155,705. Over 10 years the API wins, because API prices fall faster and the reserved server does not shrink as newer GPUs need fewer of them. A neocloud renting single GPUs in-country stays the cheapest option, where one exists. At 50,000 users the API costs $0.15M over 10 years and hyperscaler rental $3.93M: the smallest hyperscaler unit is far larger than the work.
+
+Shared idle hours apply to owned and reserved GPUs only.
 
 Independent studies that find owning cheaper compare it with frontier APIs or hyperscaler on-demand prices; against the cheapest open-model APIs, owning rarely wins [S116]. The tool shows both, by its choice of reference.
 
