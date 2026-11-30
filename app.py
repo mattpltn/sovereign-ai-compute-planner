@@ -1220,11 +1220,16 @@ def server(input, output, session):
                          "servers_installed": f["servers"], "servers_bought": f["buy"], "gpus_installed": f["gpus"],
                          "capacity_installed_year1_gpus": f["capacity"], "work_per_gpu_bought_this_year": b["gain"][y],
                          "gpus_rented_gpu_as_a_service": s_["gpus_rented"],
+                         "gpu_rental_unit_gpus": b["rental_unit_gpus"],
+                         "gpu_hours_of_work": s_["busy_h"] * 365 / b["gain"][y],
+                         "gpu_hours_billed_gpu_as_a_service": s_.get("gpu_hours_billed", 0.0),
+                         "gpus_rented_on_average": s_.get("gpus_rented_avg", 0.0),
                          "it_load_kw": f["gpus"] * hw["kw_per_gpu"], "facility_load_kw": f["gpus"] * hw["kw_per_gpu"] * b["pue"],
                          "utilisation_of_gpus_needed": s_["utilisation"],
                          "utilisation_of_gpus_installed": (s_["utilisation"] * s_["gpus"] / f["capacity"]) if f["gpus"] else 0.0,
                          "equivalent_tokens_per_year_m": s_["annual_eq_m"],
-                         "api_tokens_cost_usd": s_["api_llm"], "api_other_ai_cost_usd": s_["api_nt"]})
+                         "api_tokens_cost_usd": s_["api_llm"], "api_other_ai_cost_usd": s_["api_nt"],
+                         "api_option_rented_gpus_cost_usd": s_.get("api_gpu_fallback", 0.0) + s_.get("api_gpu_fallback_fixed", 0.0)})
         files["4_capacity_by_year.csv"] = csv(rows)
         # 5. yearly cost by option and item
         rows = []
@@ -1305,11 +1310,21 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
                                tokens/year use active days per year (working, school or calendar days).
 4_capacity_by_year.csv         All applications pooled each year: GPUs = summed peaks x pooling factor / tokens/s per GPU,
                                plus other AI work. Servers are bought when the need exceeds what is installed, after the
-                               refresh period they are kept in service or sold at auction (see 6_assumptions). kW = GPUs x kW per GPU (x PUE for the facility).
+                               refresh period they are kept in service or sold at auction (see 7_assumptions). kW = GPUs x kW per GPU (x PUE for the facility).
                                Energy uses the GPUs installed: (idle share + (1 - idle share) x utilisation of GPUs
                                installed) x kW x 8,760 h x PUE x tariff.
+                               GPU rental delivers the same work as the API. GPUs rented = GPUs needed / work per GPU,
+                               rounded up to whole rentable units (8-GPU server at a hyperscaler, 1 GPU at a neocloud).
+                               Reserved: billed GPU-hours = GPUs rented x 8,760.
+                               On demand: billed GPU-hours = max(unit x 8,760, GPU-hours of work / on-demand utilisation),
+                               at most GPUs rented x 8,760; the unit kept running is paid at the reserved price, the rest
+                               at the on-demand price. On-demand utilisation = 1 / (burst x SLA headroom) per interactive
+                               application, capped at 0.6, weighted by GPU-hours of work (value in 7_assumptions).
 5_costs_by_year_and_item.csv   Yearly cost of each option by item, the discount factor and the present value.
-                               API and GPU rental are shown as totals.
+                               API is shown as a total. GPU rental items: rental (GPU-hours x price), staff
+                               ((1 + GPUs rented on average / 200) x cost per FTE), software (GPUs rented on average x
+                               licence per GPU-year, 0 with open source), cloud_overhead (10% of rental), and
+                               night_share_value when idle hours are shared.
 6_options_per_application.csv  Each application priced alone, and the portfolio priced together.
 7_assumptions.csv              Every price, factor and default used, with its source ID (see the methodology).
 """
