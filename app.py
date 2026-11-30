@@ -454,7 +454,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.12 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.13 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -898,8 +898,11 @@ def server(input, output, session):
             ax.step(yrs, capy, where="mid", color="#64748b", lw=1.2, ls="--", label="capacity (in year-1 servers)")
         sv = [max(a, c) for a, c in zip(sv, capy)]
         for y in yrs:
-            if b["fleet"][y]["buy"]:
-                ax.text(y, b["fleet"][y]["servers"] + 0.03, f'+{b["fleet"][y]["buy"]}', ha="center", va="bottom", fontsize=7)
+            f_ = b["fleet"][y]
+            lab = " ".join(t for t in (f'+{f_["buy"]}' if f_["buy"] else "",
+                                       f'−{f_["retired"]}' if f_.get("retired") else "") if t)
+            if lab:
+                ax.text(y, f_["servers"] + 0.03, lab, ha="center", va="bottom", fontsize=7)
         ax.set_xticks(yrs, [f"Y{y}" for y in yrs], fontsize=7)
         ax.tick_params(axis="y", labelsize=7)
         ax.yaxis.get_major_locator().set_params(integer=True)
@@ -918,8 +921,16 @@ def server(input, output, session):
             return None
         b = opt()["total"]["base"]
         hw = {h["id"]: h["name"] for h in CAT["hardware"]}[b["hardware"]]
-        return ui.p(f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N), "
-                    f"replaced after {D['gpu_refresh_years']['value']} years, and never sold. Servers bought in later years do "
+        R = D['gpu_refresh_years']['value']
+        if b["end_policy"] == "sell":
+            end = (f"replaced after {R} years and sold at auction for {b['resale_share']:.0%} of their price")
+        else:
+            end = (f"kept in service after the {R}-year refresh period, out of warranty, "
+                   f"up to {b['server_life']} years old")
+        why = (" (the cheaper of keeping and selling for this portfolio)" if b.get("end_policy_auto") else " (Setup choice)")
+        return ui.p(f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N); "
+                    f"servers past the refresh period are retired as soon as newer ones cover the need (−N). Servers are "
+                    f"{end}{why}. Servers bought in later years do "
                     f"{b['compute_gain']:.0%} more work per GPU for each year of purchase, so fewer are needed. Peak IT load "
                     f"{b['peak_it_kw']:,.0f} kW ({b['peak_facility_kw']:,.0f} kW with cooling, PUE {b['pue']:.2f}). "
                     f"An own data centre is built for {b['design_it_kw']:,.0f} kW of IT: the peak plus "
@@ -1260,8 +1271,8 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
                                growth factor = 0 before the start year, (1 + growth)^(year - start) after.
                                tokens/year use active days per year (working, school or calendar days).
 4_capacity_by_year.csv         All applications pooled each year: GPUs = summed peaks x pooling factor / tokens/s per GPU,
-                               plus other AI work. Servers are bought when the need exceeds what is installed, replaced
-                               after the refresh period, never sold. kW = GPUs x kW per GPU (x PUE for the facility).
+                               plus other AI work. Servers are bought when the need exceeds what is installed, after the
+                               refresh period they are kept in service or sold at auction (see 6_assumptions). kW = GPUs x kW per GPU (x PUE for the facility).
                                Energy uses the GPUs installed: (idle share + (1 - idle share) x utilisation of GPUs
                                installed) x kW x 8,760 h x PUE x tariff.
 5_costs_by_year_and_item.csv   Yearly cost of each option by item, the discount factor and the present value.

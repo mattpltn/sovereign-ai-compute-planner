@@ -5,6 +5,12 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.13] - 2026-11-30
+### Fixed
+- The note under "Servers installed by year" still said servers were "replaced after 5 years, and never sold". It now states the policy used (kept in service to the end of their life, or sold at auction) and whether it was chosen automatically. Same fix in the export README and the methodology table.
+### Changed
+- Owned servers past the refresh period are retired, oldest first, as soon as newer servers cover the need on their own (shown as −N on the chart). Before, a year-1 server could keep running a year after one new server had made it redundant, paying double maintenance, licence, power and space.
+
 ## [0.9.12] - 2026-11-25
 ### Added
 - Owned servers after the 5-year refresh period: kept in service up to 8 years, or replaced and sold at auction for 5% of their price (S117, assumption). By default the tool takes the cheaper of the two and says which. Results show the auction proceeds as a negative cost.

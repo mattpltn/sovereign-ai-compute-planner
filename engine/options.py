@@ -192,10 +192,18 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         buy = _roundup((need_cap - have_cap) / (k * gain[y])) if need_cap > have_cap + 1e-9 else 0
         if buy:
             cohorts.append((y, buy))
+        # Retire out-of-warranty servers, oldest first, as soon as the rest covers the need: an operator does not keep
+        # paying double maintenance, licences, power and space for servers newer ones have made redundant (v0.9.13).
+        retired = 0
+        for b_, n_ in sorted(cohorts):
+            if y - b_ >= R and need_cap and sum(n * k * gain[bb] for bb, n in cohorts if (bb, n) != (b_, n_)) >= need_cap - 1e-9:
+                cohorts.remove((b_, n_))
+                retired += n_
+                sold[y] += n_ * k * capex_gpu * price[b_] * resale
         active = sum(n for _, n in cohorts) if (need_cap or cohorts) else 0
         cap = sum(n * k * gain[b] for b, n in cohorts)
         old = sum(n for b, n in cohorts if y - b >= R)       # past the refresh period: kept, out of warranty
-        fleet[y] = dict(servers=active, gpus=active * k, buy=buy, capacity=cap, gpus_old=old * k)
+        fleet[y] = dict(servers=active, gpus=active * k, buy=buy, retired=retired, capacity=cap, gpus_old=old * k)
     peak_it_kw = max((f["gpus"] for f in fleet.values()), default=0) * kw_gpu
     first = next((y for y in yrs if fleet[y]["gpus"]), None)
     # Own data centre: built once, in the first year of use, for the peak installed IT load plus a spare buffer.
