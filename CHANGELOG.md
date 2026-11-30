@@ -5,6 +5,11 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.15] - 2026-11-30
+### Changed
+- Servers chart: a discreet row under the years shows the share of installed capacity used at the busiest hour (red below 50%), and the note warns when the capacity is mostly idle. (Pushed for 0.9.13 after that release was merged, so it never shipped.)
+- Hardware list in order of size and cooling: H200 air, B200 air, B300 liquid, GB300 NVL72 rack last.
+
 ## [0.9.14] - 2026-11-30
 ### Added
 - Hardware profile P4, HGX B300 8-GPU, liquid-cooled: liquid cooling in 8-GPU steps, without the 72-GPU rack minimum. 1.9 kW per GPU (S120), $60,000 per GPU (S122), measured B200 throughput with no gain credited. Sources S118-S122.
@@ -17,7 +22,6 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 - The note under "Servers installed by year" still said servers were "replaced after 5 years, and never sold". It now states the policy used (kept in service to the end of their life, or sold at auction) and whether it was chosen automatically. Same fix in the export README and the methodology table.
 ### Changed
 - Owned servers past the refresh period are retired, oldest first, as soon as newer servers cover the need on their own (shown as −N on the chart). Before, a year-1 server could keep running a year after one new server had made it redundant, paying double maintenance, licence, power and space.
-- Servers chart: a discreet row under the years shows the share of installed capacity used at the busiest hour (red below 50%), and the note warns when the capacity is mostly idle.
 
 ## [0.9.12] - 2026-11-25
 ### Added
