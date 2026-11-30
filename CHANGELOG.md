@@ -12,6 +12,7 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 ### Added
 - Operations costs for rented GPUs, also for GPUs the API option rents where no API exists: staff (1 FTE + 1 per 200 GPUs), the serving software licence (none with open source), and 10% cloud overhead (support plan, storage, network, egress; S123). Shown under "Where the money goes" and in the CSV export.
 - Sources S123 (AWS support pricing) and S124 (P6-B200 sizes, regions and price).
+- Full calculation (ZIP): rentable unit, GPU-hours of work, GPU-hours billed and GPUs rented on average in 4_capacity_by_year.csv; GPU rental cost items (rental, staff, software, cloud overhead) in 5_costs_by_year_and_item.csv; the rental formulas in README.txt.
 
 ## [0.9.18] - 2026-11-30
 ### Changed
