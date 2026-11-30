@@ -454,7 +454,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.21 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.22 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -892,19 +892,28 @@ def server(input, output, session):
         need = [b["sizing"][y]["gpu_need"] / kk for y in yrs]
         capy = [b["fleet"][y]["capacity"] / kk for y in yrs]
         fig, ax = plt.subplots(figsize=(7, 3))
-        ax.bar(yrs, sv, width=0.6, color="#9db8d9", label="installed")
+        # One unit for everything (v0.9.22): work, in year-1 servers. Bar = capacity installed, line = need. The number
+        # of physical servers is written inside the bar: a newer server does more work, so 2 can carry a need of 5.
+        gain_on = bool(b["compute_gain"])
+        ax.bar(yrs, capy, width=0.6, color="#9db8d9",
+               label="capacity (white: number of servers)" if gain_on else "servers installed")
+        # The need never exceeds the bar: servers are bought as soon as it would (v0.9.22).
         ax.plot(yrs, need, color="#1f5fa8", lw=2, marker="o", ms=4, label="needed at the busiest hour")
-        if b["compute_gain"]:
-            ax.step(yrs, capy, where="mid", color="#64748b", lw=1.2, ls="--", label="capacity (in year-1 servers)")
-        sv = [max(a, c) for a, c in zip(sv, capy)]
-        for y in yrs:
+        if gain_on:
+            ax.set_ylabel("year-1 servers", fontsize=7, color="#475569")
+        sv = [max(a, c, n) for a, c, n in zip(sv, capy, need)]
+        for y, c in zip(yrs, capy):
             f_ = b["fleet"][y]
+            if gain_on and f_["servers"]:
+                ax.annotate(f'{f_["servers"]}', xy=(y, 0), xytext=(0, 3), textcoords="offset points", ha="center",
+                            va="bottom", fontsize=8, color="white", fontweight="bold")
             add = f_["buy"] - f_.get("replaced", 0)
+            gone = f_.get("retired", 0) + max(0, f_.get("aged_out", 0) - f_.get("replaced", 0))
             lab = " ".join(t for t in (f'↻{f_["replaced"]}' if f_.get("replaced") else "",
                                        f'+{add}' if add else "",
-                                       f'−{f_["retired"]}' if f_.get("retired") else "") if t)
+                                       f'−{gone}' if gone else "") if t)
             if lab:
-                ax.text(y, f_["servers"] + 0.03, lab, ha="center", va="bottom", fontsize=7)
+                ax.text(y, max(c, need[yrs.index(y)]) + 0.08, lab, ha="center", va="bottom", fontsize=7)
             if f_["capacity"]:                                   # busiest-hour use of what is installed
                 u = b["sizing"][y]["gpu_need"] / f_["capacity"]
                 ax.annotate(f"{u:.0%}", xy=(y, 0), xycoords=("data", "axes fraction"), xytext=(0, -16),
@@ -919,9 +928,10 @@ def server(input, output, session):
         ax.spines[["top", "right"]].set_visible(False)
         ax.grid(axis="y", color="#e5e7eb", lw=0.6)
         ax.set_axisbelow(True)
-        ax.legend(fontsize=7, frameon=False, loc="upper left", ncol=1)
-        ax.set_ylim(0, max(sv + [1]) * 1.6)
-        fig.subplots_adjust(left=0.12, right=0.98, top=0.95, bottom=0.22)
+        ax.legend(fontsize=6.5, frameon=False, loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, columnspacing=1.0,
+                  handlelength=1.6)
+        ax.set_ylim(0, max(sv + [1]) * 1.25)             # room for the change labels; the legend sits above
+        fig.subplots_adjust(left=0.12, right=0.98, top=0.88, bottom=0.22)
         return fig
 
     @render.ui
@@ -942,11 +952,14 @@ def server(input, output, session):
         idle = (f" Installed capacity is mostly idle: on average {avg_u:.0%} of it is used at the busiest hour, and less "
                 f"the rest of the day. A smaller server size, GPU rental, or sharing idle hours (Setup) would use it better."
                 if uses and avg_u < 0.5 else "")
-        return ui.p(f"Percent under each year (used at peak): share of the installed capacity used at the busiest hour, red below 50%.{idle} "
+        unit = (f"Bars show capacity and the line shows the need, both in year-1 servers: a server bought later does "
+                f"more work, so its bar is taller than one. The white number is the count of physical servers. "
+                if b["compute_gain"] else "")
+        return ui.p(f"{unit}Percent under each year (used at peak): share of the installed capacity used at the busiest hour, red below 50%.{idle} "
                     f"Hardware: {hw}. Servers are bought when the combined need exceeds what is installed (+N) and to replace "
                     f"servers at the end of their life (↻N: a replacement, not an addition, even when use is low; "
                     f"the smallest unit of this hardware is one server); "
-                    f"servers past the refresh period are retired as soon as newer ones cover the need (−N). Servers are "
+                    f"servers past the refresh period are sold, or retired as soon as newer ones cover the need, without a replacement (−N). Servers are "
                     f"{end}{why}. Servers bought in later years do "
                     f"{b['compute_gain']:.0%} more work per GPU for each year of purchase, so fewer are needed. Peak IT load "
                     f"{b['peak_it_kw']:,.0f} kW ({b['peak_facility_kw']:,.0f} kW with cooling, PUE {b['pue']:.2f}). "
