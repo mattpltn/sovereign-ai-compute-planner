@@ -22,9 +22,9 @@
    "merch_imports_usd (TM.VAL.MRCH.CD.WT): 252 countries",
    "merch_exports_usd: confirmed TX.VAL.MRCH.CD.WT = 'Merchandise exports (current US$)' (source 2)",
    "merch_exports_usd (TX.VAL.MRCH.CD.WT): 252 countries",
-   "electricity: Eurostat FAILED 400 Client Error: Bad Request for url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=EN&product=6000&nrg_cons=",
+   "electricity: Eurostat MWH2000-19999 excl. VAT, 38 countries, converted at 0.885 EUR per USD (2025)",
    "electricity: Doing Business IC.ELC.PRI.KH.DB1619 (source 1), 190 countries",
-   "electricity: {'curated': 17, 'eurostat': 0, 'doing_business': 172, 'regional_median': 27}"
+   "electricity: {'curated': 17, 'eurostat': 38, 'doing_business': 134, 'regional_median': 27}"
   ],
   "indicators": {
    "SL.TLF.TOTL.IN": {
@@ -166,7 +166,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 2349580,
   "internet_share": 0.8586389923,
@@ -181,7 +181,7 @@
   "merch_exports_usd": 4347000000,
   "civil_servants": 223843.70734328715,
   "agri_workers_est": 345140.34941625665,
-  "electricity_usd_kwh": 0.094
+  "electricity_usd_kwh": 0.15107874545098018
  },
  "AND": {
   "name": "Andorra",
@@ -200,7 +200,7 @@
   "rural_population": 9161,
   "merch_imports_usd": 2183000000,
   "merch_exports_usd": 277000000,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "ARE": {
   "name": "United Arab Emirates",
@@ -391,7 +391,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 9208163,
   "internet_share": 0.9192573373,
@@ -405,7 +405,7 @@
   "merch_exports_usd": 222029000000,
   "civil_servants": 1149587.380681113,
   "agri_workers_est": 124152.7309258245,
-  "electricity_usd_kwh": 0.102
+  "electricity_usd_kwh": 0.19119314682352911
  },
  "AZE": {
   "name": "Azerbaijan",
@@ -495,7 +495,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 11941781,
   "internet_share": 0.9577579144,
@@ -510,7 +510,7 @@
   "merch_exports_usd": 568105000000,
   "civil_servants": 1839610.1502232163,
   "agri_workers_est": 50622.604736662586,
-  "electricity_usd_kwh": 0.16699999999999998
+  "electricity_usd_kwh": 0.18079730196078406
  },
  "BEN": {
   "name": "Benin",
@@ -635,7 +635,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 6433302,
   "internet_share": 0.82438955,
@@ -650,7 +650,7 @@
   "merch_exports_usd": 48318000000,
   "civil_servants": 529025.5829540434,
   "agri_workers_est": 139782.88923289801,
-  "electricity_usd_kwh": 0.107
+  "electricity_usd_kwh": 0.15480768980392134
  },
  "BHR": {
   "name": "Bahrain",
@@ -730,7 +730,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 3140095,
   "internet_share": 0.8610091103,
@@ -745,7 +745,7 @@
   "merch_exports_usd": 9813000000,
   "civil_servants": 326566.6986773217,
   "agri_workers_est": 199293.69649931742,
-  "electricity_usd_kwh": 0.11599999999999999
+  "electricity_usd_kwh": 0.12610611811764688
  },
  "BLR": {
   "name": "Belarus",
@@ -1146,7 +1146,7 @@
   "agri_employment_share": 0.020609894726436997,
   "rural_population": 113473,
   "agri_workers_est": 1578.3479321697218,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "CHL": {
   "name": "Chile",
@@ -1571,7 +1571,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 1370754,
   "internet_share": 0.8960099246,
@@ -1586,7 +1586,7 @@
   "merch_exports_usd": 6186000000,
   "civil_servants": 149073.07567522814,
   "agri_workers_est": 15779.064717564064,
-  "electricity_usd_kwh": 0.191
+  "electricity_usd_kwh": 0.2535682159999996
  },
  "CZE": {
   "name": "Czechia",
@@ -1606,7 +1606,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 10886878,
   "internet_share": 0.8768776013999999,
@@ -1621,7 +1621,7 @@
   "merch_exports_usd": 283617000000,
   "civil_servants": 1114274.5944328317,
   "agri_workers_est": 146842.32459066724,
-  "electricity_usd_kwh": 0.138
+  "electricity_usd_kwh": 0.16475154141176448
  },
  "DEU": {
   "name": "Germany",
@@ -1640,7 +1640,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 83491249,
   "internet_share": 0.9349999579,
@@ -1654,7 +1654,7 @@
   "merch_exports_usd": 1764188000000,
   "civil_servants": 9403071.16931114,
   "agri_workers_est": 449122.0986837364,
-  "electricity_usd_kwh": 0.256
+  "electricity_usd_kwh": 0.19684306250980363
  },
  "DJI": {
   "name": "Djibouti",
@@ -1731,7 +1731,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 6009169,
   "internet_share": 0.9976915157,
@@ -1745,7 +1745,7 @@
   "merch_exports_usd": 148379000000,
   "civil_servants": 1012288.8524112067,
   "agri_workers_est": 50439.6725360995,
-  "electricity_usd_kwh": 0.242
+  "electricity_usd_kwh": 0.14316886349019586
  },
  "DOM": {
   "name": "Dominican Republic",
@@ -1927,7 +1927,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 49355143,
   "internet_share": 0.957574516,
@@ -1941,7 +1941,7 @@
   "merch_exports_usd": 445106000000,
   "civil_servants": 5504383.568160817,
   "agri_workers_est": 748784.6217564287,
-  "electricity_usd_kwh": 0.26
+  "electricity_usd_kwh": 0.13299901525490176
  },
  "EST": {
   "name": "Estonia",
@@ -1961,7 +1961,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 1366475,
   "internet_share": 0.9223796204,
@@ -1976,7 +1976,7 @@
   "merch_exports_usd": 20980000000,
   "civil_servants": 151524.1078609934,
   "agri_workers_est": 20446.817748536327,
-  "electricity_usd_kwh": 0.10300000000000001
+  "electricity_usd_kwh": 0.1483667859215684
  },
  "ETH": {
   "name": "Ethiopia",
@@ -2030,7 +2030,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 5646436,
   "internet_share": 0.9372405196,
@@ -2044,7 +2044,7 @@
   "merch_exports_usd": 84045000000,
   "civil_servants": 727224.750841675,
   "agri_workers_est": 91310.33868334653,
-  "electricity_usd_kwh": 0.133
+  "electricity_usd_kwh": 0.0962745632941175
  },
  "FJI": {
   "name": "Fiji",
@@ -2094,7 +2094,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 68720337,
   "internet_share": 0.8865381638,
@@ -2108,7 +2108,7 @@
   "merch_exports_usd": 683095000000,
   "civil_servants": 8525241.495947527,
   "agri_workers_est": 687631.9008082977,
-  "electricity_usd_kwh": 0.136
+  "electricity_usd_kwh": 0.14000491070588214
  },
  "FRO": {
   "name": "Faroe Islands",
@@ -2127,7 +2127,7 @@
   "rural_population": 33136,
   "merch_imports_usd": 1666000000,
   "merch_exports_usd": 2063000000,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "FSM": {
   "name": "Micronesia, Fed. Sts.",
@@ -2240,7 +2240,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 3935766,
   "internet_share": 0.8379855689,
@@ -2255,7 +2255,7 @@
   "merch_exports_usd": 7291000000,
   "civil_servants": 251637.70291036004,
   "agri_workers_est": 600638.2120687059,
-  "electricity_usd_kwh": 0.066
+  "electricity_usd_kwh": 0.09198062737254889
  },
  "GHA": {
   "name": "Ghana",
@@ -2309,7 +2309,7 @@
   "rural_population": 0,
   "merch_imports_usd": 830000000,
   "merch_exports_usd": 307000000,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "GIN": {
   "name": "Guinea",
@@ -2463,7 +2463,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 10413962,
   "internet_share": 0.8626968886,
@@ -2478,7 +2478,7 @@
   "merch_exports_usd": 54767000000,
   "civil_servants": 1010642.743562384,
   "agri_workers_est": 460512.1693366726,
-  "electricity_usd_kwh": 0.204
+  "electricity_usd_kwh": 0.181249295215686
  },
  "GRD": {
   "name": "Grenada",
@@ -2520,7 +2520,7 @@
   "rural_population": 6494,
   "merch_imports_usd": 1022000000,
   "merch_exports_usd": 1012000000,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "GTM": {
   "name": "Guatemala",
@@ -2697,7 +2697,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 3876200,
   "internet_share": 0.8363240029000001,
@@ -2712,7 +2712,7 @@
   "merch_exports_usd": 28386000000,
   "civil_servants": 340803.35037214897,
   "agri_workers_est": 71709.34197588889,
-  "electricity_usd_kwh": 0.168
+  "electricity_usd_kwh": 0.16124859368627426
  },
  "HTI": {
   "name": "Haiti",
@@ -2763,7 +2763,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 9514251,
   "internet_share": 0.9377898628,
@@ -2778,7 +2778,7 @@
   "merch_exports_usd": 168841000000,
   "civil_servants": 1163222.3720028414,
   "agri_workers_est": 193884.49881568752,
-  "electricity_usd_kwh": 0.18
+  "electricity_usd_kwh": 0.22147669490196045
  },
  "IDN": {
   "name": "Indonesia",
@@ -2826,7 +2826,7 @@
   },
   "population": 84118,
   "rural_population": 40262,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "IND": {
   "name": "India",
@@ -2880,7 +2880,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 5484367,
   "internet_share": 0.9718769836,
@@ -2894,7 +2894,7 @@
   "merch_exports_usd": 293418000000,
   "civil_servants": 814777.7492990103,
   "agri_workers_est": 107035.09478595533,
-  "electricity_usd_kwh": 0.19
+  "electricity_usd_kwh": 0.25808814854901924
  },
  "IRN": {
   "name": "Iran, Islamic Rep.",
@@ -2975,7 +2975,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 392404,
   "internet_share": 0.98209198,
@@ -2989,7 +2989,7 @@
   "merch_exports_usd": 7167000000,
   "civil_servants": 69908.79215370696,
   "agri_workers_est": 8429.099551420286,
-  "electricity_usd_kwh": 0.122
+  "electricity_usd_kwh": 0.1088173761176469
  },
  "ISR": {
   "name": "Israel",
@@ -3040,7 +3040,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 58915656,
   "internet_share": 0.892207202,
@@ -3055,7 +3055,7 @@
   "merch_exports_usd": 726499000000,
   "civil_servants": 4692768.0869835215,
   "agri_workers_est": 804022.3313793025,
-  "electricity_usd_kwh": 0.168
+  "electricity_usd_kwh": 0.22497964262745065
  },
  "JAM": {
   "name": "Jamaica",
@@ -3656,7 +3656,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 2888774,
   "internet_share": 0.8916116293,
@@ -3671,7 +3671,7 @@
   "merch_exports_usd": 41626000000,
   "civil_servants": 354009.36174248724,
   "agri_workers_est": 67580.63065467532,
-  "electricity_usd_kwh": 0.095
+  "electricity_usd_kwh": 0.16418654984313702
  },
  "LUX": {
   "name": "Luxembourg",
@@ -3691,7 +3691,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 686970,
   "internet_share": 0.9912902211,
@@ -3706,7 +3706,7 @@
   "merch_exports_usd": 18390000000,
   "civil_servants": 105160.30918584717,
   "agri_workers_est": 2927.7727495276044,
-  "electricity_usd_kwh": 0.121
+  "electricity_usd_kwh": 0.13774494443137233
  },
  "LVA": {
   "name": "Latvia",
@@ -3726,7 +3726,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 1847785,
   "internet_share": 0.9270757011,
@@ -3741,7 +3741,7 @@
   "merch_exports_usd": 22122000000,
   "civil_servants": 209012.09063780188,
   "agri_workers_est": 59048.96698086723,
-  "electricity_usd_kwh": 0.114
+  "electricity_usd_kwh": 0.13435499501960765
  },
  "MAC": {
   "name": "Macao SAR, China",
@@ -3835,7 +3835,7 @@
   "population": 38341,
   "internet_share": 0.9904489899,
   "rural_population": 0,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "MDA": {
   "name": "Moldova",
@@ -3855,7 +3855,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 2360527,
   "internet_share": 0.7736879729999999,
@@ -3870,7 +3870,7 @@
   "merch_exports_usd": 3783000000,
   "civil_servants": 409641.0645694009,
   "agri_workers_est": 683000.3264938196,
-  "electricity_usd_kwh": 0.085
+  "electricity_usd_kwh": 0.16418654984313702
  },
  "MDG": {
   "name": "Madagascar",
@@ -4010,7 +4010,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 1820909,
   "internet_share": 0.9309999999999999,
@@ -4023,7 +4023,7 @@
   "merch_imports_usd": 13059000000,
   "merch_exports_usd": 9056000000,
   "agri_workers_est": 58891.9081865844,
-  "electricity_usd_kwh": 0.155
+  "electricity_usd_kwh": 0.12893107596078413
  },
  "MLI": {
   "name": "Mali",
@@ -4078,7 +4078,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 579704,
   "internet_share": 0.9386029816,
@@ -4093,7 +4093,7 @@
   "merch_exports_usd": 3819000000,
   "civil_servants": 89713.971948768,
   "agri_workers_est": 2749.6997076760117,
-  "electricity_usd_kwh": 0.19
+  "electricity_usd_kwh": 0.13424199670588216
  },
  "MMR": {
   "name": "Myanmar",
@@ -4148,7 +4148,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 623129,
   "internet_share": 0.8888258428,
@@ -4163,7 +4163,7 @@
   "merch_exports_usd": 646000000,
   "civil_servants": 30137.20362251079,
   "agri_workers_est": 10748.47204286658,
-  "electricity_usd_kwh": 0.141
+  "electricity_usd_kwh": 0.07898582129411753
  },
  "MNG": {
   "name": "Mongolia",
@@ -4572,7 +4572,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 18087633,
   "internet_share": 0.9700679778999999,
@@ -4584,7 +4584,7 @@
   "merch_imports_usd": 870442000000,
   "merch_exports_usd": 989237000000,
   "agri_workers_est": 169499.78274942408,
-  "electricity_usd_kwh": 0.14400000000000002
+  "electricity_usd_kwh": 0.2061089242352938
  },
  "NOR": {
   "name": "Norway",
@@ -4603,7 +4603,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 5610870,
   "internet_share": 0.99,
@@ -4617,7 +4617,7 @@
   "merch_exports_usd": 170567000000,
   "civil_servants": 969021.5884127262,
   "agri_workers_est": 73802.85119096434,
-  "electricity_usd_kwh": 0.10099999999999999
+  "electricity_usd_kwh": 0.12407214847058805
  },
  "NPL": {
   "name": "Nepal",
@@ -4941,7 +4941,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 36435861,
   "internet_share": 0.8858496366999999,
@@ -4956,7 +4956,7 @@
   "merch_exports_usd": 413895000000,
   "civil_servants": 3615399.9050350455,
   "agri_workers_est": 1097243.4448119677,
-  "electricity_usd_kwh": 0.13699999999999998
+  "electricity_usd_kwh": 0.20475294447058792
  },
  "PRI": {
   "name": "Puerto Rico (US)",
@@ -5026,7 +5026,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 10804871,
   "internet_share": 0.8848704454,
@@ -5041,7 +5041,7 @@
   "merch_exports_usd": 89417000000,
   "civil_servants": 1385553.3154758571,
   "agri_workers_est": 142896.10700117558,
-  "electricity_usd_kwh": 0.222
+  "electricity_usd_kwh": 0.1282530860784312
  },
  "PRY": {
   "name": "Paraguay",
@@ -5179,7 +5179,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 19020271,
   "internet_share": 0.9129048551,
@@ -5194,7 +5194,7 @@
   "merch_exports_usd": 109134000000,
   "civil_servants": 981327.0631685792,
   "agri_workers_est": 848340.073832425,
-  "electricity_usd_kwh": 0.092
+  "electricity_usd_kwh": 0.19469609454901934
  },
  "RUS": {
   "name": "Russian Federation",
@@ -5563,7 +5563,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 6549143,
   "internet_share": 0.8769071293999999,
@@ -5576,7 +5576,7 @@
   "merch_imports_usd": 47227000000,
   "merch_exports_usd": 37314000000,
   "agri_workers_est": 556053.608498382,
-  "electricity_usd_kwh": 0.107
+  "electricity_usd_kwh": 0.16011861054901935
  },
  "SSD": {
   "name": "South Sudan",
@@ -5691,7 +5691,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 5413813,
   "internet_share": 0.8982507032,
@@ -5706,7 +5706,7 @@
   "merch_exports_usd": 125443000000,
   "civil_servants": 614094.2150997464,
   "agri_workers_est": 56537.9717911307,
-  "electricity_usd_kwh": 0.156
+  "electricity_usd_kwh": 0.20034601023529383
  },
  "SVN": {
   "name": "Slovenia",
@@ -5726,7 +5726,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 2130986,
   "internet_share": 0.9076355487,
@@ -5741,7 +5741,7 @@
   "merch_exports_usd": 96596000000,
   "civil_servants": 230556.83382080137,
   "agri_workers_est": 37147.86731506393,
-  "electricity_usd_kwh": 0.266
+  "electricity_usd_kwh": 0.15785864427450957
  },
  "SWE": {
   "name": "Sweden",
@@ -5760,7 +5760,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 10596620,
   "internet_share": 0.9576629783,
@@ -5774,7 +5774,7 @@
   "merch_exports_usd": 208332000000,
   "civil_servants": 1599120.1143971817,
   "agri_workers_est": 91976.2552857036,
-  "electricity_usd_kwh": 0.10400000000000001
+  "electricity_usd_kwh": 0.11932621929411746
  },
  "SWZ": {
   "name": "Eswatini",
@@ -6062,7 +6062,7 @@
   "merch_imports_usd": 4761000000,
   "merch_exports_usd": 15561000000,
   "agri_workers_est": 462480.9920878819,
-  "electricity_usd_kwh": 0.1215
+  "electricity_usd_kwh": 0.14508443174509794
  },
  "TLS": {
   "name": "Timor-Leste",
@@ -6210,7 +6210,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2026-S1, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 85878556,
   "internet_share": 0.8977024002999999,
@@ -6225,7 +6225,7 @@
   "merch_exports_usd": 273361000000,
   "civil_servants": 5409890.662761,
   "agri_workers_est": 4797802.273468464,
-  "electricity_usd_kwh": 0.08900000000000001
+  "electricity_usd_kwh": 0.0703979494509803
  },
  "TUV": {
   "name": "Tuvalu",
@@ -6678,7 +6678,7 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "public_employment_share": "World Bank API BI.EMP.TOTL.PB.ZS, 2014",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
-   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
+   "electricity_usd_kwh": "Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, 2025-S2, converted at 0.885 EUR per USD (2025) (S125)"
   },
   "population": 1576876,
   "internet_share": 0.8944303197348791,
@@ -6686,7 +6686,7 @@
   "firms_with_outages_share": 0.4969766617,
   "public_employment_share": 0.307432919740677,
   "rural_population": 773835,
-  "electricity_usd_kwh": 0.095
+  "electricity_usd_kwh": 0.18757720078431345
  },
  "YEM": {
   "name": "Yemen, Rep.",
