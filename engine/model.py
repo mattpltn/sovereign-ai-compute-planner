@@ -10,7 +10,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field
 
 TIERS = ["T1", "T2", "T3", "T4"]
-CLASSES = ["S", "M", "L"]
+CLASSES = ["S", "M", "R", "L"]       # R: medium reasoning (~120B MoE), v0.9.23
 SCENARIOS = ("low", "base", "high")
 
 
@@ -191,7 +191,8 @@ def facility_for(country: dict, hw: dict, d: dict, scenario: str = "base") -> di
 
 def throughput(hw: dict, cls: str, speed: str) -> tuple[float, bool]:
     """Tokens/s per GPU for a model class at the response-speed point, and whether it is a measured figure."""
-    v = hw["tokens_per_s_per_gpu"][cls]
+    t = hw["tokens_per_s_per_gpu"]
+    v = t[cls] if cls in t else t["M"]      # profiles without a class (v0.1 fixtures, no R): never used for demand
     measured = cls in hw.get("measured", [])
     if isinstance(v, dict):
         return float(v[speed]), measured

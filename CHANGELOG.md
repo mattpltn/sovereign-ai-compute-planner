@@ -5,6 +5,13 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.23] - 2026-11-30
+### Added
+- Model size "Medium reasoning (~120B MoE, gpt-oss-120b class)": one 80 GB GPU per copy, throughput measured on InferenceX for H100, H200 and B200 (S132), API prices from Bedrock and the open market (S131), synced from OpenRouter (openai/gpt-oss-120b).
+- Results, cost per application: under each application, its model size and the GPUs each option uses (for example "medium reasoning model (~120B) · rent 1 × H100 · own 1 × H200 server").
+### Changed
+- Process agent and research agent use the medium reasoning model by default (were large reasoning, ~670B, 8 GPUs per copy). Large reasoning stays a choice per application. Hyperscaler GPU rental for the Guatemala example portfolio: $3.93M to $1.74M over 10 years; Laos: $3.93M to $1.12M.
+
 ## [0.9.22] - 2026-11-30
 ### Changed
 - Servers chart: one unit for bars and line. The bar is the capacity installed, in year-1 servers, with the number of physical servers in white inside it; the line is the need at the busiest hour, so it never rises above the bar. Before, bars counted servers while the line counted work, so from year 6 two newer servers sat below a need of 5. The dashed capacity line is gone (it is now the bar); the legend sits above the chart.

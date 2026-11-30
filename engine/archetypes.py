@@ -263,8 +263,8 @@ def parse_custom_types(text: str, existing: dict | None = None) -> tuple[dict, l
             if kind == "llm":
                 if r.get("unit") not in ("users", "items"):
                     raise ValueError("unit must be users or items")
-                if r.get("model_class") not in ("S", "M", "L"):
-                    raise ValueError("model_class must be S, M or L")
+                if r.get("model_class") not in ("S", "M", "R", "L"):
+                    raise ValueError("model_class must be S, M, R (medium reasoning) or L")
                 if not 1 <= num["active_days_per_year"] <= 366 or num["agent_steps"] < 1 or num["retry"] < 1 or num["cache_hit"] > 1:
                     raise ValueError("check active_days_per_year (1-366), agent_steps (>= 1), retry (>= 1), cache_hit (0-1)")
                 if not num["rate_low"] <= num["rate_base"] <= num["rate_high"]:

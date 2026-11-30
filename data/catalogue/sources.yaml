@@ -767,4 +767,16 @@
   url: https://www.tomshardware.com/pc-components/gpus/nvidia-hopper-h200-breaks-mlperf-benchmark-record-with-tensorrt-not-blackwell-submissions-yet-sorry
   used_for: "H100 throughput = H200 x 0.78: 8 x H100 21,806 tok/s vs 8 x H200 31,712 (+45%), up to 14% of which from a 1,000 W thermal solution; H200 removes the tensor parallelism H100 needs for 70B (2 H100 per copy)"
   type: Benchmark
+- id: S131
+  title: "gpt-oss-120b API prices: Amazon Bedrock and open market"
+  publisher: Amazon Bedrock price list via pi.dev, getmaxim.ai and futureagi.com; llm-stats.com (2026)
+  url: https://www.getmaxim.ai/bifrost/llm-cost-calculator/provider/bedrock/model/openai.gpt-oss-120b-1-0
+  used_for: "Medium reasoning API prices: Bedrock US East $0.15 / $0.60 per million input / output tokens; $0.18 / $0.72 on other Bedrock endpoints (used as the regional hyperscaler price); lowest open-market $0.09 / $0.45 (DeepInfra, llm-stats.com, March 2026)"
+  type: Price list
+- id: S132
+  title: "gpt-oss-120b: model card, independent evaluations and InferenceX throughput"
+  publisher: OpenAI (model card, August 2025); Artificial Analysis; Clarifai; SemiAnalysis InferenceX (2026)
+  url: https://inferencex.semianalysis.com/compare/gptoss-120b-b200-vs-h100
+  used_for: "Medium reasoning model class: fits a single 80 GB GPU (MXFP4 MoE weights); GPQA with tools 80.9% vs DeepSeek R1 81.0%, SWE-bench Verified 62.4% vs ~65.8%; below DeepSeek R1 on the Artificial Analysis index. Throughput per GPU (8k in / 1k out): H100 4,148 / 6,362 / 8,973 at 143 / 90 / 50 tok/s per user; H200 4,618 / 6,798 at 143 / 90; B200 24,876 / 36,090 / 44,489"
+  type: Model card, independent evaluation and benchmark
 

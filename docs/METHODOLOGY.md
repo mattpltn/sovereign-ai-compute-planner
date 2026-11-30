@@ -302,8 +302,8 @@ Each type also states the **basis** of its rate and size, so a reader can tell m
 | Document intake and extraction | Documents per working day | 1 / 1 / 1 | 250 | client / derived | 4,000 + 500 / 400 / 0 | 1 x retry 1.05 | S | 80% / 10 | 1.5 / 1.1 / 1.2 | 3 | High / Medium |
 | Translation | Texts translated per working day | 1 / 1 / 1 | 250 | client / derived | 500 + 200 / 500 / 0 | 1 x retry 1.05 | S | 60% / 10 | 2 / 1.1 / 1 | 2 | High / Medium |
 | Call, meeting or hearing summaries | Calls or hearings per working day | 1 / 1 / 1 | 250 | client / derived | 3,000 + 500 / 400 / 0 | 1 x retry 1.05 | S | 80% / 10 | 1.5 / 1.1 / 1 | 3 | High / High |
-| Process agent (single agent, e.g. tax or customs risk check) | Cases per working day | 1 / 1 / 1 | 250 | client / derived | 2,500 + 1,500 / 500 / 1,000 | 3 x retry 1.1 | L | 80% / 10 | 1.5 / 1.1 / 1.3 | 4 | High / Medium |
-| Research agent (multi-agent, e.g. legal or policy analysis) | Analysts with access | 1 / 2 / 4 | 250 | uncalibrated / derived | 8,000 + 1,500 / 1,000 / 2,000 | 4 x retry 1.1 | L | 80% / 8 | 1.5 / 1.1 / 1 | 3 | Low / Medium |
+| Process agent (single agent, e.g. tax or customs risk check) | Cases per working day | 1 / 1 / 1 | 250 | client / derived | 2,500 + 1,500 / 500 / 1,000 | 3 x retry 1.1 | R | 80% / 10 | 1.5 / 1.1 / 1.3 | 4 | High / Medium |
+| Research agent (multi-agent, e.g. legal or policy analysis) | Analysts with access | 1 / 2 / 4 | 250 | uncalibrated / derived | 8,000 + 1,500 / 1,000 / 2,000 | 4 x retry 1.1 | R | 80% / 8 | 1.5 / 1.1 / 1 | 3 | Low / Medium |
 | Clinical safety net (runs automatically on every patient visit) | Patient visits per clinic day | 1 / 1 / 1 | 300 | client / derived | 2,000 + 1,000 / 200 / 0 | 3 x retry 1.05 | M | 70% / 10 | 1.5 / 1.1 / 1.3 | 4 | High / Low |
 | Teacher assistant (lesson planning, differentiated materials) | Teachers with access | 0.34 / 1 / 2 | 190 | derived / assumption | 2,000 + 1,000 / 600 / 0 | 1 x retry 1.1 | M | 70% / 10 | 2 / 1.1 / 1.2 | 2 | Medium / Medium |
 | Agriculture advisory for farmers (chat or voice) | Farmers in the target population | 0.00015 / 0.0005 / 0.002 | 365 | eligible: observed (Low), assumption (Base, High); users: assumption / derived | 1,500 + 800 / 300 / 0 | 1 x retry 1.1 | M | 60% / 10 | 2 / 1.1 / 2 | 1 | Medium / Medium |
@@ -372,11 +372,13 @@ Each type also states the **basis** of its rate and size, so a reader can tell m
 
 - *rate*: One task per case. Volume comes from the client.
 - *tokens*: About 4x a copilot request (≈18.2k vs ≈4.5k tokens per task, 4.1x; 4.9x against the pre-v0.9.9 copilot). Anthropic: agents use ~4x the tokens of chat ([S35](#src-s35)). Reasoning 1,000 per call ([S43](#src-s43)).
+- *model*: Model: medium reasoning (~120B MoE, gpt-oss-120b class): reasoning and tool use on one 80 GB GPU ([S132](#src-s132)); the large reasoning model remains a choice (v0.9.23).
 
 **Research agent (multi-agent, e.g. legal or policy analysis)**
 
 - *rate*: UNCALIBRATED. Research tasks per analyst per working day: assumption. Replace with pilot data.
 - *tokens*: About 12x a copilot request: ≈55,000 vs ≈4,455 tokens per task (12.3x), both INCLUDING the x1.1 retry; without it they are ≈50,000 and ≈4,050. Confirmed by a measured agent benchmark: 48k input and 6.9k output tokens per Level 2 GAIA task ([S105](#src-s105)). Anthropic: multi-agent systems use ~15x the tokens of chat ([S35](#src-s35)). Reasoning 2,000 per call ([S43](#src-s43)).
+- *model*: Model: medium reasoning (~120B MoE, gpt-oss-120b class) by default (v0.9.23); choose Large reasoning where a few points of accuracy matter, e.g. high-stakes legal analysis ([S132](#src-s132)).
 
 **Clinical safety net (runs automatically on every patient visit)**
 
@@ -628,11 +630,13 @@ The cost of each option depends on what the government actually buys. The defaul
 
 **API prices.** Three references, per model class (dollars per million tokens, input / output):
 
-| Reference | Small (8B) | Medium (70B) | Large (DeepSeek class) | Source |
-|---|---|---|---|---|
-| Hyperscaler in region (default): the same open models on AWS or Azure | 0.15 / 0.15 (Ministral 8B) | 0.72 / 0.72 (Llama 3.3 70B) | 0.74 / 2.22 (DeepSeek v3.2, Mumbai, São Paulo, Jakarta) | [S109] |
-| Open market: median of the cheapest providers | synced weekly | synced weekly | synced weekly | [S21] |
-| Proprietary frontier models, regional processing (+10%) | 0.22 / 1.375 (GPT-5.4 nano) | 0.825 / 4.95 (GPT-5.4 mini) | 2.75 / 16.50 (GPT-5.4) | [S110] |
+| Reference | Small (8B) | Medium (70B) | Medium reasoning (~120B, v0.9.23) | Large (DeepSeek class) | Source |
+|---|---|---|---|---|---|
+| Hyperscaler in region (default): the same open models on AWS or Azure | 0.15 / 0.15 (Ministral 8B) | 0.72 / 0.72 (Llama 3.3 70B) | 0.18 / 0.72 (gpt-oss-120b, Bedrock regional; 0.15 / 0.60 in US East) | 0.74 / 2.22 (DeepSeek v3.2, Mumbai, São Paulo, Jakarta) | [S109, S131] |
+| Open market: median of the cheapest providers | synced weekly | synced weekly | synced weekly (fallback 0.10 / 0.50) | synced weekly | [S21, S131] |
+| Proprietary frontier models, regional processing (+10%) | 0.22 / 1.375 (GPT-5.4 nano) | 0.825 / 4.95 (GPT-5.4 mini) | 0.825 / 4.95 (GPT-5.4 mini) | 2.75 / 16.50 (GPT-5.4) | [S110] |
+
+**Model sizes (v0.9.23).** Four sizes: small (~8B), medium (~70B), medium reasoning (~120B mixture of experts, gpt-oss-120b class) and large reasoning (~670B mixture of experts, DeepSeek R1 class). The process and research agents use medium reasoning by default; large reasoning stays a choice for each application. Until v0.9.22 both agents used the large model. That was an assumption, not a requirement: the agents need multi-step reasoning and tool use, which gpt-oss-120b provides on a single 80 GB GPU (its mixture-of-experts weights are quantized to about 4 bits) [S132]. On published benchmarks it is close to DeepSeek R1 (GPQA with tools 80.9% vs 81.0%; SWE-bench Verified 62.4% vs about 65.8%), though below it on Artificial Analysis's overall index [S132]. The difference in cost is large: one copy of the large model needs 8 H200 (about 700 GB of weights), the medium reasoning model one GPU. Throughput is measured on InferenceX: 6,362 tokens/s per H100, 6,798 per H200 and 36,090 per B200 at 90 tokens/s per user, 8,000 input and 1,000 output tokens [S132]. For small countries this removes an 8-GPU block rented all year: hyperscaler GPU rental for the Guatemala example portfolio falls from $3.93M to $1.74M over 10 years, and for Laos from $3.93M to $1.12M.
 
 A government can also commit for several years and negotiate a discount. Published discounts apply to reserved capacity (Azure provisioned reservations: up to 64% for a month, 70% for a year, against the hourly provisioned rate [S111]), not to the per-token price, so the default is 0% and the discount is set from a real offer.
 
@@ -692,7 +696,7 @@ Keeping servers is often the dearer policy. Newer GPUs do much more work each (2
 
 The v0.9.18 rental figure billed 31,810 GPU-hours in year 1 for work needing 19 GPUs at the peak: as if the fleet tracked every minute of demand and dropped to nothing at night. With v0.9.21 rules, year 1 costs $719,905 against $829,521 for the API: one 8-GPU H200 server reserved all year carries the average load, and staff, licence and overhead add $163,134. Over 10 years the API wins, because API prices fall faster and the reserved server does not shrink as newer GPUs need fewer of them. A neocloud renting single GPUs in-country stays the cheapest option, where one exists.
 
-At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10 years (v0.9.19: $3.93M on a whole 8-GPU server), against $0.15M for the API and $2.10M to own. A portfolio that includes a ~670B model (the process and research agents) still needs a full 8-GPU H200 copy at a hyperscaler, rented all year: in the Laos example portfolio that copy alone puts hyperscaler rental at $3.93M over 10 years, the most expensive option; without the two agents it is $1.12M on 2 H100s.
+At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10 years (v0.9.19: $3.93M on a whole 8-GPU server), against $0.15M for the API and $2.10M to own. A portfolio that includes a ~670B model needs a full 8-GPU H200 copy at a hyperscaler, rented all year: with the agents on the large model (the default until v0.9.22), the Laos example portfolio cost $3.93M in hyperscaler rental over 10 years, the most expensive option. With the agents on the medium reasoning model (v0.9.23), it is $1.12M on 2 H100s.
 
 Shared idle hours apply to owned and reserved GPUs only.
 
@@ -1001,6 +1005,7 @@ Evidence per profile:
 
 **P1 · HGX H200 8-GPU, air-cooled**
 
+- *R*: gpt-oss-120b: 4,618 / 6,798 tok/s per GPU at 143 / 90 tok/s per user, measured (S132); 9,588 at 50 tok/s per user derived from H100 x 6,798 / 6,362.
 - *L*: DeepSeek R1: 625 / 819 / 1,591 tok/s per GPU at 128 / 89 / 50 tok/s per user, from the same InferenceX comparison as the B200 profile, so the two are measured at identical points (S44).
 - *M*: Llama 3.3 70B: 1,152 / 1,930 / 2,978 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).
 - *S*: Derived: about 4x the 70B figure for an 8B model. Low confidence: derated and to calibrate with AIConfigurator.
@@ -1009,6 +1014,7 @@ Evidence per profile:
 
 **P3 · HGX B200 8-GPU, air-cooled**
 
+- *R*: gpt-oss-120b: 24,876 / 36,090 / 44,489 tok/s per GPU at 143 / 90 / 50 tok/s per user, measured, vLLM, FP4 (S132).
 - *L*: DeepSeek R1: 1,051 / 1,461 / 4,852 tok/s per GPU at 128 / 89 / 50 tok/s per user (S44). Same comparison as P1: B200 gains more than H200 at relaxed speeds (3.0x H200 at 50 tok/s per user, 1.8x at 89) because larger batches fit in its memory.
 - *M*: Llama 3.3 70B: 2,352 / 3,981 / 5,994 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).
 - *S*: Derived: about 3x the 70B figure. Low confidence: derated.
@@ -1017,6 +1023,7 @@ Evidence per profile:
 
 **P4 · HGX B300 8-GPU, liquid-cooled**
 
+- *R*: Derived: B200 figures (as for the other model sizes of this profile).
 - *L*: Measured B200 figures (S44), no gain credited: B300 has the same 8 TB/s memory bandwidth as B200; its extra FP4 compute and memory (288 GB) help large models and long contexts, which a conservative profile does not count.
 - *M*: Measured B200 figures (S44), no gain credited (dense 70B decoding is limited by memory bandwidth, unchanged from B200).
 - *S*: As B200. Low confidence: derated.
@@ -1025,6 +1032,7 @@ Evidence per profile:
 
 **P2 · GB300 NVL72, liquid-cooled rack**
 
+- *R*: Derived: B200 x 1.229, the measured GB300 / B200 ratio on Llama 3.3 70B.
 - *L*: DeepSeek R1: 3,404 / 5,667 / 8,552 tok/s per GPU at 130 / 94 / 57 tok/s per user (S44): 5.6-7.3x H200 at the same interactivity. NVIDIA's own comparison (6,000 vs 90, 65x) uses an operating point where H200 barely runs (S02).
 - *M*: B200 70B figures (S44) x 1.229, the measured MLPerf Llama 2 70B ratio per GPU (offline): GB300 NVL72 1,136,100 tok/s for 72 GPUs = 15,779 (S118) vs 8x B200 102,725 tok/s = 12,841 (MLPerf v5.1, S119). Treated as measured (v0.9.14; was a derated x1.3 estimate). Caveats: rack-scale result, short-sequence batch workload, rounds may differ. Lower than L is not an error: L is a mixture-of-experts model with ~37B active parameters per token, so on a 72-GPU NVLink rack it can generate faster than a dense 70B model (InferenceX: gpt-oss 120B reaches >40,000 tok/s per GPU on GB200) (S44).
 - *S*: MLPerf Inference v5.1 Llama 3.1 8B: 16,099 tok/s per GPU server, 18,370 offline (S45); low is an assumption. Derated (not at a fixed interactivity).
@@ -1033,6 +1041,7 @@ Evidence per profile:
 
 **P0 · H100 80GB, single-GPU cloud instance (rental only)**
 
+- *R*: gpt-oss-120b: 4,148 / 6,362 / 8,973 tok/s per GPU at 143 / 90 / 50 tok/s per user, measured, vLLM, MXFP4 (S132).
 - *M*: Derived: H200 x 0.78. MLPerf Inference v4.0 Llama 2 70B: 8 x H100 21,806 tok/s against 8 x H200 31,712 (+45%), of which up to 14% came from a 1,000 W custom thermal solution; against a standard H200 the H100 does about 21,806 / (31,712 / 1.14) = 0.78 (S130). A 70B model in 8-bit (about 70 GB) needs 2 H100 of 80 GB per copy for useful concurrency: the H200 removes the need for tensor parallelism that the H100 has (S130).
 - *S*: Derived: H200 x 0.78, as for 70B. Low confidence.
 - *price*: Rental only: GPU options for small portfolios. AWS p5.4xlarge, 1 H100 (August 2025): $6.88/hour on demand, $4.418 1-year reserved, $2.972 3-year, US East; Azure NC40ads H100 v5, 1 H100 NVL: $6.98/hour on demand (S129). Base $2.00 = AWS 1-year reserved / the hyperscaler reserved multiple 2.216, which then gives $4.43 reserved and $7.12 on demand at a hyperscaler, close to both list prices. Google sells 1-, 2- and 4-GPU H100 only as Spot or Flex-start, not for a production service. Not offered as an owned server: H100 is the previous generation and no longer the cheapest to buy.
@@ -1207,5 +1216,7 @@ For a mixed government portfolio the tool now gives a liquid-versus-air gap of r
 | <a id="src-s128"></a>S128 | Doing Business: Getting electricity, price of electricity (US cents per kWh), DB16-20 methodology | World Bank (Doing Business, discontinued 2021) | Electricity tariff fallback, synced: monthly bill of a commercial warehouse in the largest business city, 2019; old and likely higher than a data centre's tariff | https://databank.worldbank.org/source/doing-business |
 | <a id="src-s129"></a>S129 | Single-GPU H100 cloud instances: AWS EC2 p5.4xlarge (August 2025) and Azure NC40ads H100 v5 | Amazon Web Services; Microsoft Azure; prices via instances.vantage.sh and azurespeed.com (2026) | H100 rental profile (P0) and the 1-GPU hyperscaler unit: p5.4xlarge 1 x H100, US East $6.88/h on demand, $4.418 1-year reserved, $2.972 3-year; NC40ads H100 v5 1 x H100 NVL $6.98/h. Google offers 1/2/4-GPU H100 only as Spot or Flex-start | https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-p5-single-gpu-instances-now-available |
 | <a id="src-s130"></a>S130 | MLPerf Inference v4.0, Llama 2 70B: H200 vs H100 | MLCommons results as reported by NVIDIA and Tom's Hardware (March 2024) | H100 throughput = H200 x 0.78: 8 x H100 21,806 tok/s vs 8 x H200 31,712 (+45%), up to 14% of which from a 1,000 W thermal solution; H200 removes the tensor parallelism H100 needs for 70B (2 H100 per copy) | https://www.tomshardware.com/pc-components/gpus/nvidia-hopper-h200-breaks-mlperf-benchmark-record-with-tensorrt-not-blackwell-submissions-yet-sorry |
+| <a id="src-s131"></a>S131 | gpt-oss-120b API prices: Amazon Bedrock and open market | Amazon Bedrock price list via pi.dev, getmaxim.ai and futureagi.com; llm-stats.com (2026) | Medium reasoning API prices: Bedrock US East $0.15 / $0.60 per million input / output tokens; $0.18 / $0.72 on other Bedrock endpoints (used as the regional hyperscaler price); lowest open-market $0.09 / $0.45 (DeepInfra, llm-stats.com, March 2026) | https://www.getmaxim.ai/bifrost/llm-cost-calculator/provider/bedrock/model/openai.gpt-oss-120b-1-0 |
+| <a id="src-s132"></a>S132 | gpt-oss-120b: model card, independent evaluations and InferenceX throughput | OpenAI (model card, August 2025); Artificial Analysis; Clarifai; SemiAnalysis InferenceX (2026) | Medium reasoning model class: fits a single 80 GB GPU (MXFP4 MoE weights); GPQA with tools 80.9% vs DeepSeek R1 81.0%, SWE-bench Verified 62.4% vs ~65.8%; below DeepSeek R1 on the Artificial Analysis index. Throughput per GPU (8k in / 1k out): H100 4,148 / 6,362 / 8,973 at 143 / 90 / 50 tok/s per user; H200 4,618 / 6,798 at 143 / 90; B200 24,876 / 36,090 / 44,489 | https://inferencex.semianalysis.com/compare/gptoss-120b-b200-vs-h100 |
 
 Additional sanity-check tools (not used as sources): AI-DC calculator, Netray, GPUAdvisor.

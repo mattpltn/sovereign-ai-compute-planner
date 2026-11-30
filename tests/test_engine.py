@@ -184,7 +184,7 @@ def test_liquid_vs_air_gap_matches_independent_benchmarks():
 
 def test_reliable_grid_and_large_load_allows_liquid():
     c = dict(default_profile("XEX").country, outages_per_month=0)
-    apps = [dict(uid="a", name="x", type="research_agent", volume=400000, data_class=3)]
+    apps = [dict(uid="a", name="x", type="research_agent", volume=400000, data_class=3, model_class="L")]   # large model
     r = run(build_profile(c, "Base", apps, ARCH, dict(D["class_to_tier"])), CAT, D)
     assert r["tiers"]["T3"]["hardware"] == "P2"
 
@@ -996,3 +996,19 @@ def test_large_model_needs_a_full_copy_v0921():
     r = _eval(big, FLAT, "P1", iso="IND", finance={"gpu_rental_reference": "neocloud"})
     assert r["rental_floor_gpus"] == 8 and r["sizing"][1]["gpus_rented"] >= 8
     assert r["sizing"][1]["gpu_hours_billed"] >= 8 * 8760
+
+
+def test_agents_default_to_medium_reasoning_v0923():
+    """Agents use the ~120B reasoning model by default: one GPU per copy, so no 8-GPU block for small countries."""
+    assert ARCH["process_agent"]["model_class"] == "R" and ARCH["research_agent"]["model_class"] == "R"
+    hw = {h["id"]: h for h in CAT["hardware"]}
+    assert "R" in hw["P0"]["supported_classes"] and "R" in hw["P0"]["measured"]
+    assert all(h.get("min_gpus_per_replica", {}).get("R", 1) == 1 for h in hw.values())
+    a = [dict(uid="ag", name="agent", type="process_agent", volume=3200, data_class=4)]
+    r = _opts(a, {"ag": {"start_year": 1, "growth": 0}}, iso="IND")["total"]["base"]
+    assert r["rental_floor_gpus"] <= 1 or r["rental_hardware"] == "P0"
+    assert r["sizing"][1]["gpus_rented"] <= 8
+    big = [dict(a[0], model_class="L")]                     # Large reasoning stays a choice
+    rl = _opts(big, {"ag": {"start_year": 1, "growth": 0}}, iso="IND")["total"]["base"]
+    assert rl["rental_floor_gpus"] == 8
+    assert rl["pv"]["GPU-as-a-service"] > r["pv"]["GPU-as-a-service"]

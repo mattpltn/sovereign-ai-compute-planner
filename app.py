@@ -348,7 +348,8 @@ apps_panel = ui.nav_panel(
                 "Advanced",
                 ui.input_numeric("a_rate", "Requests per person per day (leave empty for type default)", value=None, min=0),
                 ui.input_select("a_model", "Model size", {"": "Type default", "S": "Small (~8B)",
-                                                           "M": "Medium (~70B)", "L": "Large reasoning (~600B MoE)"}),
+                                                           "M": "Medium (~70B)", "R": "Medium reasoning (~120B MoE)",
+                                                           "L": "Large reasoning (~600B MoE)"}),
             ), open=False),
             ui.output_ui("a_type_hint"),
             ui.input_action_button("add", "Add application", class_="btn-primary w-100"),
@@ -454,7 +455,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.22 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.9.23 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -858,12 +859,31 @@ def server(input, output, session):
                               *[ui.tags.td(cell(o), style=("font-weight:700" if o == best else "")
                                            + (";color:#64748b" if spare and o != "API" else "")) for o in OPTIONS],
                               ui.tags.td(best_txt), style=style)
+        GPU_SHORT = {"P0": "H100", "P1": "H200", "P3": "B200", "P4": "B300", "P2": "GB300 rack"}
+        SIZE = {"S": "small model (~8B)", "M": "medium model (~70B)", "R": "medium reasoning model (~120B)",
+                "L": "large reasoning model (~670B, 8 GPUs per copy)"}
+
+        def gpu_hint(a, res):
+            """Model size and the GPUs each option lands on (v0.9.23)."""
+            b = res["base"]
+            t = A()[a["type"]]
+            cls = (a.get("model_class") or t.get("model_class")) if is_llm(t) else None
+            y0 = a.get("start_year", 1) if a else 1
+            rented = b["sizing"].get(y0, b["sizing"][1]).get("gpus_rented", 0)
+            servers = max(f["servers"] for f in b["fleet"].values())
+            bits = [SIZE[cls] if cls else "GPU work, no language model"]
+            if rented:
+                bits.append(f'rent up to {rented} × {GPU_SHORT.get(b.get("rental_hardware"), b.get("rental_hardware"))}')
+            if servers:
+                bits.append(f'own {servers} × {GPU_SHORT.get(b["hardware"], b["hardware"])} server')
+            return ui.div(" · ".join(bits), class_="hint", style="font-size:0.8em")
+
         rows = []
         for uid, res in o_["apps"].items():
             a = nm.get(uid)
             if not a:
                 continue
-            label = a["name"] + (f" ({b})" if (b := basis_label(a, A())) else "")
+            label = ui.div(a["name"] + (f" ({b})" if (b := basis_label(a, A())) else ""), gpu_hint(a, res))
             sub = f'year {a.get("start_year", 1)}, {a.get("growth", 0) * 100:+.0f}%/yr'
             if not any(res["base"]["pv"].values()):
                 rows.append(ui.tags.tr(ui.tags.td(label), ui.tags.td(sub, class_="hint"),
@@ -1044,7 +1064,7 @@ def server(input, output, session):
         b = opt()["total"]["base"]
         big = lambda v: (f"{v / 1e9:,.1f}B" if v >= 1e9 else f"{v / 1e6:,.1f}M" if v >= 1e6
                          else f"{v / 1e3:,.0f}k" if v >= 1e3 else f"{v:,.0f}")
-        size = {"S": "Small (~8B)", "M": "Medium (~70B)", "L": "Large reasoning (~600B MoE)"}
+        size = {"S": "Small (~8B)", "M": "Medium (~70B)", "R": "Medium reasoning (~120B MoE)", "L": "Large reasoning (~600B MoE)"}
         rows = []
         for x in r["demand"]:
             a = nm.get(x["id"])
@@ -1072,9 +1092,10 @@ def server(input, output, session):
             "Other AI application", "GPU-seconds per unit", "Mode", "GPU-hours/day at start (after derating)")])),
             ui.tags.tbody(*nrows), class_="table table-sm") if nrows else None
         sz = b["sizing"][H]
-        eff = ", ".join(f'{size[c].split(" ")[0]} {sz["eff_tps"][c]:,.0f}' for c in ("S", "M", "L"))
+        short = {"S": "Small", "M": "Medium", "R": "Medium reasoning", "L": "Large"}
+        eff = ", ".join(f'{short[c]} {sz["eff_tps"][c]:,.0f}' for c in ("S", "M", "R", "L"))
         pr = ", ".join(f'{size[c].split(" ")[0]} ${API_PRICES[c]["input"]:g} in / ${API_PRICES[c]["output"]:g} out'
-                       for c in ("S", "M", "L"))
+                       for c in ("S", "M", "R", "L"))
         hw = {h["id"]: h["name"] for h in CAT["hardware"]}[b["hardware"]]
         fac = [
             f"Tokens per request include the system prompt, agent steps (calls per task) and a retry allowance (x{ARCH['staff_copilot']['retry']:g} for most types). "

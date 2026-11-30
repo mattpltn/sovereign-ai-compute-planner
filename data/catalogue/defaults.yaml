@@ -42,6 +42,7 @@ costs:
 api_prices_fallback:
   S: {input: 0.10, output: 0.40}
   M: {input: 0.50, output: 1.50}
+  R: {input: 0.10, output: 0.50}     # gpt-oss-120b, open market: lowest $0.09 / $0.45 (DeepInfra, S131)
   L: {input: 1.00, output: 4.00}
 
 # OpenRouter model id prefixes used to compute the median price per class (sync/openrouter.py).
@@ -49,6 +50,7 @@ api_prices_fallback:
 api_reference_models:
   S: [meta-llama/llama-3.1-8b-instruct, qwen/qwen-2.5-7b-instruct, mistralai/mistral-7b-instruct, qwen/qwen3-8b]
   M: [meta-llama/llama-3.3-70b-instruct, qwen/qwen-2.5-72b-instruct, qwen/qwen3-32b]
+  R: [openai/gpt-oss-120b]
   L: [deepseek/deepseek-r1, deepseek/deepseek-v3, deepseek/deepseek-chat, qwen/qwen3-235b, moonshotai/kimi-k2]
 
 # Default mapping data class -> tier (World Bank data classification approach, S14). Users can change it per country.
@@ -71,11 +73,13 @@ api_reference_prices:
   hyperscaler:
     S: {input: 0.15, output: 0.15}     # Ministral 8B, Amazon Bedrock (S109): same size as the 8B used for sizing
     M: {input: 0.72, output: 0.72}     # Llama 3.3 70B Instruct, Amazon Bedrock (S109): the model used for sizing
+    R: {input: 0.18, output: 0.72}     # gpt-oss-120b, Amazon Bedrock regional ($0.15 / $0.60 in US East) (S131)
     L: {input: 0.74, output: 2.22}     # DeepSeek v3.2, Bedrock Mumbai / Sao Paulo / Jakarta / Tokyo / Stockholm (S109)
     source: "S109"
   frontier:
     S: {input: 0.20, output: 1.25}     # GPT-5.4 nano (S110)
     M: {input: 0.75, output: 4.50}     # GPT-5.4 mini (S110)
+    R: {input: 0.75, output: 4.50}     # GPT-5.4 mini (S110): the frontier reasoning model of the same tier
     L: {input: 2.50, output: 15.00}    # GPT-5.4 (S110); Claude Sonnet 5 is $3 / $15 (S109)
     regional_uplift: 0.10              # regional processing (data residency) endpoints, +10% (S110)
     source: "S110, S109"

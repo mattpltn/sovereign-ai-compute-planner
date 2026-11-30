@@ -249,7 +249,7 @@
   agent_steps: 3
   retry: 1.1
   cache_hit: 0.5
-  model_class: L
+  model_class: R
   peak_share: 0.8
   peak_window_h: 10
   burst: 1.5
@@ -260,6 +260,7 @@
   evidence:
     rate: "One task per case. Volume comes from the client."
     tokens: "About 4x a copilot request (≈18.2k vs ≈4.5k tokens per task, 4.1x; 4.9x against the pre-v0.9.9 copilot). Anthropic: agents use ~4x the tokens of chat (S35). Reasoning 1,000 per call (S43)."
+    model: "Model: medium reasoning (~120B MoE, gpt-oss-120b class): reasoning and tool use on one 80 GB GPU (S132); the large reasoning model remains a choice (v0.9.23)."
 
 - id: research_agent
   label: Research agent (multi-agent, e.g. legal or policy analysis)
@@ -276,7 +277,7 @@
   agent_steps: 4
   retry: 1.1
   cache_hit: 0.5
-  model_class: L
+  model_class: R
   peak_share: 0.8
   peak_window_h: 8
   burst: 1.5
@@ -287,6 +288,7 @@
   evidence:
     rate: "UNCALIBRATED. Research tasks per analyst per working day: assumption. Replace with pilot data."
     tokens: "About 12x a copilot request: ≈55,000 vs ≈4,455 tokens per task (12.3x), both INCLUDING the x1.1 retry; without it they are ≈50,000 and ≈4,050. Confirmed by a measured agent benchmark: 48k input and 6.9k output tokens per Level 2 GAIA task (S105). Anthropic: multi-agent systems use ~15x the tokens of chat (S35). Reasoning 2,000 per call (S43)."
+    model: "Model: medium reasoning (~120B MoE, gpt-oss-120b class) by default (v0.9.23); choose Large reasoning where a few points of accuracy matter, e.g. high-stakes legal analysis (S132)."
 
 - id: clinical_safety_net
   label: Clinical safety net (runs automatically on every patient visit)

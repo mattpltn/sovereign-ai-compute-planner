@@ -90,7 +90,7 @@ def api_reference_prices(d, ref, market):
         return market
     t = d["api_reference_prices"][ref]
     up = 1 + t.get("regional_uplift", 0.0)
-    return {c: {"input": t[c]["input"] * up, "output": t[c]["output"] * up} for c in ("S", "M", "L")}
+    return {c: {"input": t[c]["input"] * up, "output": t[c]["output"] * up} for c in ("S", "M", "R", "L") if c in t}
 
 
 def _on_demand_utilisation(p, dem, nt, eff, cap):
