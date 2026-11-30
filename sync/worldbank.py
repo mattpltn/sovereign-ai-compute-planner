@@ -104,12 +104,16 @@ def get(path: str, **params) -> list:
     return data[1]
 
 
+ISO2 = {}                               # ISO 3166 alpha-2 -> alpha-3, filled by countries()
+
+
 def countries() -> dict:
     out = {}
     for c in get("country"):
         if c["region"]["id"] == "NA":  # aggregates
             continue
         out[c["id"]] = {"name": c["name"], "region": c["region"]["value"], "income": c["incomeLevel"]["value"]}
+        ISO2[c["iso2Code"]] = c["id"]
     return out
 
 
@@ -180,6 +184,96 @@ def read_csv(name: str, field: str) -> dict:
     return {r["iso3"]: (float(r[field]), r.get("year", "")) for r in csv.DictReader(rows) if r.get(field)}
 
 
+# ---- Electricity tariff for a data centre (v0.9.20): layers, first match wins ----------------------------------
+EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205"
+EUROSTAT_BAND = "MWH2000-19999"        # band ID, 2-20 GWh a year: a 0.3-2 MW data centre
+EUROSTAT_GEO = {"EL": "GRC", "UK": "GBR", "XK": "XKX"}   # Eurostat codes that differ from ISO 3166 alpha-2
+DB_PRICE_PATTERN = r"^getting electricity: price of electricity \(us cents per kwh\)"
+
+
+def read_tariffs() -> dict:
+    """Curated tariffs: iso3 -> (usd_kwh, year, source)."""
+    p = ROOT / "data" / "electricity.csv"
+    if not p.exists():
+        return {}
+    rows = [l for l in p.read_text().splitlines() if l and not l.startswith("#")]
+    return {r["iso3"]: (float(r["usd_kwh"]), r.get("year", ""), r.get("source", "curated tariff table"))
+            for r in csv.DictReader(rows) if r.get("usd_kwh")}
+
+
+def parse_eurostat(payload: dict, iso2_to_3: dict, usd_per_eur: float) -> dict:
+    """JSON-stat 2.0 from nrg_pc_205 (one band, one tax level, EUR) -> iso3 -> (usd_kwh, period).
+
+    Takes the latest half-year with a value for each country."""
+    dims = payload["id"]
+    size = payload["size"]
+    idx = {d: payload["dimension"][d]["category"]["index"] for d in dims}
+    pos = {d: {i: k for k, i in idx[d].items()} if isinstance(idx[d], dict) else dict(enumerate(idx[d])) for d in dims}
+    vals = payload.get("value", {})
+    vals = {int(k): v for k, v in vals.items()} if isinstance(vals, dict) else dict(enumerate(vals))
+    out = {}
+    for flat, v in vals.items():
+        if v is None:
+            continue
+        coords, rem = {}, flat
+        for d, n in zip(reversed(dims), reversed(size)):
+            coords[d] = pos[d][rem % n]
+            rem //= n
+        geo, t = coords["geo"], coords["time"]
+        iso3 = EUROSTAT_GEO.get(geo) or iso2_to_3.get(geo)
+        if iso3 and (iso3 not in out or t > out[iso3][1]):
+            out[iso3] = (v * usd_per_eur, t)
+    return out
+
+
+def fetch_eurostat(iso2_to_3: dict, usd_per_eur: float) -> dict:
+    params = {"format": "JSON", "lang": "EN", "product": "6000", "nrg_cons": EUROSTAT_BAND, "unit": "KWH",
+              "tax": "X_VAT", "currency": "EUR", "sinceTimePeriod": str(dt.date.today().year - 3)}
+    return parse_eurostat(fetch(EUROSTAT, params).json(), iso2_to_3, usd_per_eur)
+
+
+def apply_tariffs(data: dict, curated: dict, eurostat: dict, db: dict, eur_note: str = "") -> dict:
+    """Set electricity_usd_kwh per country: curated, then Eurostat, then Doing Business 2019, then regional median.
+
+    Returns counts per layer. Each value keeps its source and year in _sources."""
+    n = {"curated": 0, "eurostat": 0, "doing_business": 0, "regional_median": 0}
+    for iso, c in data.items():
+        if iso.startswith("_") or iso == "XEX":
+            continue
+        c.pop("electricity_usd_kwh", None)
+        c["_sources"].pop("electricity_usd_kwh", None)
+        if iso in curated:
+            v, y, src = curated[iso]
+            c["electricity_usd_kwh"], c["_sources"]["electricity_usd_kwh"] = v, f"{src}, {y}"
+            n["curated"] += 1
+        elif iso in eurostat:
+            v, t = eurostat[iso]
+            c["electricity_usd_kwh"] = v
+            c["_sources"]["electricity_usd_kwh"] = (f"Eurostat nrg_pc_205, non-household 2-20 GWh a year, excl. VAT, "
+                                                    f"{t}{eur_note} (S125)")
+            n["eurostat"] += 1
+        elif iso in db:
+            v, y = db[iso]
+            c["electricity_usd_kwh"] = v / 100
+            c["_sources"]["electricity_usd_kwh"] = (f"Doing Business price of electricity, small commercial customer, "
+                                                    f"{y}: old, likely high for a data centre (S128)")
+            n["doing_business"] += 1
+    by_region = {}
+    for iso, c in data.items():
+        if not iso.startswith("_") and iso != "XEX" and c.get("electricity_usd_kwh"):
+            by_region.setdefault(c.get("region"), []).append(c["electricity_usd_kwh"])
+    for iso, c in data.items():
+        if iso.startswith("_") or iso == "XEX" or c.get("electricity_usd_kwh"):
+            continue
+        vals = sorted(by_region.get(c.get("region"), []))
+        if len(vals) >= 3:
+            m = len(vals) // 2
+            c["electricity_usd_kwh"] = vals[m] if len(vals) % 2 else (vals[m - 1] + vals[m]) / 2
+            c["_sources"]["electricity_usd_kwh"] = f"regional median of {len(vals)} countries ({(c.get('region') or '').strip()})"
+            n["regional_median"] += 1
+    return n
+
+
 def discover(pattern: str) -> list[tuple[str, int | None]]:
     """Find indicator codes and their API source by name, across all World Bank databases.
 
@@ -241,9 +335,34 @@ def main() -> int:
     for c in data.values():
         derive_agri(c)
 
-    # Curated files (no free API): EGDI (UN, biennial) and electricity tariff.
-    for field, fname, col, label in [("egdi", "egdi.csv", "egdi", "UN E-Government Survey"),
-                                     ("electricity_usd_kwh", "electricity.csv", "usd_kwh", "curated tariff table")]:
+    # Electricity tariff (v0.9.20): curated > Eurostat > Doing Business 2019 > regional median.
+    eurostat, db, eur_note = {}, {}, ""
+    try:
+        fx = latest("PA.NUS.FCRF", None)                  # LCU per USD; EMU = euros per dollar
+        eur_per_usd, fx_year = fx["EMU"]
+        eur_note = f", converted at {eur_per_usd:.3f} EUR per USD ({fx_year})"
+        eurostat = fetch_eurostat(ISO2, 1 / eur_per_usd)
+        log.append(f"electricity: Eurostat {EUROSTAT_BAND} excl. VAT, {len(eurostat)} countries{eur_note}")
+    except Exception as e:  # noqa: BLE001
+        log.append(f"electricity: Eurostat FAILED {str(e)[:160]}")
+    try:
+        cands = discover(DB_PRICE_PATTERN)
+        for code, src in cands:
+            try:
+                db = latest(code, src)
+                log.append(f"electricity: Doing Business {code} (source {src}), {len(db)} countries")
+                break
+            except Exception as e:  # noqa: BLE001
+                log.append(f"electricity: Doing Business {code} FAILED {str(e)[:120]}")
+        if not cands:
+            log.append("electricity: Doing Business price indicator not found")
+    except Exception as e:  # noqa: BLE001
+        log.append(f"electricity: Doing Business discovery FAILED {str(e)[:160]}")
+    counts = apply_tariffs(data, read_tariffs(), eurostat, db, eur_note)
+    log.append(f"electricity: {counts}")
+
+    # Curated files (no free API): EGDI (UN, biennial).
+    for field, fname, col, label in [("egdi", "egdi.csv", "egdi", "UN E-Government Survey")]:
         for iso, (v, year) in read_csv(fname, col).items():
             if iso in data:
                 data[iso][field] = v

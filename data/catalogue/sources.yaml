@@ -731,4 +731,28 @@
   url: https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-ec2-p6-b200-aws-govcloud
   used_for: "P6-B200 offered in one size, p6-b200.48xlarge (8 B200 GPUs), in US West (Oregon), US East (N. Virginia, Ohio) and GovCloud (US-West) (May 2026); on demand $113.9328 an hour (instances.vantage.sh), $14.24 per GPU-hour"
   type: Product announcement and price list
+- id: S125
+  title: "Electricity prices for non-household consumers, bi-annual data (nrg_pc_205)"
+  publisher: Eurostat
+  url: https://ec.europa.eu/eurostat/statistics-explained/index.php/Electricity_price_statistics
+  used_for: "Electricity tariff, synced: band 2,000-19,999 MWh a year, excluding VAT, EUR per kWh converted to USD; EU, EFTA, candidate and Eastern Partnership countries"
+  type: Official statistics (open API)
+- id: S126
+  title: "COMESA Market Monitoring Report 2026 (RAERESA)"
+  publisher: COMESA / Regional Association of Energy Regulators for Eastern and Southern Africa, hosted on the Africa Energy Portal (AfDB)
+  url: https://africa-energy-portal.org/sites/default/files/2026-05/COMESA%20MARKET%20MONITORING%20REPORT%202026%20%28002%29.pdf
+  used_for: "Industrial tariffs (section 4.3), approximate: Zimbabwe 0.22, Mauritius 0.147, Eswatini 0.144, Zambia 0.0996, Kenya 0.09, Ethiopia 0.0223, Uganda 0.055 USD/kWh; Burundi commercial 0.103"
+  type: Regulators' report
+- id: S127
+  title: "Regulatory Brief Issue 18: electricity and water tariffs in West Africa (October 2025)"
+  publisher: Public Utilities Regulatory Commission (PURC), Ghana
+  url: https://purc.com.gh/attachment/427968-20251209041206.pdf
+  used_for: "Composite commercial/industrial electricity tariff, USD/kWh: Ghana 0.149, Nigeria 0.044, Liberia 0.242, Sierra Leone 0.291, Togo 0.233, Benin 0.130, Burkina Faso 0.190, Cote d'Ivoire 0.252. Several figures cite GlobalPetrolPrices"
+  type: Regulator's report
+- id: S128
+  title: "Doing Business: Getting electricity, price of electricity (US cents per kWh), DB16-20 methodology"
+  publisher: World Bank (Doing Business, discontinued 2021)
+  url: https://databank.worldbank.org/source/doing-business
+  used_for: "Electricity tariff fallback, synced: monthly bill of a commercial warehouse in the largest business city, 2019; old and likely higher than a data centre's tariff"
+  type: Database (World Bank API)
 

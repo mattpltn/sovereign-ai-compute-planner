@@ -99,7 +99,7 @@ The volume is always something a client can give: staff with access, people in t
 
 ### 3.2 What the tool provides
 
-Each application type carries defaults for usage rate, request size, peak pattern and model size, each with its evidence and a confidence level (Section 9). Country data (population, internet use, outages, labour force, agricultural employment, rural population, merchandise imports and exports) is synced weekly from the World Bank API; when the API limits requests (HTTP 429) or times out, the sync waits and retries (honouring the API's Retry-After, otherwise 15 s doubling to 5 min, up to about 13 minutes) and pauses 1 s between calls; indicator codes used for the agriculture check are confirmed against the API's own metadata at each sync, and the code, name and source are recorded in the snapshot. A code whose name no longer matches is not stored and the sync log says so; API prices are synced weekly from OpenRouter [S21]. Electricity tariffs and EGDI are curated tables because no free API exists.
+Each application type carries defaults for usage rate, request size, peak pattern and model size, each with its evidence and a confidence level (Section 9). Country data (population, internet use, outages, labour force, agricultural employment, rural population, merchandise imports and exports) is synced weekly from the World Bank API; when the API limits requests (HTTP 429) or times out, the sync waits and retries (honouring the API's Retry-After, otherwise 15 s doubling to 5 min, up to about 13 minutes) and pauses 1 s between calls; indicator codes used for the agriculture check are confirmed against the API's own metadata at each sync, and the code, name and source are recorded in the snapshot. A code whose name no longer matches is not stored and the sync log says so; API prices are synced weekly from OpenRouter [S21]. EGDI is a curated table. Electricity tariffs combine a curated table with two synced sources (Section 15).
 
 ## 4. Layer 0: requests per day
 
@@ -877,7 +877,7 @@ Utilisation of that single GPU is 0%: one copilot for 1,000 staff does not justi
 
 | Cost item | Low | Base | High | Source | Note |
 |---|---|---|---|---|---|
-| electricity_usd_kwh | 0.1 | 0.15 | 0.25 | S20 | Used only if the country snapshot has no tariff |
+| electricity_usd_kwh | 0.1 | 0.15 | 0.25 | S20 | Last resort, used only if no tariff is entered, curated, synced (Eurostat S125, Doing Business S128) or available as a regional median (v0.9.20) |
 | facility_capex_usd_per_mw_it | 8000000 | 11000000 | 15000000 | S23 | Used only in flat mode; country mode uses facility.yaml |
 | gpu_capex_multiplier | 0.8 | 1.0 | 1.3 | analyst | Applied to hardware profile capex per GPU |
 | gpu_hour_multiplier | 0.7 | 1.0 | 1.5 | S11 | Applied to hardware profile $/GPU-hour; local providers price higher |
@@ -920,9 +920,20 @@ Utilisation of that single GPU is 0%: one copilot for 1,000 staff does not justi
 | Employment in agriculture (% of employment, ILO modeled), labour force, rural population | World Bank WDI [S68] | Weekly; codes confirmed against API metadata at each sync |
 | API prices per model size | OpenRouter model list [S21] | Weekly (`sync/openrouter.py`), median of reference models |
 | EGDI | UN E-Government Survey [S17] | Curated `data/egdi.csv`, every two years |
-| Electricity tariff | Utility tariff sheets, GlobalPetrolPrices [S20] | Curated `data/electricity.csv` |
+| Electricity tariff | Curated regulator data [S126, S127, S20]; Eurostat [S125]; Doing Business [S128] | Curated `data/electricity.csv`, plus weekly sync (below) |
 
-Each synced value keeps its indicator code and year. The app reads stored snapshots only, so it also works on servers without internet access.
+Each synced value keeps its indicator code and year.
+
+**Electricity tariff (v0.9.20).** What a data centre pays per kWh, as a large non-household customer. Each country takes the first value available, and the Country inputs table shows which:
+
+1. *Entered in Setup*, from a utility quote or the tariff schedule.
+2. *Curated table* (`data/electricity.csv`), checked by hand, with source and year: industrial tariffs from the COMESA Market Monitoring Report 2026 for Eastern and Southern Africa (approximate figures; Burundi commercial only) [S126]; the composite commercial and industrial tariff from the Ghana regulator's Regulatory Brief 18 for West Africa (October 2025; several of its figures come from GlobalPetrolPrices; Mali left out because its table is ambiguous) [S127]; GlobalPetrolPrices business price at 1,000,000 kWh a year where a country needs one (Kazakhstan, $0.099, March 2026) [S20].
+3. *Eurostat*, synced: non-household prices for 2,000 to 19,999 MWh a year (the band of a 0.3 to 2 MW data centre), excluding VAT, latest half-year, converted at the World Bank's euro exchange rate [S125]. Covers the EU and Albania, Bosnia and Herzegovina, Georgia, Kosovo, Moldova, Montenegro, North Macedonia, Serbia, Türkiye and Ukraine.
+4. *Doing Business price of electricity*, synced, for most other countries: the 2019 price for a small commercial warehouse in the largest business city [S128]. Old, and likely higher than what a data centre would pay; labelled as such.
+5. *Regional median* of the values above (at least three countries).
+6. *Global default*, $0.15 ($0.10 to $0.25 by scenario) [S20], only if nothing else exists.
+
+Household prices are not used: many countries price households and industry very differently, in both directions (Kazakhstan households about half the business price; Uganda households almost four times the industrial price). Aggregator sites that republish household prices were reviewed and not used. The app reads stored snapshots only, so it also works on servers without internet access.
 
 ## 16. Limitations
 
@@ -1178,5 +1189,9 @@ For a mixed government portfolio the tool now gives a liquid-versus-air gap of r
 | <a id="src-s122"></a>S122 | NVIDIA HGX B300 price, specs and lead times; B300 GPU rental price per hour in 2026 | GPU Smith; Telnyx | HGX B300 baseboard, OEM server and DGX B300 prices from $420,000 to $714,000; on-demand rental $7.10 to $17.80 per GPU-hour (Telnyx, October 2026) | https://gpusmith.com/articles/en/nvidia-hgx-b300-price-specs |
 | <a id="src-s123"></a>S123 | AWS Support plan pricing | Amazon Web Services (2026) | Support billed as a sliding share of monthly AWS charges: Business 10% to $10k, 7% to $80k, 5% to $250k, 3% above; Enterprise 10% to $150k, 7% to $500k, 5% to $1M, 3% above, with monthly minimums | https://aws.amazon.com/premiumsupport/pricing |
 | <a id="src-s124"></a>S124 | Amazon EC2 P6-B200 instances: sizes, regions and price | Amazon Web Services; Vantage instance pricing (2026) | P6-B200 offered in one size, p6-b200.48xlarge (8 B200 GPUs), in US West (Oregon), US East (N. Virginia, Ohio) and GovCloud (US-West) (May 2026); on demand $113.9328 an hour (instances.vantage.sh), $14.24 per GPU-hour | https://aws.amazon.com/about-aws/whats-new/2026/05/amazon-ec2-p6-b200-aws-govcloud |
+| <a id="src-s125"></a>S125 | Electricity prices for non-household consumers, bi-annual data (nrg_pc_205) | Eurostat | Electricity tariff, synced: band 2,000-19,999 MWh a year, excluding VAT, EUR per kWh converted to USD; EU, EFTA, candidate and Eastern Partnership countries | https://ec.europa.eu/eurostat/statistics-explained/index.php/Electricity_price_statistics |
+| <a id="src-s126"></a>S126 | COMESA Market Monitoring Report 2026 (RAERESA) | COMESA / Regional Association of Energy Regulators for Eastern and Southern Africa, hosted on the Africa Energy Portal (AfDB) | Industrial tariffs (section 4.3), approximate: Zimbabwe 0.22, Mauritius 0.147, Eswatini 0.144, Zambia 0.0996, Kenya 0.09, Ethiopia 0.0223, Uganda 0.055 USD/kWh; Burundi commercial 0.103 | https://africa-energy-portal.org/sites/default/files/2026-05/COMESA%20MARKET%20MONITORING%20REPORT%202026%20%28002%29.pdf |
+| <a id="src-s127"></a>S127 | Regulatory Brief Issue 18: electricity and water tariffs in West Africa (October 2025) | Public Utilities Regulatory Commission (PURC), Ghana | Composite commercial/industrial electricity tariff, USD/kWh: Ghana 0.149, Nigeria 0.044, Liberia 0.242, Sierra Leone 0.291, Togo 0.233, Benin 0.130, Burkina Faso 0.190, Cote d'Ivoire 0.252. Several figures cite GlobalPetrolPrices | https://purc.com.gh/attachment/427968-20251209041206.pdf |
+| <a id="src-s128"></a>S128 | Doing Business: Getting electricity, price of electricity (US cents per kWh), DB16-20 methodology | World Bank (Doing Business, discontinued 2021) | Electricity tariff fallback, synced: monthly bill of a commercial warehouse in the largest business city, 2019; old and likely higher than a data centre's tariff | https://databank.worldbank.org/source/doing-business |
 
 Additional sanity-check tools (not used as sources): AI-DC calculator, Netray, GPUAdvisor.

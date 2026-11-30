@@ -31,7 +31,7 @@ gpu_refresh_years: {value: 5, source: S03}
 
 # Cost items with ranges (low / base / high). Overridden by client quotes.
 costs:
-  electricity_usd_kwh: {low: 0.10, base: 0.15, high: 0.25, source: S20, note: "Used only if the country snapshot has no tariff"}
+  electricity_usd_kwh: {low: 0.10, base: 0.15, high: 0.25, source: S20, note: "Last resort, used only if no tariff is entered, curated, synced (Eurostat S125, Doing Business S128) or available as a regional median (v0.9.20)"}
   facility_capex_usd_per_mw_it: {low: 8000000, base: 11000000, high: 15000000, source: S23, note: "Used only in flat mode; country mode uses facility.yaml"}
   gpu_capex_multiplier: {low: 0.8, base: 1.0, high: 1.3, source: analyst, note: "Applied to hardware profile capex per GPU"}
   gpu_hour_multiplier: {low: 0.7, base: 1.0, high: 1.5, source: S11, note: "Applied to hardware profile $/GPU-hour; local providers price higher"}

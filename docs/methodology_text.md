@@ -97,7 +97,7 @@ The volume is always something a client can give: staff with access, people in t
 
 ### 3.2 What the tool provides
 
-Each application type carries defaults for usage rate, request size, peak pattern and model size, each with its evidence and a confidence level (Section 9). Country data (population, internet use, outages, labour force, agricultural employment, rural population, merchandise imports and exports) is synced weekly from the World Bank API; when the API limits requests (HTTP 429) or times out, the sync waits and retries (honouring the API's Retry-After, otherwise 15 s doubling to 5 min, up to about 13 minutes) and pauses 1 s between calls; indicator codes used for the agriculture check are confirmed against the API's own metadata at each sync, and the code, name and source are recorded in the snapshot. A code whose name no longer matches is not stored and the sync log says so; API prices are synced weekly from OpenRouter [S21]. Electricity tariffs and EGDI are curated tables because no free API exists.
+Each application type carries defaults for usage rate, request size, peak pattern and model size, each with its evidence and a confidence level (Section 9). Country data (population, internet use, outages, labour force, agricultural employment, rural population, merchandise imports and exports) is synced weekly from the World Bank API; when the API limits requests (HTTP 429) or times out, the sync waits and retries (honouring the API's Retry-After, otherwise 15 s doubling to 5 min, up to about 13 minutes) and pauses 1 s between calls; indicator codes used for the agriculture check are confirmed against the API's own metadata at each sync, and the code, name and source are recorded in the snapshot. A code whose name no longer matches is not stored and the sync log says so; API prices are synced weekly from OpenRouter [S21]. EGDI is a curated table. Electricity tariffs combine a curated table with two synced sources (Section 15).
 
 ## 4. Layer 0: requests per day
 
@@ -644,9 +644,20 @@ Triggers to move up a step: a confidential or restricted application reaches pro
 | Employment in agriculture (% of employment, ILO modeled), labour force, rural population | World Bank WDI [S68] | Weekly; codes confirmed against API metadata at each sync |
 | API prices per model size | OpenRouter model list [S21] | Weekly (`sync/openrouter.py`), median of reference models |
 | EGDI | UN E-Government Survey [S17] | Curated `data/egdi.csv`, every two years |
-| Electricity tariff | Utility tariff sheets, GlobalPetrolPrices [S20] | Curated `data/electricity.csv` |
+| Electricity tariff | Curated regulator data [S126, S127, S20]; Eurostat [S125]; Doing Business [S128] | Curated `data/electricity.csv`, plus weekly sync (below) |
 
-Each synced value keeps its indicator code and year. The app reads stored snapshots only, so it also works on servers without internet access.
+Each synced value keeps its indicator code and year.
+
+**Electricity tariff (v0.9.20).** What a data centre pays per kWh, as a large non-household customer. Each country takes the first value available, and the Country inputs table shows which:
+
+1. *Entered in Setup*, from a utility quote or the tariff schedule.
+2. *Curated table* (`data/electricity.csv`), checked by hand, with source and year: industrial tariffs from the COMESA Market Monitoring Report 2026 for Eastern and Southern Africa (approximate figures; Burundi commercial only) [S126]; the composite commercial and industrial tariff from the Ghana regulator's Regulatory Brief 18 for West Africa (October 2025; several of its figures come from GlobalPetrolPrices; Mali left out because its table is ambiguous) [S127]; GlobalPetrolPrices business price at 1,000,000 kWh a year where a country needs one (Kazakhstan, $0.099, March 2026) [S20].
+3. *Eurostat*, synced: non-household prices for 2,000 to 19,999 MWh a year (the band of a 0.3 to 2 MW data centre), excluding VAT, latest half-year, converted at the World Bank's euro exchange rate [S125]. Covers the EU and Albania, Bosnia and Herzegovina, Georgia, Kosovo, Moldova, Montenegro, North Macedonia, Serbia, Türkiye and Ukraine.
+4. *Doing Business price of electricity*, synced, for most other countries: the 2019 price for a small commercial warehouse in the largest business city [S128]. Old, and likely higher than what a data centre would pay; labelled as such.
+5. *Regional median* of the values above (at least three countries).
+6. *Global default*, $0.15 ($0.10 to $0.25 by scenario) [S20], only if nothing else exists.
+
+Household prices are not used: many countries price households and industry very differently, in both directions (Kazakhstan households about half the business price; Uganda households almost four times the industrial price). Aggregator sites that republish household prices were reviewed and not used. The app reads stored snapshots only, so it also works on servers without internet access.
 
 ## 16. Limitations
 
