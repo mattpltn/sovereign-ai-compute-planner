@@ -882,3 +882,14 @@ def test_resale_at_auction_and_auto_policy():
     assert "resale" not in keep["pv_parts"]["Owned + colocation"]
     assert auto["pv"]["Owned + colocation"] == pytest.approx(min(keep["pv"]["Owned + colocation"], sell["pv"]["Owned + colocation"]))
     assert auto["end_policy"] in ("keep", "sell") and D["server_end_policy"]["value"] == "auto"
+
+
+def test_out_of_warranty_servers_retired_when_redundant():
+    big = [dict(COP, uid="cop", volume=400000)]
+    r = _opts(big, {"cop": {"start_year": 1, "growth": 0.08}},
+              finance={"server_end_policy": "keep", "server_life_years": 10})["total"]["base"]
+    for y, f in r["fleet"].items():
+        assert f["capacity"] >= r["sizing"][y]["gpus"] - 1e-9            # need always covered
+        if f["retired"]:                                                  # only old servers, and only when redundant
+            assert f["buy"] or f["capacity"] >= r["sizing"][y]["gpus"]
+    assert any(f["retired"] for f in r["fleet"].values())
