@@ -5,6 +5,18 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.21] - 2026-11-30
+### Added
+- H100 single-GPU rental profile (rental only): H200 throughput x 0.78 (MLPerf v4.0, S130), $2.00 base per GPU-hour, $4.43 reserved and $7.12 on demand at a hyperscaler, matching AWS p5.4xlarge and Azure NC40ads H100 v5 (S129). Not offered for the ~670B model.
+- Note under the results: hyperscaler GPU rental is usually not in-country either.
+### Changed
+- GPU rental picks its own cheapest hardware; the owned options keep theirs. A 50,000-user copilot now rents 2 H100s ($1.12M over 10 years, was $3.93M on a whole 8-GPU server).
+- Hyperscaler rental unit per hardware: 1 GPU for H100, 8 for H200 and B200, 72 for a GB300 rack (was 8 for all).
+- Rented GPUs never fewer than one copy of the largest model in use: 2 H100 for 70B, 8 H200 or B200 or 4 B300 for ~670B. Also at a neocloud, which could bill one GPU for a model that cannot fit on it.
+- Full calculation (ZIP) and assumptions show the rental hardware, unit and minimum.
+### Fixed
+- Eurostat tariff sync rejected (HTTP 400): the time filter is now the last 6 half-years, with simpler requests tried if a filter is refused, and the API's message is logged. Doing Business 2019 prices synced for 172 countries on 30 November (v0.9.20).
+
 ## [0.9.20] - 2026-11-30
 ### Added
 - Electricity tariff by country, from the first available of: Setup, a curated table (COMESA 2026 industrial tariffs for 8 Eastern and Southern African countries S126, Ghana PURC 2025 composite tariffs for 8 West African countries S127, Kazakhstan from GlobalPetrolPrices S20), Eurostat non-household 2-20 GWh excluding VAT (synced, S125), Doing Business 2019 price of electricity (synced, labelled old, S128), the regional median. Until now every country used the $0.15 global default.

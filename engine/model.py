@@ -502,7 +502,7 @@ def run(p: Profile, catalogue: dict, d: dict, api_prices: dict | None = None) ->
     p = dataclasses.replace(p, class_to_tier=c2t)
     dem = demand_rows(p, d)
     nt = nontoken_rows(p, d)
-    hardware = catalogue["hardware"]
+    hardware = [h for h in catalogue["hardware"] if not h.get("rental_only")]   # v0.1 tier view: owned servers only
     tiers = {t: _solve_tier(t, dem, nt, p, hardware, d, api_prices) for t in TIERS}
     # Shared sovereign site: Confidential work moves into the Restricted site when it would otherwise be owned
     # separately (data can always move to a more secure tier). One site, one team, pooled GPUs.

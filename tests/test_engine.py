@@ -973,3 +973,26 @@ def test_electricity_tariff_layers_v0920():
     assert "regional median of 4" in data["UZB"]["_sources"]["electricity_usd_kwh"]
     assert data["XEX"]["electricity_usd_kwh"] == 0.15                          # test country untouched
     assert n == {"curated": 1, "eurostat": 1, "doing_business": 2, "regional_median": 2}
+
+
+def test_rental_hardware_chosen_separately_v0921():
+    """Small 70B portfolio: rental takes 2 single H100 (one 70B copy) at a hyperscaler; owned keeps its own choice."""
+    small = [dict(COP, uid="cop", volume=50000)]
+    r = _opts(small, FLAT, iso="IND")["total"]["base"]
+    assert r["rental_hardware"] == "P0" and r["hardware"] != "P0"
+    assert r["rental_unit_gpus"] == 1 and r["rental_floor_gpus"] == 2
+    assert r["sizing"][1]["gpus_rented"] >= 2
+    own_only = _eval(small, FLAT, r["hardware"], iso="IND")
+    assert r["pv"]["Owned + colocation"] == pytest.approx(own_only["pv"]["Owned + colocation"])   # owned unchanged
+    assert r["pv"]["GPU-as-a-service"] < own_only["pv"]["GPU-as-a-service"]                     # rental cheaper on H100
+
+
+def test_large_model_needs_a_full_copy_v0921():
+    """A ~670B model cannot run on H100 and needs 8 H200 (or 4 B300) per copy, also at a neocloud."""
+    from engine.options import _fits
+    hw = {h["id"]: h for h in CAT["hardware"]}
+    assert not _fits(hw["P0"], [{"model_class": "L"}]) and _fits(hw["P0"], [{"model_class": "M"}])
+    big = [dict(COP, uid="cop", volume=50000, model_class="L")]
+    r = _eval(big, FLAT, "P1", iso="IND", finance={"gpu_rental_reference": "neocloud"})
+    assert r["rental_floor_gpus"] == 8 and r["sizing"][1]["gpus_rented"] >= 8
+    assert r["sizing"][1]["gpu_hours_billed"] >= 8 * 8760

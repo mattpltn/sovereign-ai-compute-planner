@@ -155,7 +155,10 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     od_cap = d["on_demand_utilisation"]["value"]
     # Smallest rentable unit: a hyperscaler rents whole servers (8-GPU HGX, 72-GPU rack), a neocloud single GPUs.
     unit = d["gpu_rental_unit"]["value"][rent_ref]
-    inst = hw.get("gpus_per_server", 1) if unit == "server" else int(unit)
+    inst = (hw.get("rental_unit_hyperscaler", hw.get("gpus_per_server", 1)) if unit == "server" else int(unit))
+    # A model copy needs enough GPU memory: the smallest rented fleet holds one copy of the largest model (v0.9.21).
+    rep = max([hw.get("min_gpus_per_replica", {}).get(r["model_class"], 1) for r in dem] + [1])
+    floor_gpus = _roundup(max(inst, rep) / inst) * inst
     r_fte_min, r_gpus_fte = d["rental_fte_min"]["value"], d["rental_gpus_per_fte"]["value"]
     cloud_oh = d["cloud_overhead_share"]["value"]
     software_gpu = 0.0 if pick("software_stack") == "open_source" else hw["software_per_gpu_year_usd"]
@@ -210,7 +213,8 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     # at the same price per GPU. Sizing (sz[y]["gpus"]) is in year-1 GPUs.
     gain = {y: (1 + cg) ** (y - 1) for y in yrs}
     for y in yrs:
-        sz[y]["gpus_rented"] = _roundup(_roundup(sz[y]["gpus"] / gain[y]) / inst) * inst if sz[y]["gpus"] else 0
+        sz[y]["gpus_rented"] = (max(floor_gpus, _roundup(_roundup(sz[y]["gpus"] / gain[y]) / inst) * inst)
+                                if sz[y]["gpus"] else 0)
 
     # Owned fleet: whole servers bought when the pooled need exceeds the installed capacity; each cohort is
     # replaced after the refresh period if still needed, by newer servers that do more per GPU. Never sold.
@@ -260,7 +264,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         if rent_mode == "on_demand":
             # The unit kept running all year is reserved (cheaper than on demand for 24/7 use); hours above it are
             # on demand. Never more than reserving the peak all year.
-            floor_h = inst * 8760 if s["gpus_rented"] else 0.0
+            floor_h = floor_gpus * 8760 if s["gpus_rented"] else 0.0
             hrs = min(s["gpus_rented"] * 8760, max(floor_h, work_h / od_util)) if s["gpus_rented"] else 0.0
             rent = min(s["gpus_rented"] * 8760 * rate, floor_h * rate + (hrs - floor_h) * rate_od)
             idle_rent = 0.0
@@ -312,34 +316,76 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
                 colo=colo_price(dict(p.country, _quotes=q), d, scenario, peak_it_kw),
                 facility_capex=build, facility_maint_year=fac_maint, build_per_mw=per_mw, build_curve=bc,
                 gpu_hour=rate, gpu_hour_on_demand=rate_od, rental_reference=rent_ref, rental_mode=rent_mode,
-                rental_unit_gpus=inst, on_demand_utilisation=od_util,
+                rental_unit_gpus=inst, rental_floor_gpus=floor_gpus, on_demand_utilisation=od_util,
+                rental_hardware=hw["id"], rental_hardware_name=hw["name"],
                 api_reference=ref, api_prices_used=prices, server_life=max(life, R),
                 end_policy=end_policy, resale_share=resale, night_share=share_night, night_rate=night_rate,
                 capex_gpu=capex_gpu, first_year=first, compute_gain=cg, gain=gain,
                 tokens_pv_m=sum(disc[y] * sz[y]["annual_eq_m"] for y in yrs))
 
 
+def _fits(h, dem):
+    """The profile has a throughput figure for every model size in use (H100 cannot hold the large model)."""
+    return all(r["model_class"] in h.get("supported_classes", h["tokens_per_s_per_gpu"]) for r in dem)
+
+
 def _hardware(p, catalogue, d, api_prices, meta, ids=None):
-    """Hardware with the lowest cost of owning for this set of applications; GPU rental uses the same hardware.
+    """(owned hardware, rental hardware) for this set of applications.
 
-    v0.9.19: chosen by the owned options only. Rental and owning on the same GPUs compare like with like, and a
-    rental price on a cheaper GPU no longer changes which servers the owned options buy.
+    Owned: the lowest cost of owning among profiles that can be bought (v0.9.19). Rental (v0.9.21): the lowest GPU
+    rental cost among all profiles, including rental-only ones such as a single H100, and whatever the grid, since
+    rented GPUs sit in the provider's data centre. The two choices are independent, so a cheap rental GPU does not
+    change which servers the owned options buy.
 
-    The API option does not depend on the hardware, so it is left out of the choice (v0.9.11: when the API was the
-    cheapest, every profile tied and the first one was kept)."""
+    The API option does not depend on the hardware, so it is left out of both choices."""
     hw_list = catalogue["hardware"]
-    air = next(h for h in hw_list if h["weak_grid_ok"])
-    dem = demand_rows(p, d)
-    probe = size_tier(POOL, [dict(r, tier=POOL) for r in dem if ids is None or r["id"] in ids],
+    air = next(h for h in hw_list if h["weak_grid_ok"] and not h.get("rental_only"))
+    dem = [r for r in demand_rows(p, d) if ids is None or r["id"] in ids]
+    probe = size_tier(POOL, [dict(r, tier=POOL) for r in dem],
                       [dict(w, tier=POOL) for w in nontoken_rows(p, d) if ids is None or w["id"] in ids],
                       air, d, p.speed, p.country)
-    best = None
-    for h in candidate_hardware(p, hw_list, probe["it_kw"] / 1000, d):
+    owned = [h for h in candidate_hardware(p, [h for h in hw_list if not h.get("rental_only")], probe["it_kw"] / 1000, d)
+             if _fits(h, dem)]
+    rental = ([h for h in hw_list if h["id"] == p.hardware_choice] if p.hardware_choice != "auto" else
+              [h for h in hw_list if _fits(h, dem)])
+    best_own = best_rent = None
+    for h in {x["id"]: x for x in owned + rental}.values():
         e = evaluate(p, d, h, api_prices, meta, "base", ids)
-        key = min(v for o, v in e["pv"].items() if o.startswith("Owned"))
-        if best is None or key < best[0]:
-            best = (key, h)
-    return best[1]
+        if h in owned:
+            key = min(v for o, v in e["pv"].items() if o.startswith("Owned"))
+            if best_own is None or key < best_own[0]:
+                best_own = (key, h)
+        if h in rental:
+            key = e["pv"]["GPU-as-a-service"]
+            if best_rent is None or key < best_rent[0]:
+                best_rent = (key, h)
+    own = best_own[1] if best_own else air
+    return own, (best_rent[1] if best_rent else own)
+
+
+RENTAL_KEYS = ("gpu_hour", "gpu_hour_on_demand", "rental_unit_gpus", "rental_floor_gpus", "on_demand_utilisation",
+               "rental_hardware", "rental_hardware_name")
+RENTAL_SIZING = ("gpus_rented", "gpu_hours_billed", "gpus_rented_avg", "api_gpu_fallback", "api_gpu_fallback_fixed")
+
+
+def _with_rental(own: dict, rent: dict) -> dict:
+    """The owned-hardware result with GPU rental (and the GPUs the API option rents) taken from the rental hardware."""
+    if rent is own:
+        return own
+    out = dict(own)
+    for o in ("GPU-as-a-service", "API"):
+        out["yearly"] = {**out["yearly"], o: rent["yearly"][o]}
+        out["pv"] = {**out["pv"], o: rent["pv"][o]}
+        if o in rent.get("yearly_parts", {}):
+            out["yearly_parts"] = {**out["yearly_parts"], o: rent["yearly_parts"][o]}
+        if o in rent.get("pv_parts", {}):
+            out["pv_parts"] = {**out["pv_parts"], o: rent["pv_parts"][o]}
+    for k in RENTAL_KEYS:
+        out[k] = rent[k]
+    out["sizing"] = {y: {**s, **{k: rent["sizing"][y][k] for k in RENTAL_SIZING if k in rent["sizing"][y]},
+                         "rental_work_h": rent["sizing"][y]["busy_h"] * 365 / rent["gain"][y]}
+                     for y, s in own["sizing"].items()}
+    return out
 
 
 def compare(p, catalogue, d, api_prices=None, meta=None) -> dict:
@@ -349,8 +395,11 @@ def compare(p, catalogue, d, api_prices=None, meta=None) -> dict:
     ids = [a["id"] for a in p.apps] + [w["id"] for w in p.nontoken]
 
     def run_set(sel):
-        hw = _hardware(p, catalogue, d, api_prices, meta, sel)
-        res = {sc: evaluate(p, d, hw, api_prices, meta, sc, sel) for sc in SCENARIOS}
+        hw, hw_rent = _hardware(p, catalogue, d, api_prices, meta, sel)
+        res = {}
+        for sc in SCENARIOS:
+            e = evaluate(p, d, hw, api_prices, meta, sc, sel)
+            res[sc] = e if hw_rent is hw else _with_rental(e, evaluate(p, d, hw_rent, api_prices, meta, sc, sel))
         pv = res["base"]["pv"]
         # Below the GPU threshold the GPU options cost nothing extra: the work fits on spare capacity of GPUs bought
         # for other applications. That is not a price, so the cheapest priced option is the API.

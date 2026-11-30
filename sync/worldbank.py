@@ -219,6 +219,9 @@ def parse_eurostat(payload: dict, iso2_to_3: dict, usd_per_eur: float) -> dict:
         for d, n in zip(reversed(dims), reversed(size)):
             coords[d] = pos[d][rem % n]
             rem //= n
+        want = {"product": "6000", "unit": "KWH", "tax": "X_VAT", "currency": "EUR", "nrg_cons": EUROSTAT_BAND}
+        if any(k in coords and coords[k] != v for k, v in want.items()):
+            continue                                  # a filter the API did not apply
         geo, t = coords["geo"], coords["time"]
         iso3 = EUROSTAT_GEO.get(geo) or iso2_to_3.get(geo)
         if iso3 and (iso3 not in out or t > out[iso3][1]):
@@ -227,9 +230,19 @@ def parse_eurostat(payload: dict, iso2_to_3: dict, usd_per_eur: float) -> dict:
 
 
 def fetch_eurostat(iso2_to_3: dict, usd_per_eur: float) -> dict:
-    params = {"format": "JSON", "lang": "EN", "product": "6000", "nrg_cons": EUROSTAT_BAND, "unit": "KWH",
-              "tax": "X_VAT", "currency": "EUR", "sinceTimePeriod": str(dt.date.today().year - 3)}
-    return parse_eurostat(fetch(EUROSTAT, params).json(), iso2_to_3, usd_per_eur)
+    """Half-yearly data: the time filter takes periods such as 2023-S1, so ask for the last 6 periods instead.
+
+    If the API rejects a filter (HTTP 400), retry with fewer filters: the parser takes the latest value per country."""
+    base = {"format": "JSON", "lang": "EN", "nrg_cons": EUROSTAT_BAND, "tax": "X_VAT", "currency": "EUR"}
+    tries = [{**base, "product": "6000", "unit": "KWH", "lastTimePeriod": "6"}, {**base, "lastTimePeriod": "6"}, base]
+    err = None
+    for params in tries:
+        try:
+            return parse_eurostat(fetch(EUROSTAT, params).json(), iso2_to_3, usd_per_eur)
+        except requests.HTTPError as e:
+            body = getattr(e.response, "text", "")[:300] if getattr(e, "response", None) is not None else ""
+            err = requests.HTTPError(f"{e} :: {body}", response=getattr(e, "response", None))
+    raise err
 
 
 def apply_tariffs(data: dict, curated: dict, eurostat: dict, db: dict, eur_note: str = "") -> dict:
@@ -344,7 +357,7 @@ def main() -> int:
         eurostat = fetch_eurostat(ISO2, 1 / eur_per_usd)
         log.append(f"electricity: Eurostat {EUROSTAT_BAND} excl. VAT, {len(eurostat)} countries{eur_note}")
     except Exception as e:  # noqa: BLE001
-        log.append(f"electricity: Eurostat FAILED {str(e)[:160]}")
+        log.append(f"electricity: Eurostat FAILED {str(e)[:600]}")
     try:
         cands = discover(DB_PRICE_PATTERN)
         for code, src in cands:
