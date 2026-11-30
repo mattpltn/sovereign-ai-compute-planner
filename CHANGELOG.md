@@ -5,6 +5,11 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.9.15] - 2026-11-30
+### Changed
+- Servers chart: a discreet row under the years shows the share of installed capacity used at the busiest hour (red below 50%), and the note warns when the capacity is mostly idle. (Pushed for 0.9.13 after that release was merged, so it never shipped.)
+- Hardware list in order of size and cooling: H200 air, B200 air, B300 liquid, GB300 NVL72 rack last.
+
 ## [0.9.14] - 2026-11-30
 ### Added
 - Hardware profile P4, HGX B300 8-GPU, liquid-cooled: liquid cooling in 8-GPU steps, without the 72-GPU rack minimum. 1.9 kW per GPU (S120), $60,000 per GPU (S122), measured B200 throughput with no gain credited. Sources S118-S122.
