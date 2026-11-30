@@ -21,7 +21,10 @@
    "merch_imports_usd: confirmed TM.VAL.MRCH.CD.WT = 'Merchandise imports (current US$)' (source 2)",
    "merch_imports_usd (TM.VAL.MRCH.CD.WT): 252 countries",
    "merch_exports_usd: confirmed TX.VAL.MRCH.CD.WT = 'Merchandise exports (current US$)' (source 2)",
-   "merch_exports_usd (TX.VAL.MRCH.CD.WT): 252 countries"
+   "merch_exports_usd (TX.VAL.MRCH.CD.WT): 252 countries",
+   "electricity: Eurostat FAILED 400 Client Error: Bad Request for url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=EN&product=6000&nrg_cons=",
+   "electricity: Doing Business IC.ELC.PRI.KH.DB1619 (source 1), 190 countries",
+   "electricity: {'curated': 17, 'eurostat': 0, 'doing_business': 172, 'regional_median': 27}"
   ],
   "indicators": {
    "SL.TLF.TOTL.IN": {
@@ -65,13 +68,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 108785,
   "internet_share": 0.9717,
   "rural_population": 41612,
   "merch_imports_usd": 1604000000,
-  "merch_exports_usd": 216000000
+  "merch_exports_usd": 216000000,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "AFG": {
   "name": "Afghanistan",
@@ -90,7 +95,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 43844111,
   "internet_share": 0.1609499931,
@@ -104,7 +110,8 @@
   "merch_imports_usd": 3606000000,
   "merch_exports_usd": 926000000,
   "civil_servants": 714706.7771526608,
-  "agri_workers_est": 4219965.534915728
+  "agri_workers_est": 4219965.534915728,
+  "electricity_usd_kwh": 0.18
  },
  "AGO": {
   "name": "Angola",
@@ -124,7 +131,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 39040039,
   "internet_share": 0.4070479965,
@@ -139,7 +146,7 @@
   "merch_exports_usd": 32492000000,
   "civil_servants": 1535306.1186474317,
   "agri_workers_est": 7282614.124085001,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.037000000000000005
  },
  "ALB": {
   "name": "Albania",
@@ -158,7 +165,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2349580,
   "internet_share": 0.8586389923,
@@ -172,7 +180,8 @@
   "merch_imports_usd": 10280000000,
   "merch_exports_usd": 4347000000,
   "civil_servants": 223843.70734328715,
-  "agri_workers_est": 345140.34941625665
+  "agri_workers_est": 345140.34941625665,
+  "electricity_usd_kwh": 0.094
  },
  "AND": {
   "name": "Andorra",
@@ -183,13 +192,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 82904,
   "internet_share": 0.9439759827,
   "rural_population": 9161,
   "merch_imports_usd": 2183000000,
-  "merch_exports_usd": 277000000
+  "merch_exports_usd": 277000000,
+  "electricity_usd_kwh": 0.1215
  },
  "ARE": {
   "name": "United Arab Emirates",
@@ -204,7 +215,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 11513149,
   "internet_share": 1.0,
@@ -214,7 +226,8 @@
   "rural_population": 1616243,
   "merch_imports_usd": 618875000000,
   "merch_exports_usd": 706671000000,
-  "agri_workers_est": 106941.94896921686
+  "agri_workers_est": 106941.94896921686,
+  "electricity_usd_kwh": 0.109
  },
  "ARG": {
   "name": "Argentina",
@@ -233,7 +246,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 45851378,
   "internet_share": 0.8966715228,
@@ -247,7 +261,8 @@
   "merch_imports_usd": 75791000000,
   "merch_exports_usd": 87111000000,
   "civil_servants": 3930181.0621770783,
-  "agri_workers_est": 1457594.4224138
+  "agri_workers_est": 1457594.4224138,
+  "electricity_usd_kwh": 0.10800000000000001
  },
  "ARM": {
   "name": "Armenia",
@@ -266,7 +281,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3086700,
   "internet_share": 0.8133930206,
@@ -280,7 +296,8 @@
   "merch_imports_usd": 13035000000,
   "merch_exports_usd": 8395000000,
   "civil_servants": 285236.64544881263,
-  "agri_workers_est": 348990.56200821575
+  "agri_workers_est": 348990.56200821575,
+  "electricity_usd_kwh": 0.077
  },
  "ASM": {
   "name": "American Samoa",
@@ -291,13 +308,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 1990",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 46029,
   "internet_share": 0.0,
   "rural_population": 8970,
   "merch_imports_usd": 678000000,
-  "merch_exports_usd": 394000000
+  "merch_exports_usd": 394000000,
+  "electricity_usd_kwh": 0.1815
  },
  "ATG": {
   "name": "Antigua and Barbuda",
@@ -310,7 +329,8 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 94209,
   "internet_share": 0.7273040009,
@@ -318,7 +338,8 @@
   "firms_with_outages_share": 0.9190149689,
   "rural_population": 71285,
   "merch_imports_usd": 938000000,
-  "merch_exports_usd": 32000000
+  "merch_exports_usd": 32000000,
+  "electricity_usd_kwh": 0.449
  },
  "AUS": {
   "name": "Australia",
@@ -336,7 +357,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 27614411,
   "internet_share": 0.9613140106,
@@ -349,7 +371,8 @@
   "merch_imports_usd": 310631000000,
   "merch_exports_usd": 337582000000,
   "civil_servants": 2902115.546119468,
-  "agri_workers_est": 315684.485240616
+  "agri_workers_est": 315684.485240616,
+  "electricity_usd_kwh": 0.204
  },
  "AUT": {
   "name": "Austria",
@@ -367,7 +390,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 9208163,
   "internet_share": 0.9192573373,
@@ -380,7 +404,8 @@
   "merch_imports_usd": 228386000000,
   "merch_exports_usd": 222029000000,
   "civil_servants": 1149587.380681113,
-  "agri_workers_est": 124152.7309258245
+  "agri_workers_est": 124152.7309258245,
+  "electricity_usd_kwh": 0.102
  },
  "AZE": {
   "name": "Azerbaijan",
@@ -399,7 +424,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10246996,
   "internet_share": 0.9080000181,
@@ -413,7 +439,8 @@
   "merch_imports_usd": 24380000000,
   "merch_exports_usd": 25043000000,
   "civil_servants": 578843.2157890515,
-  "agri_workers_est": 1653627.6829554096
+  "agri_workers_est": 1653627.6829554096,
+  "electricity_usd_kwh": 0.048
  },
  "BDI": {
   "name": "Burundi",
@@ -467,7 +494,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 11941781,
   "internet_share": 0.9577579144,
@@ -481,7 +509,8 @@
   "merch_imports_usd": 537701000000,
   "merch_exports_usd": 568105000000,
   "civil_servants": 1839610.1502232163,
-  "agri_workers_est": 50622.604736662586
+  "agri_workers_est": 50622.604736662586,
+  "electricity_usd_kwh": 0.16699999999999998
  },
  "BEN": {
   "name": "Benin",
@@ -570,7 +599,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 175686899,
   "internet_share": 0.5342171316000001,
@@ -584,7 +614,8 @@
   "merch_imports_usd": 69373000000,
   "merch_exports_usd": 48167000000,
   "civil_servants": 3020004.898030272,
-  "agri_workers_est": 31830119.01793088
+  "agri_workers_est": 31830119.01793088,
+  "electricity_usd_kwh": 0.09699999999999999
  },
  "BGR": {
   "name": "Bulgaria",
@@ -603,7 +634,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 6433302,
   "internet_share": 0.82438955,
@@ -617,7 +649,8 @@
   "merch_imports_usd": 60894000000,
   "merch_exports_usd": 48318000000,
   "civil_servants": 529025.5829540434,
-  "agri_workers_est": 139782.88923289801
+  "agri_workers_est": 139782.88923289801,
+  "electricity_usd_kwh": 0.107
  },
  "BHR": {
   "name": "Bahrain",
@@ -633,7 +666,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1600366,
   "internet_share": 1.0,
@@ -644,7 +678,8 @@
   "rural_population": 0,
   "merch_imports_usd": 16451000000,
   "merch_exports_usd": 26456000000,
-  "agri_workers_est": 7587.3353828781355
+  "agri_workers_est": 7587.3353828781355,
+  "electricity_usd_kwh": 0.06
  },
  "BHS": {
   "name": "Bahamas, The",
@@ -661,7 +696,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 403033,
   "internet_share": 0.9247270203,
@@ -673,7 +709,8 @@
   "rural_population": 75243,
   "merch_imports_usd": 5520000000,
   "merch_exports_usd": 711000000,
-  "agri_workers_est": 1724.9861347629496
+  "agri_workers_est": 1724.9861347629496,
+  "electricity_usd_kwh": 0.285
  },
  "BIH": {
   "name": "Bosnia and Herzegovina",
@@ -692,7 +729,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3140095,
   "internet_share": 0.8610091103,
@@ -706,7 +744,8 @@
   "merch_imports_usd": 17328000000,
   "merch_exports_usd": 9813000000,
   "civil_servants": 326566.6986773217,
-  "agri_workers_est": 199293.69649931742
+  "agri_workers_est": 199293.69649931742,
+  "electricity_usd_kwh": 0.11599999999999999
  },
  "BLR": {
   "name": "Belarus",
@@ -723,7 +762,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 9085991,
   "internet_share": 0.9426182128,
@@ -735,7 +775,8 @@
   "rural_population": 1863120,
   "merch_imports_usd": 48370000000,
   "merch_exports_usd": 41395000000,
-  "agri_workers_est": 439157.0529213869
+  "agri_workers_est": 439157.0529213869,
+  "electricity_usd_kwh": 0.147
  },
  "BLZ": {
   "name": "Belize",
@@ -752,7 +793,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 422924,
   "internet_share": 0.8000582262,
@@ -764,7 +806,8 @@
   "rural_population": 247148,
   "merch_imports_usd": 1431000000,
   "merch_exports_usd": 444000000,
-  "agri_workers_est": 27097.77927569295
+  "agri_workers_est": 27097.77927569295,
+  "electricity_usd_kwh": 0.226
  },
  "BMU": {
   "name": "Bermuda",
@@ -800,7 +843,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 12581843,
   "internet_share": 0.7970469666,
@@ -814,7 +858,8 @@
   "merch_imports_usd": 10029000000,
   "merch_exports_usd": 9701000000,
   "civil_servants": 601471.5207391016,
-  "agri_workers_est": 1673926.5833073657
+  "agri_workers_est": 1673926.5833073657,
+  "electricity_usd_kwh": 0.175
  },
  "BRA": {
   "name": "Brazil",
@@ -833,7 +878,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 212812405,
   "internet_share": 0.8446347227,
@@ -847,7 +893,8 @@
   "merch_imports_usd": 293696000000,
   "merch_exports_usd": 348278000000,
   "civil_servants": 12746127.203682395,
-  "agri_workers_est": 7769068.897223629
+  "agri_workers_est": 7769068.897223629,
+  "electricity_usd_kwh": 0.175
  },
  "BRB": {
   "name": "Barbados",
@@ -864,7 +911,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 282623,
   "internet_share": 0.7036470032,
@@ -876,7 +924,8 @@
   "rural_population": 113898,
   "merch_imports_usd": 2229000000,
   "merch_exports_usd": 428000000,
-  "agri_workers_est": 1764.9914221366078
+  "agri_workers_est": 1764.9914221366078,
+  "electricity_usd_kwh": 0.266
  },
  "BRN": {
   "name": "Brunei Darussalam",
@@ -892,7 +941,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 466330,
   "internet_share": 0.9629828800999999,
@@ -903,7 +953,8 @@
   "rural_population": 116531,
   "merch_imports_usd": 6036000000,
   "merch_exports_usd": 10498000000,
-  "agri_workers_est": 2704.978939318569
+  "agri_workers_est": 2704.978939318569,
+  "electricity_usd_kwh": 0.05
  },
  "BTN": {
   "name": "Bhutan",
@@ -922,7 +973,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 796682,
   "internet_share": 0.9127739716000001,
@@ -936,7 +988,8 @@
   "merch_imports_usd": 2181000000,
   "merch_exports_usd": 800000000,
   "civil_servants": 51718.77045128305,
-  "agri_workers_est": 168628.95896521982
+  "agri_workers_est": 168628.95896521982,
+  "electricity_usd_kwh": 0.059000000000000004
  },
  "BWA": {
   "name": "Botswana",
@@ -956,7 +1009,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2562122,
   "internet_share": 0.5745950036,
@@ -971,7 +1024,7 @@
   "merch_exports_usd": 5119000000,
   "civil_servants": 246828.62897205696,
   "agri_workers_est": 163305.36572955543,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.163
  },
  "CAF": {
   "name": "Central African Republic",
@@ -991,7 +1044,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5513282,
   "internet_share": 0.1378250027,
@@ -1006,7 +1059,7 @@
   "merch_exports_usd": 255000000,
   "civil_servants": 82444.10695369082,
   "agri_workers_est": 1285912.6599338027,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.105
  },
  "CAN": {
   "name": "Canada",
@@ -1024,7 +1077,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 41651653,
   "internet_share": 0.94353302,
@@ -1037,7 +1091,8 @@
   "merch_imports_usd": 577441000000,
   "merch_exports_usd": 554676000000,
   "civil_servants": 4471908.286000156,
-  "agri_workers_est": 234954.317038092
+  "agri_workers_est": 234954.317038092,
+  "electricity_usd_kwh": 0.12300000000000001
  },
  "CHE": {
   "name": "Switzerland",
@@ -1055,7 +1110,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 9092436,
   "internet_share": 0.9732103854999999,
@@ -1068,7 +1124,8 @@
   "merch_imports_usd": 507429000000,
   "merch_exports_usd": 554160000000,
   "civil_servants": 1351883.0955410837,
-  "agri_workers_est": 110158.96885562716
+  "agri_workers_est": 110158.96885562716,
+  "electricity_usd_kwh": 0.136
  },
  "CHI": {
   "name": "Channel Islands",
@@ -1080,14 +1137,16 @@
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
    "agri_employment_share": "World Bank API SL.AGR.EMPL.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 168466,
   "labour_force": 81617,
   "unemployment_share": 0.061689999999999995,
   "agri_employment_share": 0.020609894726436997,
   "rural_population": 113473,
-  "agri_workers_est": 1578.3479321697218
+  "agri_workers_est": 1578.3479321697218,
+  "electricity_usd_kwh": 0.1215
  },
  "CHL": {
   "name": "Chile",
@@ -1106,7 +1165,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 19859921,
   "internet_share": 0.95590243,
@@ -1120,7 +1180,8 @@
   "merch_imports_usd": 92663000000,
   "merch_exports_usd": 107005000000,
   "civil_servants": 1435808.8030974097,
-  "agri_workers_est": 570123.8105602765
+  "agri_workers_est": 570123.8105602765,
+  "electricity_usd_kwh": 0.102
  },
  "CHN": {
   "name": "China",
@@ -1139,7 +1200,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1406585000,
   "internet_share": 0.9159999999999999,
@@ -1153,7 +1215,8 @@
   "merch_imports_usd": 2582896000000,
   "merch_exports_usd": 3771842000000,
   "civil_servants": 109707069.25406884,
-  "agri_workers_est": 158810200.19333857
+  "agri_workers_est": 158810200.19333857,
+  "electricity_usd_kwh": 0.146
  },
  "CIV": {
   "name": "Cote d'Ivoire",
@@ -1204,7 +1267,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 29879337,
   "internet_share": 0.4625880051,
@@ -1219,7 +1282,7 @@
   "merch_exports_usd": 5100000000,
   "civil_servants": 847369.5902408344,
   "agri_workers_est": 4626121.7602634635,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.17
  },
  "COD": {
   "name": "Congo, Dem. Rep.",
@@ -1237,7 +1300,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 112832473,
   "internet_share": 0.1967350006,
@@ -1250,7 +1313,7 @@
   "merch_imports_usd": 28100000000,
   "merch_exports_usd": 32100000000,
   "agri_workers_est": 21934305.085500773,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.1
  },
  "COG": {
   "name": "Congo, Rep.",
@@ -1270,7 +1333,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 6484437,
   "internet_share": 0.4725159836,
@@ -1285,7 +1348,7 @@
   "merch_exports_usd": 7500000000,
   "civil_servants": 233728.25297842143,
   "agri_workers_est": 769343.7521447025,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.081
  },
  "COL": {
   "name": "Colombia",
@@ -1304,7 +1367,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 53425635,
   "internet_share": 0.7934543299000001,
@@ -1318,7 +1382,8 @@
   "merch_imports_usd": 70502000000,
   "merch_exports_usd": 50086000000,
   "civil_servants": 1037399.936835171,
-  "agri_workers_est": 3518515.267699068
+  "agri_workers_est": 3518515.267699068,
+  "electricity_usd_kwh": 0.19899999999999998
  },
  "COM": {
   "name": "Comoros",
@@ -1337,7 +1402,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 882847,
   "internet_share": 0.3251750183,
@@ -1351,7 +1416,7 @@
   "merch_exports_usd": 48000000,
   "civil_servants": 52280.72019665212,
   "agri_workers_est": 100324.32289718863,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.281
  },
  "CPV": {
   "name": "Cabo Verde",
@@ -1371,7 +1436,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 527326,
   "internet_share": 0.7473519896999999,
@@ -1386,7 +1451,7 @@
   "merch_exports_usd": 96000000,
   "civil_servants": 42060.95636174925,
   "agri_workers_est": 18436.034510411017,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.263
  },
  "CRI": {
   "name": "Costa Rica",
@@ -1405,7 +1470,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5152950,
   "internet_share": 0.8717019653,
@@ -1419,7 +1485,8 @@
   "merch_imports_usd": 27482000000,
   "merch_exports_usd": 26431000000,
   "civil_servants": 293572.9987744268,
-  "agri_workers_est": 259781.1184107617
+  "agri_workers_est": 259781.1184107617,
+  "electricity_usd_kwh": 0.14400000000000002
  },
  "CUB": {
   "name": "Cuba",
@@ -1434,7 +1501,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 10937203,
   "internet_share": 0.7047699738,
@@ -1444,7 +1512,8 @@
   "rural_population": 2490721,
   "merch_imports_usd": 8746000000,
   "merch_exports_usd": 1620000000,
-  "agri_workers_est": 740863.2531313673
+  "agri_workers_est": 740863.2531313673,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "CUW": {
   "name": "Curacao",
@@ -1455,13 +1524,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 156263,
   "internet_share": 0.681272162511339,
   "rural_population": 13325,
   "merch_imports_usd": 2327000000,
-  "merch_exports_usd": 397000000
+  "merch_exports_usd": 397000000,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "CYM": {
   "name": "Cayman Islands",
@@ -1472,13 +1543,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 75844,
   "internet_share": 0.8106769325081611,
   "rural_population": 0,
   "merch_imports_usd": 2109000000,
-  "merch_exports_usd": 25000000
+  "merch_exports_usd": 25000000,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "CYP": {
   "name": "Cyprus",
@@ -1497,7 +1570,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1370754,
   "internet_share": 0.8960099246,
@@ -1511,7 +1585,8 @@
   "merch_imports_usd": 15290000000,
   "merch_exports_usd": 6186000000,
   "civil_servants": 149073.07567522814,
-  "agri_workers_est": 15779.064717564064
+  "agri_workers_est": 15779.064717564064,
+  "electricity_usd_kwh": 0.191
  },
  "CZE": {
   "name": "Czechia",
@@ -1530,7 +1605,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10886878,
   "internet_share": 0.8768776013999999,
@@ -1544,7 +1620,8 @@
   "merch_imports_usd": 253343000000,
   "merch_exports_usd": 283617000000,
   "civil_servants": 1114274.5944328317,
-  "agri_workers_est": 146842.32459066724
+  "agri_workers_est": 146842.32459066724,
+  "electricity_usd_kwh": 0.138
  },
  "DEU": {
   "name": "Germany",
@@ -1562,7 +1639,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 83491249,
   "internet_share": 0.9349999579,
@@ -1575,7 +1653,8 @@
   "merch_imports_usd": 1542796000000,
   "merch_exports_usd": 1764188000000,
   "civil_servants": 9403071.16931114,
-  "agri_workers_est": 449122.0986837364
+  "agri_workers_est": 449122.0986837364,
+  "electricity_usd_kwh": 0.256
  },
  "DJI": {
   "name": "Djibouti",
@@ -1594,7 +1673,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1184076,
   "internet_share": 0.6529889679,
@@ -1608,7 +1688,8 @@
   "merch_imports_usd": 6264000000,
   "merch_exports_usd": 6090000000,
   "civil_servants": 84799.3655550083,
-  "agri_workers_est": 2279.01448619374
+  "agri_workers_est": 2279.01448619374,
+  "electricity_usd_kwh": 0.262
  },
  "DMA": {
   "name": "Dominica",
@@ -1621,7 +1702,8 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 65871,
   "internet_share": 0.8204689788999999,
@@ -1629,7 +1711,8 @@
   "firms_with_outages_share": 1.0,
   "rural_population": 17136,
   "merch_imports_usd": 259000000,
-  "merch_exports_usd": 24000000
+  "merch_exports_usd": 24000000,
+  "electricity_usd_kwh": 0.368
  },
  "DNK": {
   "name": "Denmark",
@@ -1647,7 +1730,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 6009169,
   "internet_share": 0.9976915157,
@@ -1660,7 +1744,8 @@
   "merch_imports_usd": 136227000000,
   "merch_exports_usd": 148379000000,
   "civil_servants": 1012288.8524112067,
-  "agri_workers_est": 50439.6725360995
+  "agri_workers_est": 50439.6725360995,
+  "electricity_usd_kwh": 0.242
  },
  "DOM": {
   "name": "Dominican Republic",
@@ -1679,7 +1764,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 11520487,
   "internet_share": 0.9100224459999999,
@@ -1693,7 +1779,8 @@
   "merch_imports_usd": 29752000000,
   "merch_exports_usd": 15579000000,
   "civil_servants": 865617.7223160199,
-  "agri_workers_est": 366708.16559468134
+  "agri_workers_est": 366708.16559468134,
+  "electricity_usd_kwh": 0.201
  },
  "DZA": {
   "name": "Algeria",
@@ -1708,7 +1795,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 47435312,
   "internet_share": 0.774178009,
@@ -1718,7 +1806,8 @@
   "rural_population": 11470458,
   "merch_imports_usd": 50100000000,
   "merch_exports_usd": 45400000000,
-  "agri_workers_est": 1136215.8627887443
+  "agri_workers_est": 1136215.8627887443,
+  "electricity_usd_kwh": 0.021
  },
  "ECU": {
   "name": "Ecuador",
@@ -1737,7 +1826,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 18289896,
   "internet_share": 0.7717273115000001,
@@ -1751,7 +1841,8 @@
   "merch_imports_usd": 32648000000,
   "merch_exports_usd": 37152000000,
   "civil_servants": 612486.158040312,
-  "agri_workers_est": 2819448.7642406137
+  "agri_workers_est": 2819448.7642406137,
+  "electricity_usd_kwh": 0.11900000000000001
  },
  "EGY": {
   "name": "Egypt, Arab Rep.",
@@ -1770,7 +1861,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 118365995,
   "internet_share": 0.7464839935,
@@ -1784,7 +1876,8 @@
   "merch_imports_usd": 97539000000,
   "merch_exports_usd": 51403000000,
   "civil_servants": 7326742.050942971,
-  "agri_workers_est": 5898444.115987903
+  "agri_workers_est": 5898444.115987903,
+  "electricity_usd_kwh": 0.09699999999999999
  },
  "ERI": {
   "name": "Eritrea",
@@ -1802,7 +1895,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2014: old, likely high for a data centre (S128)"
   },
   "population": 3607003,
   "internet_share": 0.1434939957,
@@ -1815,7 +1908,7 @@
   "merch_imports_usd": 524000000,
   "merch_exports_usd": 631000000,
   "agri_workers_est": 919940.3363291147,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.21899999999999997
  },
  "ESP": {
   "name": "Spain",
@@ -1833,7 +1926,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 49355143,
   "internet_share": 0.957574516,
@@ -1846,7 +1940,8 @@
   "merch_imports_usd": 513316000000,
   "merch_exports_usd": 445106000000,
   "civil_servants": 5504383.568160817,
-  "agri_workers_est": 748784.6217564287
+  "agri_workers_est": 748784.6217564287,
+  "electricity_usd_kwh": 0.26
  },
  "EST": {
   "name": "Estonia",
@@ -1865,7 +1960,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1366475,
   "internet_share": 0.9223796204,
@@ -1879,7 +1975,8 @@
   "merch_imports_usd": 25298000000,
   "merch_exports_usd": 20980000000,
   "civil_servants": 151524.1078609934,
-  "agri_workers_est": 20446.817748536327
+  "agri_workers_est": 20446.817748536327,
+  "electricity_usd_kwh": 0.10300000000000001
  },
  "ETH": {
   "name": "Ethiopia",
@@ -1932,7 +2029,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5646436,
   "internet_share": 0.9372405196,
@@ -1945,7 +2043,8 @@
   "merch_imports_usd": 84865000000,
   "merch_exports_usd": 84045000000,
   "civil_servants": 727224.750841675,
-  "agri_workers_est": 91310.33868334653
+  "agri_workers_est": 91310.33868334653,
+  "electricity_usd_kwh": 0.133
  },
  "FJI": {
   "name": "Fiji",
@@ -1962,7 +2061,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 933154,
   "internet_share": 0.7470520019999999,
@@ -1974,7 +2074,8 @@
   "rural_population": 377513,
   "merch_imports_usd": 3251000000,
   "merch_exports_usd": 1126000000,
-  "agri_workers_est": 131658.42542405566
+  "agri_workers_est": 131658.42542405566,
+  "electricity_usd_kwh": 0.218
  },
  "FRA": {
   "name": "France",
@@ -1992,7 +2093,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 68720337,
   "internet_share": 0.8865381638,
@@ -2005,7 +2107,8 @@
   "merch_imports_usd": 786434000000,
   "merch_exports_usd": 683095000000,
   "civil_servants": 8525241.495947527,
-  "agri_workers_est": 687631.9008082977
+  "agri_workers_est": 687631.9008082977,
+  "electricity_usd_kwh": 0.136
  },
  "FRO": {
   "name": "Faroe Islands",
@@ -2016,13 +2119,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 54900,
   "internet_share": 0.975819589384468,
   "rural_population": 33136,
   "merch_imports_usd": 1666000000,
-  "merch_exports_usd": 2063000000
+  "merch_exports_usd": 2063000000,
+  "electricity_usd_kwh": 0.1215
  },
  "FSM": {
   "name": "Micronesia, Fed. Sts.",
@@ -2036,7 +2141,8 @@
    "public_employment_share": "World Bank API BI.EMP.TOTL.PB.ZS, 2005",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 113683,
   "internet_share": 0.3952360153,
@@ -2045,7 +2151,8 @@
   "public_employment_share": 0.38216307759285,
   "rural_population": 88126,
   "merch_imports_usd": 310000000,
-  "merch_exports_usd": 109000000
+  "merch_exports_usd": 109000000,
+  "electricity_usd_kwh": 0.414
  },
  "GAB": {
   "name": "Gabon",
@@ -2065,7 +2172,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2593130,
   "internet_share": 0.6872090149000001,
@@ -2080,7 +2187,7 @@
   "merch_exports_usd": 11600000000,
   "civil_servants": 152520.38434652676,
   "agri_workers_est": 194559.42750661276,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.191
  },
  "GBR": {
   "name": "United Kingdom",
@@ -2098,7 +2205,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 69487000,
   "internet_share": 0.954720993,
@@ -2111,7 +2219,8 @@
   "merch_imports_usd": 948641000000,
   "merch_exports_usd": 555829000000,
   "civil_servants": 9736315.083828121,
-  "agri_workers_est": 287117.5707911315
+  "agri_workers_est": 287117.5707911315,
+  "electricity_usd_kwh": 0.177
  },
  "GEO": {
   "name": "Georgia",
@@ -2130,7 +2239,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3935766,
   "internet_share": 0.8379855689,
@@ -2144,7 +2254,8 @@
   "merch_imports_usd": 18530000000,
   "merch_exports_usd": 7291000000,
   "civil_servants": 251637.70291036004,
-  "agri_workers_est": 600638.2120687059
+  "agri_workers_est": 600638.2120687059,
+  "electricity_usd_kwh": 0.066
  },
  "GHA": {
   "name": "Ghana",
@@ -2190,13 +2301,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2016",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2016",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2016"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2016",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 40126,
   "internet_share": 0.9444447158181509,
   "rural_population": 0,
   "merch_imports_usd": 830000000,
-  "merch_exports_usd": 307000000
+  "merch_exports_usd": 307000000,
+  "electricity_usd_kwh": 0.1215
  },
  "GIN": {
   "name": "Guinea",
@@ -2216,7 +2329,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 15099727,
   "internet_share": 0.3330469894,
@@ -2231,7 +2344,7 @@
   "merch_exports_usd": 15104000000,
   "civil_servants": 174670.0194963363,
   "agri_workers_est": 2121171.5369536346,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.203
  },
  "GMB": {
   "name": "Gambia, The",
@@ -2251,7 +2364,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2822093,
   "internet_share": 0.4949430084,
@@ -2266,7 +2379,7 @@
   "merch_exports_usd": 514000000,
   "civil_servants": 19996.252557279342,
   "agri_workers_est": 207932.3688965528,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.20199999999999999
  },
  "GNB": {
   "name": "Guinea-Bissau",
@@ -2286,7 +2399,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2249515,
   "internet_share": 0.2977739906,
@@ -2301,7 +2414,7 @@
   "merch_exports_usd": 313000000,
   "civil_servants": 46824.86628556179,
   "agri_workers_est": 534497.5187506523,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.273
  },
  "GNQ": {
   "name": "Equatorial Guinea",
@@ -2318,7 +2431,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1938431,
   "internet_share": 0.6329930115,
@@ -2330,7 +2443,7 @@
   "merch_imports_usd": 1700000000,
   "merch_exports_usd": 2600000000,
   "agri_workers_est": 374236.60176173894,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.174
  },
  "GRC": {
   "name": "Greece",
@@ -2349,7 +2462,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10413962,
   "internet_share": 0.8626968886,
@@ -2363,7 +2477,8 @@
   "merch_imports_usd": 92565000000,
   "merch_exports_usd": 54767000000,
   "civil_servants": 1010642.743562384,
-  "agri_workers_est": 460512.1693366726
+  "agri_workers_est": 460512.1693366726,
+  "electricity_usd_kwh": 0.204
  },
  "GRD": {
   "name": "Grenada",
@@ -2376,7 +2491,8 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 117303,
   "internet_share": 0.7016159821,
@@ -2384,7 +2500,8 @@
   "firms_with_outages_share": 0.5969668578999999,
   "rural_population": 74287,
   "merch_imports_usd": 653000000,
-  "merch_exports_usd": 35000000
+  "merch_exports_usd": 35000000,
+  "electricity_usd_kwh": 0.309
  },
  "GRL": {
   "name": "Greenland",
@@ -2395,13 +2512,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 56831,
   "internet_share": 0.694824617821988,
   "rural_population": 6494,
   "merch_imports_usd": 1022000000,
-  "merch_exports_usd": 1012000000
+  "merch_exports_usd": 1012000000,
+  "electricity_usd_kwh": 0.1215
  },
  "GTM": {
   "name": "Guatemala",
@@ -2420,7 +2539,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 18687881,
   "internet_share": 0.6022140121,
@@ -2434,7 +2554,8 @@
   "merch_imports_usd": 34609000000,
   "merch_exports_usd": 15558000000,
   "civil_servants": 491199.1463792146,
-  "agri_workers_est": 2174498.534948055
+  "agri_workers_est": 2174498.534948055,
+  "electricity_usd_kwh": 0.201
  },
  "GUM": {
   "name": "Guam",
@@ -2449,7 +2570,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 168999,
   "internet_share": 0.805054655600831,
@@ -2459,7 +2581,8 @@
   "rural_population": 9769,
   "merch_imports_usd": 937000000,
   "merch_exports_usd": 71000000,
-  "agri_workers_est": 1150.0123360144987
+  "agri_workers_est": 1150.0123360144987,
+  "electricity_usd_kwh": 0.1815
  },
  "GUY": {
   "name": "Guyana",
@@ -2476,7 +2599,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 835986,
   "internet_share": 0.8300080109,
@@ -2488,7 +2612,8 @@
   "rural_population": 614522,
   "merch_imports_usd": 10217000000,
   "merch_exports_usd": 18693000000,
-  "agri_workers_est": 35127.15867565122
+  "agri_workers_est": 35127.15867565122,
+  "electricity_usd_kwh": 0.32799999999999996
  },
  "HKG": {
   "name": "Hong Kong SAR, China",
@@ -2504,7 +2629,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 7498900,
   "internet_share": 0.9575536970999999,
@@ -2515,7 +2641,8 @@
   "rural_population": 0,
   "merch_imports_usd": 831832000000,
   "merch_exports_usd": 753582000000,
-  "agri_workers_est": 6719.193850607544
+  "agri_workers_est": 6719.193850607544,
+  "electricity_usd_kwh": 0.161
  },
  "HND": {
   "name": "Honduras",
@@ -2534,7 +2661,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 11005850,
   "internet_share": 0.5862269974000001,
@@ -2548,7 +2676,8 @@
   "merch_imports_usd": 18636000000,
   "merch_exports_usd": 12004000000,
   "civil_servants": 271558.9241481735,
-  "agri_workers_est": 925476.4114718538
+  "agri_workers_est": 925476.4114718538,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "HRV": {
   "name": "Croatia",
@@ -2567,7 +2696,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3876200,
   "internet_share": 0.8363240029000001,
@@ -2581,7 +2711,8 @@
   "merch_imports_usd": 50611000000,
   "merch_exports_usd": 28386000000,
   "civil_servants": 340803.35037214897,
-  "agri_workers_est": 71709.34197588889
+  "agri_workers_est": 71709.34197588889,
+  "electricity_usd_kwh": 0.168
  },
  "HTI": {
   "name": "Haiti",
@@ -2598,7 +2729,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 11906095,
   "internet_share": 0.47861400600000004,
@@ -2610,7 +2742,8 @@
   "merch_imports_usd": 4628000000,
   "merch_exports_usd": 554000000,
   "civil_servants": 128854.29101716216,
-  "agri_workers_est": 2088755.405264671
+  "agri_workers_est": 2088755.405264671,
+  "electricity_usd_kwh": 0.21100000000000002
  },
  "HUN": {
   "name": "Hungary",
@@ -2629,7 +2762,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 9514251,
   "internet_share": 0.9377898628,
@@ -2643,7 +2777,8 @@
   "merch_imports_usd": 159200000000,
   "merch_exports_usd": 168841000000,
   "civil_servants": 1163222.3720028414,
-  "agri_workers_est": 193884.49881568752
+  "agri_workers_est": 193884.49881568752,
+  "electricity_usd_kwh": 0.18
  },
  "IDN": {
   "name": "Indonesia",
@@ -2662,7 +2797,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 285721236,
   "internet_share": 0.7278075543999999,
@@ -2676,7 +2812,8 @@
   "merch_imports_usd": 241857000000,
   "merch_exports_usd": 282909000000,
   "civil_servants": 13839851.778542656,
-  "agri_workers_est": 38855195.291643344
+  "agri_workers_est": 38855195.291643344,
+  "electricity_usd_kwh": 0.109
  },
  "IMN": {
   "name": "Isle of Man",
@@ -2684,10 +2821,12 @@
   "income": "High income",
   "_sources": {
    "population": "World Bank API SP.POP.TOTL, 2025",
-   "rural_population": "World Bank API SP.RUR.TOTL, 2025"
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 84118,
-  "rural_population": 40262
+  "rural_population": 40262,
+  "electricity_usd_kwh": 0.1215
  },
  "IND": {
   "name": "India",
@@ -2706,7 +2845,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1463865525,
   "internet_share": 0.7,
@@ -2720,7 +2860,8 @@
   "merch_imports_usd": 753481000000,
   "merch_exports_usd": 445278000000,
   "civil_servants": 45987306.02810798,
-  "agri_workers_est": 246240822.45544848
+  "agri_workers_est": 246240822.45544848,
+  "electricity_usd_kwh": 0.182
  },
  "IRL": {
   "name": "Ireland",
@@ -2738,7 +2879,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5484367,
   "internet_share": 0.9718769836,
@@ -2751,7 +2893,8 @@
   "merch_imports_usd": 159218000000,
   "merch_exports_usd": 293418000000,
   "civil_servants": 814777.7492990103,
-  "agri_workers_est": 107035.09478595533
+  "agri_workers_est": 107035.09478595533,
+  "electricity_usd_kwh": 0.19
  },
  "IRN": {
   "name": "Iran, Islamic Rep.",
@@ -2768,7 +2911,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 92417681,
   "internet_share": 0.8534040070000001,
@@ -2780,7 +2924,8 @@
   "merch_imports_usd": 65632000000,
   "merch_exports_usd": 113225000000,
   "civil_servants": 3575703.471771462,
-  "agri_workers_est": 3688143.3753707027
+  "agri_workers_est": 3688143.3753707027,
+  "electricity_usd_kwh": 0.052000000000000005
  },
  "IRQ": {
   "name": "Iraq",
@@ -2797,7 +2942,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 47020774,
   "internet_share": 0.8147450256000001,
@@ -2809,7 +2955,8 @@
   "rural_population": 14134598,
   "merch_imports_usd": 85185000000,
   "merch_exports_usd": 92912000000,
-  "agri_workers_est": 862517.7891694005
+  "agri_workers_est": 862517.7891694005,
+  "electricity_usd_kwh": 0.085
  },
  "ISL": {
   "name": "Iceland",
@@ -2827,7 +2974,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 392404,
   "internet_share": 0.98209198,
@@ -2840,7 +2988,8 @@
   "merch_imports_usd": 10944000000,
   "merch_exports_usd": 7167000000,
   "civil_servants": 69908.79215370696,
-  "agri_workers_est": 8429.099551420286
+  "agri_workers_est": 8429.099551420286,
+  "electricity_usd_kwh": 0.122
  },
  "ISR": {
   "name": "Israel",
@@ -2857,7 +3006,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10122800,
   "internet_share": 0.8818242225,
@@ -2869,7 +3019,8 @@
   "rural_population": 852511,
   "merch_imports_usd": 95481000000,
   "merch_exports_usd": 59010000000,
-  "agri_workers_est": 35403.09490309049
+  "agri_workers_est": 35403.09490309049,
+  "electricity_usd_kwh": 0.11800000000000001
  },
  "ITA": {
   "name": "Italy",
@@ -2888,7 +3039,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 58915656,
   "internet_share": 0.892207202,
@@ -2902,7 +3054,8 @@
   "merch_imports_usd": 668672000000,
   "merch_exports_usd": 726499000000,
   "civil_servants": 4692768.0869835215,
-  "agri_workers_est": 804022.3313793025
+  "agri_workers_est": 804022.3313793025,
+  "electricity_usd_kwh": 0.168
  },
  "JAM": {
   "name": "Jamaica",
@@ -2921,7 +3074,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2837077,
   "internet_share": 0.9010870361000001,
@@ -2935,7 +3089,8 @@
   "merch_imports_usd": 7684000000,
   "merch_exports_usd": 1689000000,
   "civil_servants": 189146.88113874433,
-  "agri_workers_est": 217443.4210037106
+  "agri_workers_est": 217443.4210037106,
+  "electricity_usd_kwh": 0.264
  },
  "JOR": {
   "name": "Jordan",
@@ -2954,7 +3109,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 11520684,
   "internet_share": 0.9562244984999999,
@@ -2968,7 +3124,8 @@
   "merch_imports_usd": 28945000000,
   "merch_exports_usd": 14913000000,
   "civil_servants": 623317.191002673,
-  "agri_workers_est": 83761.44101347822
+  "agri_workers_est": 83761.44101347822,
+  "electricity_usd_kwh": 0.24600000000000002
  },
  "JPN": {
   "name": "Japan",
@@ -2984,7 +3141,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 123366734,
   "internet_share": 0.8554153081,
@@ -2995,7 +3153,8 @@
   "rural_population": 9499060,
   "merch_imports_usd": 755553000000,
   "merch_exports_usd": 738337000000,
-  "agri_workers_est": 1906968.5006696195
+  "agri_workers_est": 1906968.5006696195,
+  "electricity_usd_kwh": 0.212
  },
  "KAZ": {
   "name": "Kazakhstan",
@@ -3082,7 +3241,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 7343064,
   "internet_share": 0.920286026,
@@ -3094,7 +3254,8 @@
   "rural_population": 4791617,
   "merch_imports_usd": 12973000000,
   "merch_exports_usd": 2852000000,
-  "agri_workers_est": 427401.19770185614
+  "agri_workers_est": 427401.19770185614,
+  "electricity_usd_kwh": 0.036000000000000004
  },
  "KHM": {
   "name": "Cambodia",
@@ -3113,7 +3274,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 17847982,
   "internet_share": 0.6847530365,
@@ -3127,7 +3289,8 @@
   "merch_imports_usd": 33885000000,
   "merch_exports_usd": 31274000000,
   "civil_servants": 790599.4667555247,
-  "agri_workers_est": 3454175.3740084916
+  "agri_workers_est": 3454175.3740084916,
+  "electricity_usd_kwh": 0.182
  },
  "KIR": {
   "name": "Kiribati",
@@ -3139,14 +3302,16 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 136488,
   "internet_share": 0.8944029999,
   "firms_with_outages_share": 0.8799652863,
   "rural_population": 49975,
   "merch_imports_usd": 496000000,
-  "merch_exports_usd": 20000000
+  "merch_exports_usd": 20000000,
+  "electricity_usd_kwh": 0.413
  },
  "KNA": {
   "name": "St. Kitts and Nevis",
@@ -3159,7 +3324,8 @@
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2010",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 46922,
   "internet_share": 0.7688400269,
@@ -3167,7 +3333,8 @@
   "firms_with_outages_share": 0.9403080749999999,
   "rural_population": 31954,
   "merch_imports_usd": 410000000,
-  "merch_exports_usd": 34000000
+  "merch_exports_usd": 34000000,
+  "electricity_usd_kwh": 0.306
  },
  "KOR": {
   "name": "Korea, Rep.",
@@ -3183,7 +3350,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 51684564,
   "internet_share": 0.9789563776999999,
@@ -3194,7 +3362,8 @@
   "rural_population": 9730122,
   "merch_imports_usd": 631895000000,
   "merch_exports_usd": 709330000000,
-  "agri_workers_est": 1483390.8531319606
+  "agri_workers_est": 1483390.8531319606,
+  "electricity_usd_kwh": 0.114
  },
  "KWT": {
   "name": "Kuwait",
@@ -3210,7 +3379,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 4865298,
   "internet_share": 1.0,
@@ -3221,7 +3391,8 @@
   "rural_population": 0,
   "merch_imports_usd": 41612000000,
   "merch_exports_usd": 72073000000,
-  "agri_workers_est": 54166.56798462511
+  "agri_workers_est": 54166.56798462511,
+  "electricity_usd_kwh": 0.006999999999999999
  },
  "LAO": {
   "name": "Lao PDR",
@@ -3238,7 +3409,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 7873046,
   "internet_share": 0.6559269714,
@@ -3250,7 +3422,8 @@
   "rural_population": 4699186,
   "merch_imports_usd": 10342000000,
   "merch_exports_usd": 12377000000,
-  "agri_workers_est": 2474398.179340523
+  "agri_workers_est": 2474398.179340523,
+  "electricity_usd_kwh": 0.132
  },
  "LBN": {
   "name": "Lebanon",
@@ -3269,7 +3442,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5849421,
   "internet_share": 0.8063400269000001,
@@ -3283,7 +3457,8 @@
   "merch_imports_usd": 21672000000,
   "merch_exports_usd": 4598000000,
   "civil_servants": 245533.50911600303,
-  "agri_workers_est": 57453.97379652881
+  "agri_workers_est": 57453.97379652881,
+  "electricity_usd_kwh": 0.13
  },
  "LBR": {
   "name": "Liberia",
@@ -3333,7 +3508,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 7458555,
   "internet_share": 0.8195449829,
@@ -3343,7 +3519,8 @@
   "rural_population": 901647,
   "merch_imports_usd": 19312000000,
   "merch_exports_usd": 30085000000,
-  "agri_workers_est": 212551.04580647027
+  "agri_workers_est": 212551.04580647027,
+  "electricity_usd_kwh": 0.126
  },
  "LCA": {
   "name": "St. Lucia",
@@ -3360,7 +3537,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 180149,
   "internet_share": 0.6820500183,
@@ -3372,7 +3550,8 @@
   "rural_population": 127732,
   "merch_imports_usd": 1009000000,
   "merch_exports_usd": 85000000,
-  "agri_workers_est": 6886.970485566887
+  "agri_workers_est": 6886.970485566887,
+  "electricity_usd_kwh": 0.321
  },
  "LIE": {
   "name": "Liechtenstein",
@@ -3381,11 +3560,13 @@
   "_sources": {
    "population": "World Bank API SP.POP.TOTL, 2025",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
-   "rural_population": "World Bank API SP.RUR.TOTL, 2025"
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 41024,
   "internet_share": 0.982641983,
-  "rural_population": 35022
+  "rural_population": 35022,
+  "electricity_usd_kwh": 0.095
  },
  "LKA": {
   "name": "Sri Lanka",
@@ -3404,7 +3585,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 21756000,
   "internet_share": 0.5459,
@@ -3418,7 +3600,8 @@
   "merch_imports_usd": 21480000000,
   "merch_exports_usd": 13581000000,
   "civil_servants": 943409.232624715,
-  "agri_workers_est": 2051412.1873187686
+  "agri_workers_est": 2051412.1873187686,
+  "electricity_usd_kwh": 0.17300000000000001
  },
  "LSO": {
   "name": "Lesotho",
@@ -3438,7 +3621,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2363325,
   "internet_share": 0.5179660034,
@@ -3453,7 +3636,7 @@
   "merch_exports_usd": 773000000,
   "civil_servants": 101512.32294174578,
   "agri_workers_est": 229843.59954282644,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.139
  },
  "LTU": {
   "name": "Lithuania",
@@ -3472,7 +3655,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2888774,
   "internet_share": 0.8916116293,
@@ -3486,7 +3670,8 @@
   "merch_imports_usd": 49006000000,
   "merch_exports_usd": 41626000000,
   "civil_servants": 354009.36174248724,
-  "agri_workers_est": 67580.63065467532
+  "agri_workers_est": 67580.63065467532,
+  "electricity_usd_kwh": 0.095
  },
  "LUX": {
   "name": "Luxembourg",
@@ -3505,7 +3690,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 686970,
   "internet_share": 0.9912902211,
@@ -3519,7 +3705,8 @@
   "merch_imports_usd": 28171000000,
   "merch_exports_usd": 18390000000,
   "civil_servants": 105160.30918584717,
-  "agri_workers_est": 2927.7727495276044
+  "agri_workers_est": 2927.7727495276044,
+  "electricity_usd_kwh": 0.121
  },
  "LVA": {
   "name": "Latvia",
@@ -3538,7 +3725,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1847785,
   "internet_share": 0.9270757011,
@@ -3552,7 +3740,8 @@
   "merch_imports_usd": 26284000000,
   "merch_exports_usd": 22122000000,
   "civil_servants": 209012.09063780188,
-  "agri_workers_est": 59048.96698086723
+  "agri_workers_est": 59048.96698086723,
+  "electricity_usd_kwh": 0.114
  },
  "MAC": {
   "name": "Macao SAR, China",
@@ -3567,7 +3756,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 685900,
   "internet_share": 0.8982640076,
@@ -3577,7 +3767,8 @@
   "rural_population": 0,
   "merch_imports_usd": 15541000000,
   "merch_exports_usd": 1734000000,
-  "agri_workers_est": 1465.8373101622606
+  "agri_workers_est": 1465.8373101622606,
+  "electricity_usd_kwh": 0.1815
  },
  "MAF": {
   "name": "St. Martin (French part)",
@@ -3587,12 +3778,14 @@
    "population": "World Bank API SP.POP.TOTL, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2021",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2021"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2021",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 24941,
   "rural_population": 0,
   "merch_imports_usd": 806000000,
-  "merch_exports_usd": 139000000
+  "merch_exports_usd": 139000000,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "MAR": {
   "name": "Morocco",
@@ -3611,7 +3804,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 38430770,
   "internet_share": 0.912,
@@ -3625,7 +3819,8 @@
   "merch_imports_usd": 87389000000,
   "merch_exports_usd": 49777000000,
   "civil_servants": 986770.076721627,
-  "agri_workers_est": 3206107.7864599195
+  "agri_workers_est": 3206107.7864599195,
+  "electricity_usd_kwh": 0.124
  },
  "MCO": {
   "name": "Monaco",
@@ -3634,11 +3829,13 @@
   "_sources": {
    "population": "World Bank API SP.POP.TOTL, 2025",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
-   "rural_population": "World Bank API SP.RUR.TOTL, 2025"
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 38341,
   "internet_share": 0.9904489899,
-  "rural_population": 0
+  "rural_population": 0,
+  "electricity_usd_kwh": 0.1215
  },
  "MDA": {
   "name": "Moldova",
@@ -3657,7 +3854,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2360527,
   "internet_share": 0.7736879729999999,
@@ -3671,7 +3869,8 @@
   "merch_imports_usd": 10922000000,
   "merch_exports_usd": 3783000000,
   "civil_servants": 409641.0645694009,
-  "agri_workers_est": 683000.3264938196
+  "agri_workers_est": 683000.3264938196,
+  "electricity_usd_kwh": 0.085
  },
  "MDG": {
   "name": "Madagascar",
@@ -3691,7 +3890,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 32740678,
   "internet_share": 0.18677900309999998,
@@ -3706,7 +3905,7 @@
   "merch_exports_usd": 2498000000,
   "civil_servants": 422504.7705795814,
   "agri_workers_est": 11469695.92660494,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.113
  },
  "MDV": {
   "name": "Maldives",
@@ -3724,7 +3923,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 529676,
   "internet_share": 0.8523999786,
@@ -3737,7 +3937,8 @@
   "merch_imports_usd": 3619000000,
   "merch_exports_usd": 444000000,
   "civil_servants": 122467.85354021715,
-  "agri_workers_est": 29396.279823013865
+  "agri_workers_est": 29396.279823013865,
+  "electricity_usd_kwh": 0.39399999999999996
  },
  "MEX": {
   "name": "Mexico",
@@ -3756,7 +3957,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 131946900,
   "internet_share": 0.8312233799000001,
@@ -3770,7 +3972,8 @@
   "merch_imports_usd": 683018000000,
   "merch_exports_usd": 664837000000,
   "civil_servants": 8207451.2942339415,
-  "agri_workers_est": 6846847.833679363
+  "agri_workers_est": 6846847.833679363,
+  "electricity_usd_kwh": 0.165
  },
  "MHL": {
   "name": "Marshall Islands",
@@ -3781,13 +3984,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 36282,
   "internet_share": 0.65915802,
   "rural_population": 7581,
   "merch_imports_usd": 111000000,
-  "merch_exports_usd": 72000000
+  "merch_exports_usd": 72000000,
+  "electricity_usd_kwh": 0.406
  },
  "MKD": {
   "name": "North Macedonia",
@@ -3804,7 +4009,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1820909,
   "internet_share": 0.9309999999999999,
@@ -3816,7 +4022,8 @@
   "rural_population": 675721,
   "merch_imports_usd": 13059000000,
   "merch_exports_usd": 9056000000,
-  "agri_workers_est": 58891.9081865844
+  "agri_workers_est": 58891.9081865844,
+  "electricity_usd_kwh": 0.155
  },
  "MLI": {
   "name": "Mali",
@@ -3836,7 +4043,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 25198821,
   "internet_share": 0.3680149841,
@@ -3851,7 +4058,7 @@
   "merch_exports_usd": 4855000000,
   "civil_servants": 420412.8275380669,
   "agri_workers_est": 5606595.66001009,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.142
  },
  "MLT": {
   "name": "Malta",
@@ -3870,7 +4077,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 579704,
   "internet_share": 0.9386029816,
@@ -3884,7 +4092,8 @@
   "merch_imports_usd": 9217000000,
   "merch_exports_usd": 3819000000,
   "civil_servants": 89713.971948768,
-  "agri_workers_est": 2749.6997076760117
+  "agri_workers_est": 2749.6997076760117,
+  "electricity_usd_kwh": 0.19
  },
  "MMR": {
   "name": "Myanmar",
@@ -3903,7 +4112,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 54850648,
   "internet_share": 0.45447700500000004,
@@ -3917,7 +4127,8 @@
   "merch_imports_usd": 14331000000,
   "merch_exports_usd": 15298000000,
   "civil_servants": 950240.759226252,
-  "agri_workers_est": 9998579.759108199
+  "agri_workers_est": 9998579.759108199,
+  "electricity_usd_kwh": 0.081
  },
  "MNE": {
   "name": "Montenegro",
@@ -3936,7 +4147,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 623129,
   "internet_share": 0.8888258428,
@@ -3950,7 +4162,8 @@
   "merch_imports_usd": 5057000000,
   "merch_exports_usd": 646000000,
   "civil_servants": 30137.20362251079,
-  "agri_workers_est": 10748.47204286658
+  "agri_workers_est": 10748.47204286658,
+  "electricity_usd_kwh": 0.141
  },
  "MNG": {
   "name": "Mongolia",
@@ -3969,7 +4182,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3568978,
   "internet_share": 0.8512349700999999,
@@ -3983,7 +4197,8 @@
   "merch_imports_usd": 11312000000,
   "merch_exports_usd": 15761000000,
   "civil_servants": 374265.995330707,
-  "agri_workers_est": 373103.8152936819
+  "agri_workers_est": 373103.8152936819,
+  "electricity_usd_kwh": 0.055999999999999994
  },
  "MNP": {
   "name": "Northern Mariana Islands",
@@ -3994,13 +4209,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 1990",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 43541,
   "internet_share": 0.0,
   "rural_population": 3406,
   "merch_imports_usd": 512000000,
-  "merch_exports_usd": 6000000
+  "merch_exports_usd": 6000000,
+  "electricity_usd_kwh": 0.1815
  },
  "MOZ": {
   "name": "Mozambique",
@@ -4020,7 +4237,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 35631653,
   "internet_share": 0.20527299880000002,
@@ -4035,7 +4252,7 @@
   "merch_exports_usd": 8100000000,
   "civil_servants": 567466.7187000458,
   "agri_workers_est": 10673703.860720353,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.096
  },
  "MRT": {
   "name": "Mauritania",
@@ -4055,7 +4272,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5315065,
   "internet_share": 0.4577939987,
@@ -4070,7 +4287,7 @@
   "merch_exports_usd": 4510000000,
   "civil_servants": 130513.97007466514,
   "agri_workers_est": 359684.92111206707,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.17600000000000002
  },
  "MUS": {
   "name": "Mauritius",
@@ -4125,7 +4342,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 22216120,
   "internet_share": 0.1896159935,
@@ -4140,7 +4357,7 @@
   "merch_exports_usd": 947000000,
   "civil_servants": 189303.54203656965,
   "agri_workers_est": 5134228.751318047,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.172
  },
  "MYS": {
   "name": "Malaysia",
@@ -4157,7 +4374,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 35977838,
   "internet_share": 0.980206059,
@@ -4169,7 +4387,8 @@
   "rural_population": 8132833,
   "merch_imports_usd": 340436000000,
   "merch_exports_usd": 376041000000,
-  "agri_workers_est": 1654174.1229684164
+  "agri_workers_est": 1654174.1229684164,
+  "electricity_usd_kwh": 0.12
  },
  "NAM": {
   "name": "Namibia",
@@ -4189,7 +4408,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3092816,
   "internet_share": 0.6487460327,
@@ -4204,7 +4423,7 @@
   "merch_exports_usd": 7024000000,
   "civil_servants": 187997.77885317142,
   "agri_workers_est": 207837.81215580905,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.151
  },
  "NCL": {
   "name": "New Caledonia",
@@ -4219,7 +4438,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 295333,
   "internet_share": 0.8200584080351859,
@@ -4229,7 +4449,8 @@
   "rural_population": 93999,
   "merch_imports_usd": 2118000000,
   "merch_exports_usd": 1265000000,
-  "agri_workers_est": 2080.991641505529
+  "agri_workers_est": 2080.991641505529,
+  "electricity_usd_kwh": 0.1815
  },
  "NER": {
   "name": "Niger",
@@ -4249,7 +4470,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 27917831,
   "internet_share": 0.1555760002,
@@ -4264,7 +4485,7 @@
   "merch_exports_usd": 1900000000,
   "civil_servants": 235495.8859937766,
   "agri_workers_est": 8703552.239393555,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.213
  },
  "NGA": {
   "name": "Nigeria",
@@ -4318,7 +4539,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 7007502,
   "internet_share": 0.6139550018,
@@ -4332,7 +4554,8 @@
   "merch_imports_usd": 12432000000,
   "merch_exports_usd": 8893000000,
   "civil_servants": 219917.33408815175,
-  "agri_workers_est": 960467.7210380576
+  "agri_workers_est": 960467.7210380576,
+  "electricity_usd_kwh": 0.33399999999999996
  },
  "NLD": {
   "name": "Netherlands",
@@ -4348,7 +4571,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 18087633,
   "internet_share": 0.9700679778999999,
@@ -4359,7 +4583,8 @@
   "rural_population": 734613,
   "merch_imports_usd": 870442000000,
   "merch_exports_usd": 989237000000,
-  "agri_workers_est": 169499.78274942408
+  "agri_workers_est": 169499.78274942408,
+  "electricity_usd_kwh": 0.14400000000000002
  },
  "NOR": {
   "name": "Norway",
@@ -4377,7 +4602,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5610870,
   "internet_share": 0.99,
@@ -4390,7 +4616,8 @@
   "merch_imports_usd": 107319000000,
   "merch_exports_usd": 170567000000,
   "civil_servants": 969021.5884127262,
-  "agri_workers_est": 73802.85119096434
+  "agri_workers_est": 73802.85119096434,
+  "electricity_usd_kwh": 0.10099999999999999
  },
  "NPL": {
   "name": "Nepal",
@@ -4409,7 +4636,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 29618118,
   "internet_share": 0.4632189941,
@@ -4423,7 +4651,8 @@
   "merch_imports_usd": 14397000000,
   "merch_exports_usd": 2311000000,
   "civil_servants": 327309.5164801243,
-  "agri_workers_est": 1715556.3461700762
+  "agri_workers_est": 1715556.3461700762,
+  "electricity_usd_kwh": 0.12
  },
  "NRU": {
   "name": "Naoero",
@@ -4434,13 +4663,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 12025,
   "internet_share": 0.8301170349,
   "rural_population": 0,
   "merch_imports_usd": 67000000,
-  "merch_exports_usd": 31000000
+  "merch_exports_usd": 31000000,
+  "electricity_usd_kwh": 0.1815
  },
  "NZL": {
   "name": "New Zealand",
@@ -4456,7 +4687,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5324700,
   "internet_share": 0.9351930237,
@@ -4467,7 +4699,8 @@
   "rural_population": 852066,
   "merch_imports_usd": 47552000000,
   "merch_exports_usd": 46699000000,
-  "agri_workers_est": 158223.06729865875
+  "agri_workers_est": 158223.06729865875,
+  "electricity_usd_kwh": 0.12
  },
  "OMN": {
   "name": "Oman",
@@ -4482,7 +4715,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5494691,
   "internet_share": 0.9525174678,
@@ -4492,7 +4726,8 @@
   "rural_population": 1127613,
   "merch_imports_usd": 44501000000,
   "merch_exports_usd": 55276000000,
-  "agri_workers_est": 163619.72586093456
+  "agri_workers_est": 163619.72586093456,
+  "electricity_usd_kwh": 0.06
  },
  "PAK": {
   "name": "Pakistan",
@@ -4511,7 +4746,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 255219554,
   "internet_share": 0.57253,
@@ -4525,7 +4761,8 @@
   "merch_imports_usd": 65849000000,
   "merch_exports_usd": 30545000000,
   "civil_servants": 6492140.621488663,
-  "agri_workers_est": 29180234.939753138
+  "agri_workers_est": 29180234.939753138,
+  "electricity_usd_kwh": 0.217
  },
  "PAN": {
   "name": "Panama",
@@ -4544,7 +4781,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 4571189,
   "internet_share": 0.7277149962999999,
@@ -4558,7 +4796,8 @@
   "merch_imports_usd": 25764000000,
   "merch_exports_usd": 11903000000,
   "civil_servants": 376816.24443765683,
-  "agri_workers_est": 336249.02579269465
+  "agri_workers_est": 336249.02579269465,
+  "electricity_usd_kwh": 0.254
  },
  "PER": {
   "name": "Peru",
@@ -4577,7 +4816,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 34576665,
   "internet_share": 0.8195705992000001,
@@ -4591,7 +4831,8 @@
   "merch_imports_usd": 60631000000,
   "merch_exports_usd": 82692000000,
   "civil_servants": 1385433.3402501978,
-  "agri_workers_est": 4223881.278796063
+  "agri_workers_est": 4223881.278796063,
+  "electricity_usd_kwh": 0.195
  },
  "PHL": {
   "name": "Philippines",
@@ -4610,7 +4851,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 116786962,
   "internet_share": 0.6726300914,
@@ -4624,7 +4866,8 @@
   "merch_imports_usd": 141196000000,
   "merch_exports_usd": 83723000000,
   "civil_servants": 4658712.404770196,
-  "agri_workers_est": 10456479.582150456
+  "agri_workers_est": 10456479.582150456,
+  "electricity_usd_kwh": 0.18100000000000002
  },
  "PLW": {
   "name": "Palau",
@@ -4635,13 +4878,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 17663,
   "internet_share": 0.8392549896,
   "rural_population": 3659,
   "merch_imports_usd": 162000000,
-  "merch_exports_usd": 3000000
+  "merch_exports_usd": 3000000,
+  "electricity_usd_kwh": 0.321
  },
  "PNG": {
   "name": "Papua New Guinea",
@@ -4660,7 +4905,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10762817,
   "internet_share": 0.1881159973,
@@ -4674,7 +4920,8 @@
   "merch_imports_usd": 4620000000,
   "merch_exports_usd": 15541000000,
   "civil_servants": 112017.8314531492,
-  "agri_workers_est": 1345600.779751417
+  "agri_workers_est": 1345600.779751417,
+  "electricity_usd_kwh": 0.289
  },
  "POL": {
   "name": "Poland",
@@ -4693,7 +4940,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 36435861,
   "internet_share": 0.8858496366999999,
@@ -4707,7 +4955,8 @@
   "merch_imports_usd": 420914000000,
   "merch_exports_usd": 413895000000,
   "civil_servants": 3615399.9050350455,
-  "agri_workers_est": 1097243.4448119677
+  "agri_workers_est": 1097243.4448119677,
+  "electricity_usd_kwh": 0.13699999999999998
  },
  "PRI": {
   "name": "Puerto Rico (US)",
@@ -4720,7 +4969,8 @@
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
    "agri_employment_share": "World Bank API SL.AGR.EMPL.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3184835,
   "internet_share": 0.8729178106000001,
@@ -4728,7 +4978,8 @@
   "unemployment_share": 0.05991,
   "agri_employment_share": 0.0113900561709703,
   "rural_population": 180246,
-  "agri_workers_est": 12948.869845189942
+  "agri_workers_est": 12948.869845189942,
+  "electricity_usd_kwh": 0.243
  },
  "PRK": {
   "name": "Korea, Dem. People's Rep.",
@@ -4743,7 +4994,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 26571036,
   "internet_share": 0.0,
@@ -4753,7 +5005,8 @@
   "rural_population": 9515145,
   "merch_imports_usd": 2869000000,
   "merch_exports_usd": 611000000,
-  "agri_workers_est": 9231060.32624776
+  "agri_workers_est": 9231060.32624776,
+  "electricity_usd_kwh": 0.1815
  },
  "PRT": {
   "name": "Portugal",
@@ -4772,7 +5025,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10804871,
   "internet_share": 0.8848704454,
@@ -4786,7 +5040,8 @@
   "merch_imports_usd": 125854000000,
   "merch_exports_usd": 89417000000,
   "civil_servants": 1385553.3154758571,
-  "agri_workers_est": 142896.10700117558
+  "agri_workers_est": 142896.10700117558,
+  "electricity_usd_kwh": 0.222
  },
  "PRY": {
   "name": "Paraguay",
@@ -4805,7 +5060,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 7013078,
   "internet_share": 0.8157806793,
@@ -4819,7 +5075,8 @@
   "merch_imports_usd": 19131000000,
   "merch_exports_usd": 11082000000,
   "civil_servants": 323027.5909991271,
-  "agri_workers_est": 536323.1762968788
+  "agri_workers_est": 536323.1762968788,
+  "electricity_usd_kwh": 0.066
  },
  "PSE": {
   "name": "West Bank and Gaza",
@@ -4834,7 +5091,8 @@
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2022",
    "agri_employment_share": "World Bank API SL.AGR.EMPL.ZS, 2022",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5413596,
   "internet_share": 0.8663765334,
@@ -4844,7 +5102,8 @@
   "unemployment_share": 0.24420000000000003,
   "agri_employment_share": 0.0634335105421142,
   "rural_population": 683093,
-  "agri_workers_est": 66699.80565028389
+  "agri_workers_est": 66699.80565028389,
+  "electricity_usd_kwh": 0.17600000000000002
  },
  "PYF": {
   "name": "French Polynesia",
@@ -4859,7 +5118,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 282465,
   "internet_share": 0.727038953132942,
@@ -4869,7 +5129,8 @@
   "rural_population": 108019,
   "merch_imports_usd": 2453000000,
   "merch_exports_usd": 175000000,
-  "agri_workers_est": 2043.9877744780931
+  "agri_workers_est": 2043.9877744780931,
+  "electricity_usd_kwh": 0.1815
  },
  "QAT": {
   "name": "Qatar",
@@ -4885,7 +5146,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2972215,
   "internet_share": 0.9808540344,
@@ -4896,7 +5158,8 @@
   "rural_population": 19042,
   "merch_imports_usd": 37537000000,
   "merch_exports_usd": 88771000000,
-  "agri_workers_est": 35573.43932908961
+  "agri_workers_est": 35573.43932908961,
+  "electricity_usd_kwh": 0.037000000000000005
  },
  "ROU": {
   "name": "Romania",
@@ -4915,7 +5178,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 19020271,
   "internet_share": 0.9129048551,
@@ -4929,7 +5193,8 @@
   "merch_imports_usd": 146036000000,
   "merch_exports_usd": 109134000000,
   "civil_servants": 981327.0631685792,
-  "agri_workers_est": 848340.073832425
+  "agri_workers_est": 848340.073832425,
+  "electricity_usd_kwh": 0.092
  },
  "RUS": {
   "name": "Russian Federation",
@@ -4948,7 +5213,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 143513328,
   "internet_share": 0.9436495368,
@@ -4962,7 +5228,8 @@
   "merch_imports_usd": 302710000000,
   "merch_exports_usd": 419398000000,
   "civil_servants": 32001137.831037067,
-  "agri_workers_est": 3638566.7185051027
+  "agri_workers_est": 3638566.7185051027,
+  "electricity_usd_kwh": 0.084
  },
  "RWA": {
   "name": "Rwanda",
@@ -4982,7 +5249,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 14569341,
   "internet_share": 0.3170330048,
@@ -4997,7 +5264,7 @@
   "merch_exports_usd": 2450000000,
   "civil_servants": 326882.2441629011,
   "agri_workers_est": 1815416.2925035274,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.13699999999999998
  },
  "SAU": {
   "name": "Saudi Arabia",
@@ -5015,7 +5282,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 36973555,
   "internet_share": 1.0,
@@ -5028,7 +5296,8 @@
   "merch_imports_usd": 254063000000,
   "merch_exports_usd": 310672000000,
   "civil_servants": 5741151.017749245,
-  "agri_workers_est": 445390.96452099213
+  "agri_workers_est": 445390.96452099213,
+  "electricity_usd_kwh": 0.07400000000000001
  },
  "SDN": {
   "name": "Sudan",
@@ -5046,7 +5315,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2022",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 51662147,
   "internet_share": 0.1860000038,
@@ -5059,7 +5328,7 @@
   "merch_imports_usd": 6200000000,
   "merch_exports_usd": 2800000000,
   "agri_workers_est": 4027064.8382570045,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.024
  },
  "SEN": {
   "name": "Senegal",
@@ -5079,7 +5348,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 18931966,
   "internet_share": 0.6011780167,
@@ -5094,7 +5363,7 @@
   "merch_exports_usd": 10243000000,
   "civil_servants": 221341.81592940504,
   "agri_workers_est": 1763799.6184080278,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.182
  },
  "SGP": {
   "name": "Singapore",
@@ -5110,7 +5379,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 6111175,
   "internet_share": 0.9437757177999999,
@@ -5121,7 +5391,8 @@
   "rural_population": 0,
   "merch_imports_usd": 505838000000,
   "merch_exports_usd": 566872000000,
-  "agri_workers_est": 3486.1780198260208
+  "agri_workers_est": 3486.1780198260208,
+  "electricity_usd_kwh": 0.055
  },
  "SLB": {
   "name": "Solomon Islands",
@@ -5140,7 +5411,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 838645,
   "internet_share": 0.2904070091,
@@ -5154,7 +5426,8 @@
   "merch_imports_usd": 790000000,
   "merch_exports_usd": 677000000,
   "civil_servants": 7392.517381274525,
-  "agri_workers_est": 187737.8223138968
+  "agri_workers_est": 187737.8223138968,
+  "electricity_usd_kwh": 0.716
  },
  "SLE": {
   "name": "Sierra Leone",
@@ -5208,7 +5481,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 6365503,
   "internet_share": 0.6647769927999999,
@@ -5222,7 +5496,8 @@
   "merch_imports_usd": 17848000000,
   "merch_exports_usd": 6429000000,
   "civil_servants": 244844.50441895353,
-  "agri_workers_est": 400431.421064421
+  "agri_workers_est": 400431.421064421,
+  "electricity_usd_kwh": 0.195
  },
  "SMR": {
   "name": "San Marino",
@@ -5231,11 +5506,13 @@
   "_sources": {
    "population": "World Bank API SP.POP.TOTL, 2025",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
-   "rural_population": "World Bank API SP.RUR.TOTL, 2025"
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 34109,
   "internet_share": 0.9735220337,
-  "rural_population": 959
+  "rural_population": 959,
+  "electricity_usd_kwh": 0.155
  },
  "SOM": {
   "name": "Somalia, Fed. Rep.",
@@ -5254,7 +5531,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "regional median of 47 countries (Sub-Saharan Africa)"
   },
   "population": 19654739,
   "internet_share": 0.2794020081,
@@ -5268,7 +5545,7 @@
   "merch_exports_usd": 1300000000,
   "civil_servants": 892023.3033146041,
   "agri_workers_est": 865344.254999846,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.163
  },
  "SRB": {
   "name": "Serbia",
@@ -5285,7 +5562,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 6549143,
   "internet_share": 0.8769071293999999,
@@ -5297,7 +5575,8 @@
   "rural_population": 2446892,
   "merch_imports_usd": 47227000000,
   "merch_exports_usd": 37314000000,
-  "agri_workers_est": 556053.608498382
+  "agri_workers_est": 556053.608498382,
+  "electricity_usd_kwh": 0.107
  },
  "SSD": {
   "name": "South Sudan",
@@ -5315,7 +5594,7 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2023",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2014: old, likely high for a data centre (S128)"
   },
   "population": 12188788,
   "internet_share": 0.06671000004,
@@ -5328,7 +5607,7 @@
   "merch_imports_usd": 1271000000,
   "merch_exports_usd": 955000000,
   "agri_workers_est": 2832840.6654392444,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.22
  },
  "STP": {
   "name": "Sao Tome and Principe",
@@ -5347,7 +5626,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 240254,
   "internet_share": 0.5911759949000001,
@@ -5361,7 +5640,7 @@
   "merch_exports_usd": 38000000,
   "civil_servants": 5527.199929901185,
   "agri_workers_est": 3843.994090235928,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.183
  },
  "SUR": {
   "name": "Suriname",
@@ -5378,7 +5657,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 639850,
   "internet_share": 0.8740000000000001,
@@ -5390,7 +5670,8 @@
   "rural_population": 218901,
   "merch_imports_usd": 2200000000,
   "merch_exports_usd": 2690000000,
-  "agri_workers_est": 16530.041326395032
+  "agri_workers_est": 16530.041326395032,
+  "electricity_usd_kwh": 0.07200000000000001
  },
  "SVK": {
   "name": "Slovak Republic",
@@ -5409,7 +5690,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 5413813,
   "internet_share": 0.8982507032,
@@ -5423,7 +5705,8 @@
   "merch_imports_usd": 122602000000,
   "merch_exports_usd": 125443000000,
   "civil_servants": 614094.2150997464,
-  "agri_workers_est": 56537.9717911307
+  "agri_workers_est": 56537.9717911307,
+  "electricity_usd_kwh": 0.156
  },
  "SVN": {
   "name": "Slovenia",
@@ -5442,7 +5725,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 2130986,
   "internet_share": 0.9076355487,
@@ -5456,7 +5740,8 @@
   "merch_imports_usd": 92525000000,
   "merch_exports_usd": 96596000000,
   "civil_servants": 230556.83382080137,
-  "agri_workers_est": 37147.86731506393
+  "agri_workers_est": 37147.86731506393,
+  "electricity_usd_kwh": 0.266
  },
  "SWE": {
   "name": "Sweden",
@@ -5474,7 +5759,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10596620,
   "internet_share": 0.9576629783,
@@ -5487,7 +5773,8 @@
   "merch_imports_usd": 200981000000,
   "merch_exports_usd": 208332000000,
   "civil_servants": 1599120.1143971817,
-  "agri_workers_est": 91976.2552857036
+  "agri_workers_est": 91976.2552857036,
+  "electricity_usd_kwh": 0.10400000000000001
  },
  "SWZ": {
   "name": "Eswatini",
@@ -5532,12 +5819,14 @@
    "population": "World Bank API SP.POP.TOTL, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 43923,
   "rural_population": 0,
   "merch_imports_usd": 1302000000,
-  "merch_exports_usd": 221000000
+  "merch_exports_usd": 221000000,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "SYC": {
   "name": "Seychelles",
@@ -5550,7 +5839,7 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 122730,
   "internet_share": 0.8781800079,
@@ -5558,7 +5847,7 @@
   "rural_population": 66909,
   "merch_imports_usd": 1520000000,
   "merch_exports_usd": 550000000,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.321
  },
  "SYR": {
   "name": "Syrian Arab Republic",
@@ -5573,7 +5862,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 25620427,
   "internet_share": 0.3377000046,
@@ -5583,7 +5873,8 @@
   "rural_population": 7152294,
   "merch_imports_usd": 7905000000,
   "merch_exports_usd": 3385000000,
-  "agri_workers_est": 952856.684329789
+  "agri_workers_est": 952856.684329789,
+  "electricity_usd_kwh": 0.078
  },
  "TCA": {
   "name": "Turks and Caicos Islands",
@@ -5594,13 +5885,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 1990",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 46855,
   "internet_share": 0.0,
   "rural_population": 2626,
   "merch_imports_usd": 485000000,
-  "merch_exports_usd": 5000000
+  "merch_exports_usd": 5000000,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "TCD": {
   "name": "Chad",
@@ -5620,7 +5913,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 21003705,
   "internet_share": 0.1262689972,
@@ -5635,7 +5928,7 @@
   "merch_exports_usd": 4000000000,
   "civil_servants": 160580.61282095406,
   "agri_workers_est": 4788495.311402753,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.212
  },
  "TGO": {
   "name": "Togo",
@@ -5689,7 +5982,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 71619863,
   "internet_share": 0.9086718789,
@@ -5703,7 +5997,8 @@
   "merch_imports_usd": 344943000000,
   "merch_exports_usd": 339635000000,
   "civil_servants": 3730394.689357568,
-  "agri_workers_est": 11580328.250759704
+  "agri_workers_est": 11580328.250759704,
+  "electricity_usd_kwh": 0.13699999999999998
  },
  "TJK": {
   "name": "Tajikistan",
@@ -5722,7 +6017,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 10786734,
   "internet_share": 0.5579339981,
@@ -5736,7 +6032,8 @@
   "merch_imports_usd": 8307000000,
   "merch_exports_usd": 2489000000,
   "civil_servants": 725912.7179046798,
-  "agri_workers_est": 1066392.2918820814
+  "agri_workers_est": 1066392.2918820814,
+  "electricity_usd_kwh": 0.063
  },
  "TKM": {
   "name": "Turkmenistan",
@@ -5752,7 +6049,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 50 countries (Europe & Central Asia)"
   },
   "population": 7618847,
   "internet_share": 0.1799029922,
@@ -5763,7 +6061,8 @@
   "rural_population": 4029962,
   "merch_imports_usd": 4761000000,
   "merch_exports_usd": 15561000000,
-  "agri_workers_est": 462480.9920878819
+  "agri_workers_est": 462480.9920878819,
+  "electricity_usd_kwh": 0.1215
  },
  "TLS": {
   "name": "Timor-Leste",
@@ -5780,7 +6079,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1418517,
   "internet_share": 0.3504199982,
@@ -5792,7 +6092,8 @@
   "rural_population": 1010177,
   "merch_imports_usd": 979000000,
   "merch_exports_usd": 103000000,
-  "agri_workers_est": 287787.30788690376
+  "agri_workers_est": 287787.30788690376,
+  "electricity_usd_kwh": 0.23399999999999999
  },
  "TON": {
   "name": "Tonga",
@@ -5809,7 +6110,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 103742,
   "internet_share": 0.674417038,
@@ -5821,7 +6123,8 @@
   "rural_population": 81794,
   "merch_imports_usd": 255000000,
   "merch_exports_usd": 13000000,
-  "agri_workers_est": 7779.940919879813
+  "agri_workers_est": 7779.940919879813,
+  "electricity_usd_kwh": 0.36200000000000004
  },
  "TTO": {
   "name": "Trinidad and Tobago",
@@ -5838,7 +6141,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1367764,
   "internet_share": 0.8215989684999999,
@@ -5850,7 +6154,8 @@
   "rural_population": 629587,
   "merch_imports_usd": 5797000000,
   "merch_exports_usd": 6816000000,
-  "agri_workers_est": 28318.153644239123
+  "agri_workers_est": 28318.153644239123,
+  "electricity_usd_kwh": 0.066
  },
  "TUN": {
   "name": "Tunisia",
@@ -5869,7 +6174,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 12348573,
   "internet_share": 0.765,
@@ -5883,7 +6189,8 @@
   "merch_imports_usd": 28591000000,
   "merch_exports_usd": 21293000000,
   "civil_servants": 826454.8321404086,
-  "agri_workers_est": 451426.4307714844
+  "agri_workers_est": 451426.4307714844,
+  "electricity_usd_kwh": 0.077
  },
  "TUR": {
   "name": "Turkiye",
@@ -5902,7 +6209,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 85878556,
   "internet_share": 0.8977024002999999,
@@ -5916,7 +6224,8 @@
   "merch_imports_usd": 365370000000,
   "merch_exports_usd": 273361000000,
   "civil_servants": 5409890.662761,
-  "agri_workers_est": 4797802.273468464
+  "agri_workers_est": 4797802.273468464,
+  "electricity_usd_kwh": 0.08900000000000001
  },
  "TUV": {
   "name": "Tuvalu",
@@ -5927,13 +6236,15 @@
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
-   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025"
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "electricity_usd_kwh": "regional median of 28 countries (East Asia & Pacific)"
   },
   "population": 9492,
   "internet_share": 0.3520000076,
   "rural_population": 3280,
   "merch_imports_usd": 27000000,
-  "merch_exports_usd": 0
+  "merch_exports_usd": 0,
+  "electricity_usd_kwh": 0.1815
  },
  "TZA": {
   "name": "Tanzania",
@@ -5953,7 +6264,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 70545865,
   "internet_share": 0.3116209984,
@@ -5968,7 +6279,7 @@
   "merch_exports_usd": 9956000000,
   "civil_servants": 1105837.0566399114,
   "agri_workers_est": 21642750.940563016,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.126
  },
  "UGA": {
   "name": "Uganda",
@@ -6022,7 +6333,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2021"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2021",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 38980376,
   "internet_share": 0.8247489928999999,
@@ -6036,7 +6348,8 @@
   "merch_imports_usd": 83573000000,
   "merch_exports_usd": 40368000000,
   "civil_servants": 7160483.535394923,
-  "agri_workers_est": 2614170.5661121346
+  "agri_workers_est": 2614170.5661121346,
+  "electricity_usd_kwh": 0.064
  },
  "URY": {
   "name": "Uruguay",
@@ -6055,7 +6368,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 3384688,
   "internet_share": 0.9199109007,
@@ -6069,7 +6383,8 @@
   "merch_imports_usd": 12950000000,
   "merch_exports_usd": 11230000000,
   "civil_servants": 283728.2651735884,
-  "agri_workers_est": 134804.85157847527
+  "agri_workers_est": 134804.85157847527,
+  "electricity_usd_kwh": 0.16699999999999998
  },
  "USA": {
   "name": "United States",
@@ -6087,7 +6402,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 341784857,
   "internet_share": 0.9469380188,
@@ -6100,7 +6416,8 @@
   "merch_imports_usd": 3506554000000,
   "merch_exports_usd": 2185220000000,
   "civil_servants": 21572232.349342033,
-  "agri_workers_est": 2554196.2947627744
+  "agri_workers_est": 2554196.2947627744,
+  "electricity_usd_kwh": 0.18100000000000002
  },
  "UZB": {
   "name": "Uzbekistan",
@@ -6119,7 +6436,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 37053428,
   "internet_share": 0.8950550079,
@@ -6133,7 +6451,8 @@
   "merch_imports_usd": 41746000000,
   "merch_exports_usd": 23654000000,
   "civil_servants": 3914694.2808016217,
-  "agri_workers_est": 3518174.9683501176
+  "agri_workers_est": 3518174.9683501176,
+  "electricity_usd_kwh": 0.052000000000000005
  },
  "VCT": {
   "name": "St. Vincent and the Grenadines",
@@ -6150,7 +6469,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 99924,
   "internet_share": 0.7619010162,
@@ -6162,7 +6482,8 @@
   "rural_population": 51979,
   "merch_imports_usd": 509000000,
   "merch_exports_usd": 37000000,
-  "agri_workers_est": 3994.9591053131303
+  "agri_workers_est": 3994.9591053131303,
+  "electricity_usd_kwh": 0.34600000000000003
  },
  "VEN": {
   "name": "Venezuela, RB",
@@ -6181,7 +6502,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 28516896,
   "internet_share": 0.7667890167,
@@ -6195,7 +6517,8 @@
   "merch_imports_usd": 13805000000,
   "merch_exports_usd": 8600000000,
   "civil_servants": 1766030.2332050486,
-  "agri_workers_est": 934363.2775103506
+  "agri_workers_est": 934363.2775103506,
+  "electricity_usd_kwh": 1.238
  },
  "VGB": {
   "name": "British Virgin Islands",
@@ -6204,11 +6527,13 @@
   "_sources": {
    "population": "World Bank API SP.POP.TOTL, 2025",
    "internet_share": "World Bank API IT.NET.USER.ZS, 2017",
-   "rural_population": "World Bank API SP.RUR.TOTL, 2025"
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 39732,
   "internet_share": 0.777042682926829,
-  "rural_population": 16928
+  "rural_population": 16928,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "VIR": {
   "name": "Virgin Islands (U.S.)",
@@ -6221,7 +6546,8 @@
    "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025",
    "agri_employment_share": "World Bank API SL.AGR.EMPL.ZS, 2025",
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "regional median of 33 countries (Latin America & Caribbean)"
   },
   "population": 103792,
   "internet_share": 0.643774942980087,
@@ -6229,7 +6555,8 @@
   "unemployment_share": 0.11442999999999999,
   "agri_employment_share": 0.0158711393527412,
   "rural_population": 4786,
-  "agri_workers_est": 662.4404898442423
+  "agri_workers_est": 662.4404898442423,
+  "electricity_usd_kwh": 0.20800000000000002
  },
  "VNM": {
   "name": "Viet Nam",
@@ -6248,7 +6575,8 @@
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 101598527,
   "internet_share": 0.8415,
@@ -6262,7 +6590,8 @@
   "merch_imports_usd": 453778000000,
   "merch_exports_usd": 472929000000,
   "civil_servants": 8882743.363228349,
-  "agri_workers_est": 14067520.700769693
+  "agri_workers_est": 14067520.700769693,
+  "electricity_usd_kwh": 0.125
  },
  "VUT": {
   "name": "Vanuatu",
@@ -6279,7 +6608,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 335169,
   "internet_share": 0.2235140038,
@@ -6291,7 +6621,8 @@
   "rural_population": 260353,
   "merch_imports_usd": 515000000,
   "merch_exports_usd": 78000000,
-  "agri_workers_est": 51074.50846464173
+  "agri_workers_est": 51074.50846464173,
+  "electricity_usd_kwh": 0.382
  },
  "WSM": {
   "name": "Samoa",
@@ -6308,7 +6639,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 219306,
   "internet_share": 0.2120000076,
@@ -6320,7 +6652,8 @@
   "rural_population": 180913,
   "merch_imports_usd": 467000000,
   "merch_exports_usd": 24000000,
-  "agri_workers_est": 14752.86858030824
+  "agri_workers_est": 14752.86858030824,
+  "electricity_usd_kwh": 0.385
  },
  "XEX": {
   "name": "Example country (fictional)",
@@ -6344,14 +6677,16 @@
    "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2019",
    "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2025",
    "public_employment_share": "World Bank API BI.EMP.TOTL.PB.ZS, 2014",
-   "rural_population": "World Bank API SP.RUR.TOTL, 2025"
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 1576876,
   "internet_share": 0.8944303197348791,
   "outages_per_month": 3.8,
   "firms_with_outages_share": 0.4969766617,
   "public_employment_share": 0.307432919740677,
-  "rural_population": 773835
+  "rural_population": 773835,
+  "electricity_usd_kwh": 0.095
  },
  "YEM": {
   "name": "Yemen, Rep.",
@@ -6368,7 +6703,8 @@
    "rural_population": "World Bank API SP.RUR.TOTL, 2025",
    "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
-   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025"
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2014: old, likely high for a data centre (S128)"
   },
   "population": 41773878,
   "internet_share": 0.1749099922,
@@ -6380,7 +6716,8 @@
   "rural_population": 26303479,
   "merch_imports_usd": 4649000000,
   "merch_exports_usd": 196000000,
-  "agri_workers_est": 2131982.6958144307
+  "agri_workers_est": 2131982.6958144307,
+  "electricity_usd_kwh": 0.096
  },
  "ZAF": {
   "name": "South Africa",
@@ -6400,7 +6737,7 @@
    "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
    "civil_servants": "derived: labour force x (1 - unemployment) x WWBI public employment share",
    "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
-   "electricity_usd_kwh": "regional median of 16 countries (Sub-Saharan Africa)"
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)"
   },
   "population": 64747319,
   "internet_share": 0.7835759735000001,
@@ -6415,7 +6752,7 @@
   "merch_exports_usd": 116399000000,
   "civil_servants": 3516728.530456052,
   "agri_workers_est": 977220.0892761446,
-  "electricity_usd_kwh": 0.1455
+  "electricity_usd_kwh": 0.161
  },
  "ZMB": {
   "name": "Zambia",
