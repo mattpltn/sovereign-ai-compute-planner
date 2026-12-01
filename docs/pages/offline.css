@@ -1,0 +1,2 @@
+/* Offline copy: the download button points at the zip, which is not inside the zip. */
+.online-only { display: none; }

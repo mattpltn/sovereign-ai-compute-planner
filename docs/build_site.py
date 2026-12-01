@@ -634,6 +634,7 @@ def build_pages() -> dict[str, str]:
     idx.append(table(["Decision", "Status"], rows))
     pages["decisions/index.md"] = HEADER + "\n".join(idx)
     pages["extra.css"] = (DOCS / "pages" / "extra.css").read_text()
+    pages["offline.css"] = (DOCS / "pages" / "offline.css").read_text()
     # Changelog
     ch = (ROOT / "CHANGELOG.md").read_text()
     pages["changelog.md"] = HEADER + ch

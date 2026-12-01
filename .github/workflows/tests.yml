@@ -12,3 +12,4 @@ jobs:
       - run: python docs/build_methodology.py --check
       - run: python docs/build_site.py --check
       - run: mkdocs build --strict -d /tmp/docs-site
+      - run: python docs/build_offline.py /tmp/docs-site

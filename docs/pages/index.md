@@ -4,6 +4,12 @@ This site documents how the planner turns a list of AI applications into a 10-ye
 
 The documentation is built from the same files as the app: the method text, the catalogue of defaults and sources, and the engine itself. The worked numbers are computed when the site is built, so they cannot disagree with the tool.
 
+<div class="online-only" markdown="0">
+<a class="md-button md-button--primary" href="sovereign-ai-compute-planner-docs.zip" download>Download for offline reading (zip)</a>
+</div>
+
+Unzip it and open `index.html` in a web browser. It needs no connection, and search works. The copy states its version and date, so check the online site if you need the latest.
+
 ## How to review it
 
 There are three ways in, depending on what you want to check.

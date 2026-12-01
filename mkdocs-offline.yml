@@ -1,0 +1,11 @@
+# The documentation for offline reading: opens from a folder or a USB stick, no server needed (python docs/build_offline.py).
+INHERIT: mkdocs.yml
+use_directory_urls: false
+theme:
+  font: false
+extra_css:
+  - extra.css
+  - offline.css
+plugins:
+  - search
+  - offline
