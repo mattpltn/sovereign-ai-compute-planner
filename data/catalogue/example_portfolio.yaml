@@ -12,6 +12,7 @@ apps:
     data_class: 3
     start_year: 1
     growth: 0.02
+    growth_note: "Civil service headcount growth (assumption, Low). No adoption ramp: the copilot reaches all staff in year 1."
   - name: National services assistant
     type: citizen_assistant
     population_basis: users
@@ -21,6 +22,7 @@ apps:
     data_class: 2
     start_year: 2
     growth: 0.25
+    growth_note: "Adoption ramp of a new public service (assumption, Low)."
   - name: Agriculture advisory
     type: agriculture_advisory
     population_basis: users
@@ -30,6 +32,7 @@ apps:
     data_class: 2
     start_year: 2
     growth: 0.20
+    growth_note: "Adoption ramp as more farmers use the service (assumption, Low)."
   - name: Land registry intake
     type: document_extraction
     driver: population
@@ -40,6 +43,7 @@ apps:
     data_class: 3
     start_year: 1
     growth: 0.0
+    growth_note: "No growth: volume follows registry transactions, all processed from year 1 (assumption, Low)."
   - name: Customs risk agent
     type: process_agent
     # v0.9.9: every declaration is screened. Declarations follow trade, not population: 610 million declarations
@@ -52,6 +56,7 @@ apps:
     data_class: 4
     start_year: 2
     growth: 0.05
+    growth_note: "Trade growth (assumption, Low)."
   - name: Legal research
     type: research_agent
     driver: civil_servants
@@ -60,6 +65,7 @@ apps:
     data_class: 2
     start_year: 3
     growth: 0.10
+    growth_note: "More analysts and tasks over time (assumption, Low)."
   - name: Court transcription
     type: speech_to_text
     driver: population
@@ -69,6 +75,7 @@ apps:
     data_class: 3
     start_year: 1
     growth: 0.0
+    growth_note: "No growth: court hearing hours are stable (assumption, Low)."
   - name: ID enrolment deduplication
     type: biometric_dedup
     driver: population
@@ -77,3 +84,4 @@ apps:
     data_class: 4
     start_year: 1
     growth: 0.0
+    growth_note: "No growth: enrolments follow population registration, stable (assumption, Low)."

@@ -43,13 +43,14 @@
     R: 'gpt-oss-120b: 4,618 / 6,798 tok/s per GPU at 143 / 90 tok/s per user, measured (S132); 9,588 at 50 tok/s per user derived from H100 x 6,798 / 6,362.'
     L: 'DeepSeek R1: 625 / 819 / 1,591 tok/s per GPU at 128 / 89 / 50 tok/s per user, from the same InferenceX comparison as the B200 profile, so the two are measured at identical points (S44).'
     M: 'Llama 3.3 70B: 1,152 / 1,930 / 2,978 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).'
-    S: 'Derived: about 4x the 70B figure for an 8B model. Low confidence: derated and to calibrate with AIConfigurator.'
+    S: 'Derived: about 4x the measured 70B figure for an 8B model, not derated again (v0.10.1: derating a ratio of a measured figure counted the production discount twice and gave only 1.8-2.4x the 70B model). Low confidence: to calibrate with AIConfigurator.'
     power: 1.4 kW per GPU all-in, implied by InferenceX tokens per MW for H200 (S44). The DGX H200 server alone is 10.2 kW per 8 GPUs = 1.275 kW (S10); the difference is the share of networking, storage and management.
     price: 'GPU rental $2.60/hour, market rental (S11). NVIDIA''s $1.41 (S02) and SemiAnalysis''s $1.22 (S44) are ownership costs per chip-hour, not rental prices; they are used only as ratios between profiles. Capex
       $40,000 per GPU, confirmed: Supermicro lists the HGX H200 8-GPU SYS-821GE-TNHR from $319,421.64, about $39,900 per GPU (S89); Epoch chip prices (H200 ~$30k) x a server factor of ~1.35 give the same (S88).'
   gpus_per_server: 8
   rental_unit_hyperscaler: 8   # H200 is rented as 8-GPU servers (AWS P5e/P5en, Azure ND H200 v5, Google A3 Ultra) (S124, S129)
   min_gpus_per_replica: {L: 8}  # ~670B MoE in 8-bit needs ~700 GB of weights: 8 x 141 GB
+  derate_exempt: [S]   # ratio of a measured figure: not derated twice (v0.10.1)
 
 - id: P3
   name: HGX B200 8-GPU, air-cooled
@@ -92,12 +93,13 @@
     L: 'DeepSeek R1: 1,051 / 1,461 / 4,852 tok/s per GPU at 128 / 89 / 50 tok/s per user (S44). Same comparison as P1: B200 gains more than H200 at relaxed speeds (3.0x H200 at 50 tok/s per user, 1.8x at 89) because larger
       batches fit in its memory.'
     M: 'Llama 3.3 70B: 2,352 / 3,981 / 5,994 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).'
-    S: 'Derived: about 3x the 70B figure. Low confidence: derated.'
+    S: 'Derived: about 3x the measured 70B figure, not derated again (v0.10.1). Low confidence.'
     power: '2.0 kW per GPU all-in: the DGX B200 system draws ~14.3 kW max for 8 GPUs = 1.79 kW per GPU for the server alone (S60), plus the share of networking and storage. Consistent with ~2x the 1,000 W TDP per B200 GPU (S94), the same ratio as H200 (1.4 kW for 700 W).'
     price: 'Rental scaled from H200 by the SemiAnalysis ownership cost ratio, $1.73 vs $1.22 per chip-hour (S44). Capex $50,000 per GPU, confirmed: new HGX B200 8-GPU nodes sell for $360K-$470K, midpoint $415,000 or about $51,900 per GPU (S90); street prices $300K-$500K+, Aivres from about $340K (S91); Epoch B200 chip price $25-32k (S88).'
   gpus_per_server: 8
   rental_unit_hyperscaler: 8   # P6-B200 sold in one 8-GPU size (S124); Google A4 is 8 GPUs
   min_gpus_per_replica: {L: 8}
+  derate_exempt: [S]   # ratio of a measured figure: not derated twice (v0.10.1)
 
 - id: P4
   name: HGX B300 8-GPU, liquid-cooled
@@ -143,6 +145,7 @@
   gpus_per_server: 8
   rental_unit_hyperscaler: 8
   min_gpus_per_replica: {L: 4}  # 4 x 288 GB holds the ~700 GB model
+  derate_exempt: [S]   # ratio of a measured figure: not derated twice (v0.10.1)
 
 - id: P2
   name: GB300 NVL72, liquid-cooled rack
@@ -236,3 +239,4 @@
   gpus_per_server: 8
   rental_unit_hyperscaler: 1
   min_gpus_per_replica: {M: 2}
+  derate_exempt: [S]   # ratio of a measured figure: not derated twice (v0.10.1)

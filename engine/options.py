@@ -95,6 +95,37 @@ def api_reference_prices(d, ref, market):
     return {c: {"input": t[c]["input"] * up, "output": t[c]["output"] * up} for c in ("S", "M", "R", "L") if c in t}
 
 
+def _daily_profile(p, dem, nt, eff):
+    """Busy-window share of daily work, window length and active days per year, weighted by GPU-hours (v0.10.1)."""
+    meta = {a["id"]: a for a in p.apps}
+    tot = P = W = A_ = 0.0
+    for r in dem:
+        a = meta.get(r["id"], {})
+        w = r["avg_eq_tps"] / eff[r["model_class"]]
+        tot += w
+        P += w * a.get("peak_share", 0.8)
+        W += w * a.get("peak_window_h", 8)
+        A_ += w * r.get("active_days", 365)
+    for x in nt:                                     # other AI work: spread evenly, every day
+        w = x["gpu_hours_day"] / 24
+        tot += w
+        P += w * 10 / 24
+        W += w * 10
+        A_ += w * 365
+    if not tot:
+        return dict(share=10 / 24, window=10.0, days=365.0)
+    return dict(share=P / tot, window=W / tot, days=A_ / tot)
+
+
+def _billed_hours(work_h, u, floor_gpus, peak_gpus, prof):
+    """On-demand GPU-hours billed in a year, from a busy window and the rest of the day (v0.10.1)."""
+    days, win, share = prof["days"], prof["window"], prof["share"]
+    per_day = work_h / days                           # GPU-hours of work on an active day
+    fleet = lambda work, hours: min(peak_gpus, max(floor_gpus, work / (hours * u)))
+    active = days * (win * fleet(per_day * share, win) + (24 - win) * fleet(per_day * (1 - share), 24 - win))
+    return min(peak_gpus * 8760, active + (365 - days) * 24 * floor_gpus)
+
+
 def _on_demand_utilisation(p, dem, nt, eff, cap):
     """Share of billed on-demand GPU-hours that do work, weighted by each workload's GPU-hours (v0.9.19).
 
@@ -143,6 +174,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     cg = pick("compute_gain_per_year")                       # inference capacity per GPU of a newer purchase
     infra = d["owned_infra_share"]["value"]
     spare = 1 if getattr(p, "redundancy", False) else 0      # N+1: one spare server whenever servers are needed
+    min_srv = int(d.get("min_servers_owned", {}).get("value", 1))   # never a single point of failure (v0.10.1)
     R = int(d["gpu_refresh_years"]["value"])
     idle = d["idle_power_fraction"]["value"]
     fac = facility_for(p.country, hw, d, scenario)
@@ -208,6 +240,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         sz[y]["busy_h"] = sz[y]["utilisation"] * sz[y]["gpus"] * 24
         sz[y]["below_threshold"] = bool(sz[y].get("below_threshold"))
     od_util = _on_demand_utilisation(p, dem, nt, sz[yrs[0]]["eff_tps"], od_cap)
+    prof = _daily_profile(p, dem, nt, sz[yrs[0]]["eff_tps"])
     disc = {y: 1 / (1 + r_) ** (y - 1) for y in yrs}
     price = {y: (1 - dec_hw) ** (y - 1) for y in yrs}          # GPU rental and server purchases
     price_api = {y: (1 - dec_api) ** (y - 1) for y in yrs}     # API tokens and per-unit API prices
@@ -229,13 +262,16 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         need_cap = (sz[y]["gpus"] + spare * k * gain[y]) if sz[y]["gpus"] else 0
         have_cap = sum(n * k * gain[b] for b, n in cohorts)
         buy = _roundup((need_cap - have_cap) / (k * gain[y])) if need_cap > have_cap + 1e-9 else 0
+        if need_cap and sum(n for _, n in cohorts) + buy < min_srv:
+            buy = min_srv - sum(n for _, n in cohorts)       # at least min_srv servers whenever servers are needed
         if buy:
             cohorts.append((y, buy))
         # Retire out-of-warranty servers, oldest first, as soon as the rest covers the need: an operator does not keep
         # paying double maintenance, licences, power and space for servers newer ones have made redundant (v0.9.13).
         retired = 0
         for b_, n_ in sorted(cohorts):
-            if y - b_ >= R and need_cap and sum(n * k * gain[bb] for bb, n in cohorts if (bb, n) != (b_, n_)) >= need_cap - 1e-9:
+            if (y - b_ >= R and need_cap and sum(n * k * gain[bb] for bb, n in cohorts if (bb, n) != (b_, n_)) >= need_cap - 1e-9
+                    and sum(n for _, n in cohorts) - n_ >= min_srv):
                 cohorts.remove((b_, n_))
                 retired += n_
                 sold[y] += n_ * k * capex_gpu * price[b_] * resale
@@ -313,7 +349,12 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
             # The unit kept running all year is reserved (cheaper than on demand for 24/7 use); hours above it are
             # on demand. Never more than reserving the peak all year.
             floor_h = floor_gpus * 8760 if s["gpus_rented"] else 0.0
-            hrs = min(s["gpus_rented"] * 8760, max(floor_h, work_h / od_util)) if s["gpus_rented"] else 0.0
+            # Billed hours follow a daily profile (v0.10.1): in the busy window the fleet carries the window's share
+            # of the day's work; outside it, the rest; on inactive days, only the GPUs kept running. In each period
+            # the fleet is never below the GPUs kept running, and never above the peak fleet. Before, billed hours
+            # were the larger of the GPUs kept running and the work: the reserved GPUs were assumed to absorb the
+            # peaks for free.
+            hrs = _billed_hours(work_h, od_util, floor_gpus, s["gpus_rented"], prof) if s["gpus_rented"] else 0.0
             capped = s["gpus_rented"] * 8760 * rate <= floor_h * rate + (hrs - floor_h) * rate_od
             rent = min(s["gpus_rented"] * 8760 * rate, floor_h * rate + (hrs - floor_h) * rate_od)
             idle_rent = 0.0
@@ -529,8 +570,38 @@ def compare(p, catalogue, d, api_prices=None, meta=None) -> dict:
 
     apps = {i: run_set({i}) for i in ids}
     total = run_set(set(ids)) if ids else None
+    if total:
+        total["sensitivity"] = _sensitivity(p, catalogue, d, api_prices, meta, total)
     return dict(apps=apps, total=total,
                 sum_standalone={o: sum(a["base"]["pv"][o] for a in apps.values()) for o in OPTIONS})
+
+
+def _sensitivity(p, catalogue, d, api_prices, meta, total):
+    """What moves the ranking (v0.10.1): API price reference, compute gain, and reserving rented GPUs.
+
+    Hardware stays as chosen for the base case, so each line changes one thing."""
+    b = total["base"]
+    hw = {h["id"]: h for h in catalogue["hardware"]}
+    own_hw, rent_hw = hw[b["hardware"]], hw[b["rental_hardware"]]
+    f0 = p.finance or {}
+
+    def run(**fin):
+        q = dataclasses.replace(p, finance={**f0, **fin})
+        e = evaluate(q, d, own_hw, api_prices, meta, "base")
+        return e if rent_hw is own_hw else _with_rental(e, evaluate(q, d, rent_hw, api_prices, meta, "base"))
+
+    pick = lambda k: f0[k] if f0.get(k) is not None else d[k]["value"]
+    out = dict(api_reference={}, compute_gain={}, reserved=None)
+    for ref in ("hyperscaler", "open_market", "frontier"):
+        out["api_reference"][ref] = (b["pv"]["API"] if ref == pick("api_reference")
+                                     else run(api_reference=ref)["pv"]["API"])
+    for g in sorted({0.0, 0.10, pick("compute_gain_per_year")}):
+        out["compute_gain"][g] = (b["pv"] if g == pick("compute_gain_per_year")
+                                  else run(compute_gain_per_year=g)["pv"])
+    if pick("gpu_rental_mode") == "on_demand":
+        out["reserved"] = run(gpu_rental_mode="reserved")["pv"]["GPU-as-a-service"]
+    out["defaults"] = dict(api_reference=pick("api_reference"), compute_gain=pick("compute_gain_per_year"))
+    return out
 
 
 def with_no_placement(p):

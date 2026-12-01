@@ -5,6 +5,19 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.10.1] - 2026-12-01
+### Fixed
+- Pooling: the factor counted applications, so small applications lowered the portfolio peak (DRC year 1 to 2) and the portfolio could be smaller than its largest application (copilot alone 48 rented GPUs, portfolio 40). Now weighted by size (effective number of applications), never below the largest application.
+- On-demand GPU rental billed the larger of the GPUs kept running and the work, as if the reserved GPUs absorbed the peaks. Now billed by a daily profile (busy window, rest of the day, inactive days).
+- Small-model (8B) throughput was derated twice (ratio of a measured figure, then derated): 1.8-2.4x the 70B model, now 3-4x.
+### Added
+- Owned options keep at least 2 servers (min_servers_owned, assumption Medium); N+1 adds a spare on top.
+- Costs, "What moves the ranking": API cost by price reference, all options at 0%, 10% and the default compute gain, and the cost of reserving the rented peak fleet.
+- Example portfolio: the reason for each growth rate, shown under each application.
+### Changed
+- Sizing table: GPU rental per application is labelled "application alone"; the note explains why the portfolio can rent a different GPU type.
+- DRC example portfolio, 10-year present value: API $4.43M (cheapest, unchanged), GPU rental $4.22M to $5.66M, own + colocation $5.32M to $5.78M.
+
 ## [0.10.0] - 2026-12-01
 ### Added
 - Tab "3 · Sizing": model and GPUs per application by option (API model name, rented GPUs, owned servers); every GPU profile with the reason it was or was not chosen and its 10-year cost for owning and for renting; requests, tokens and peak load per application (moved from the "for specialists" panel); pooled need, GPUs, servers, rented GPUs and GPU-hours year by year. A one-line answer at the top points to the costs.

@@ -706,7 +706,22 @@ The v0.9.18 rental figure billed 31,810 GPU-hours in year 1 for work needing 19 
 
 At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10 years (v0.9.19: $3.93M on a whole 8-GPU server), against $0.15M for the API and $2.10M to own. A portfolio that includes a ~670B model needs a full 8-GPU H200 copy at a hyperscaler, rented all year: with the agents on the large model (the default until v0.9.22), the Laos example portfolio cost $3.93M in hyperscaler rental over 10 years, the most expensive option. With the agents on the medium reasoning model (v0.9.23), it is $1.12M on 2 H100s.
 
+| v0.10.1 defaults (pooling by weight, 2 servers minimum, on-demand billing by daily profile) | $3.04M | $5.48M | $5.54M |
+| v0.10.1, neocloud on demand | $3.04M | $1.27M | $5.54M |
+| v0.10.1, open-source software + 30% of idle hours shared | $3.04M | $5.15M | $4.18M |
+
 Shared idle hours apply to owned and reserved GPUs only.
+
+**Review of the DRC example portfolio (v0.10.1).** An external review of the default portfolio for the Democratic Republic of the Congo found five defects and two assumptions that needed exposing. Changes:
+
+- *Pooling by weight.* The pooling factor depended on the number of applications, so adding small applications lowered the peak of the whole portfolio (from year 1 to year 2 in the DRC example, when three small applications start) and could make the portfolio smaller than its largest application (the copilot alone needed 48 rented GPUs, the portfolio 40). The factor now uses an effective number of applications, n_eff = (sum of peaks)² / sum of squared peaks, in GPUs, and is never below the largest peak's share. A dominant copilot with small applications pools at 0.91 to 1.00 instead of 0.76, consistent with applications that all peak in office hours.
+- *At least 2 owned servers.* The refresh could leave the whole portfolio on one 8-GPU server. One server is a single point of failure, and a failed GPU server can take days or weeks to repair; the owned options now keep at least 2 servers (assumption, Medium), with N+1 in Setup on top. Power outages are a facility question (UPS and generators in the colocation or own data centre) and are already in the facility costs; a second server does not address them. GPU rental keeps one unit kept running: a cloud provider replaces a failed instance in minutes.
+- *On-demand billing by daily profile.* Billed hours were the larger of the GPUs kept running and the hours of work: the reserved GPUs were assumed to absorb the peaks for free, so from year 3 the DRC bill was exactly 8 GPUs × 8,760 hours while the peak needed 16 to 32. Billed hours now follow a daily profile: in the busy window (the work-weighted peak window and peak share of the applications) the fleet carries that share of the day's work at the on-demand utilisation; outside it, the rest; on inactive days, the GPUs kept running. In each period the fleet is at least the GPUs kept running and at most the peak fleet.
+- *Small-model throughput.* The small (8B) figures were derived as 3-4 times the measured 70B figure and then derated, which counted the production discount twice and left the 8B model at 1.8-2.4 times the 70B model. Figures derived as a ratio of a measured figure are no longer derated again.
+- *Growth assumptions shown.* The example portfolio's growth rates now carry their reason (headcount growth, adoption ramp, trade growth, or no growth where volume follows a stable flow), shown under each application.
+- *What moves the ranking.* The Costs tab shows the API cost under each price reference, the four options at 0%, 10% and the default compute gain, and the cost of reserving the rented peak fleet if on-demand capacity is not available. In the DRC example: API $4.43M at hyperscaler prices, $2.44M at open-market prices, $7.76M at frontier prices; at 0% compute gain GPU rental rises from $5.66M to $9.28M and own + colocation from $5.78M to $6.61M; reserving the rented peak costs $12.98M. The ranking (API first) holds across compute gains; it changes only with frontier prices.
+
+The review also suggested that the medium reasoning throughput (36,090 tokens/s per B200) was a low-interactivity point. It is measured at 90 tokens/s per user, close to the 76 used for the 70B model [S132]; the model activates about 5 billion parameters per token, which explains most of the gap.
 
 Independent studies that find owning cheaper compare it with frontier APIs or hyperscaler on-demand prices; against the cheapest open-model APIs, owning rarely wins [S116]. The tool shows both, by its choice of reference.
 
@@ -842,7 +857,7 @@ Utilisation of that single GPU is 0%: one copilot for 1,000 staff does not justi
 | global_egdi_average | 0.638 | S17 | UN E-Government Survey 2024 world average |
 | facility_mode | country | method | country: PUE and facility cost by country, region and cooling (facility.yaml); flat: v0.1 single values |
 | pue | 1.6 | S22 | Used only in flat mode (v0.1 parity) |
-| diversity_mode | scaled | method | scaled: D depends on the number of applications in the tier; fixed: v0.1 constant |
+| diversity_mode | weighted | method | weighted (v0.10.1): D = D_min + (1 - D_min) / sqrt(n_eff), n_eff = (sum of peaks)^2 / sum of squared peaks in GPUs, and never below the largest peak / sum of peaks, so one dominant application pools like one and adding a small application never lowers the need. scaled: n = number of applications (v0.2 to v0.10.0). fixed: v0.1 constant |
 | diversity_factor | 0.7 | method | Used only in fixed mode (v0.1 parity) |
 | diversity_factor_min | 0.6 | assumption | Floor of D for many applications. D(n) = D_min + (1 - D_min) / sqrt(n); D = 1 for a single application |
 | production_derating | 0.6 | S11, S06 | Applied only to derived or placeholder throughput figures and non-LLM GPU-seconds, not to measured benchmark figures |
@@ -887,6 +902,7 @@ Utilisation of that single GPU is 0%: one copilot for 1,000 staff does not justi
 | maintenance_after_warranty_multiplier | 2.0 | assumption (confidence Low) | Maintenance share of capex for servers past the refresh period (out of warranty): 2x the 5% per year |
 | idle_sharing_share | 0.0 | option | Share of idle GPU-hours of owned or reserved GPUs opened to universities and research at night and weekends. 0 = off |
 | idle_sharing_price_share | 0.5 | assumption (confidence Low) | Value of a shared GPU-hour as a share of the neocloud rental price: what universities would pay at an academic rate, or the cost they avoid |
+| min_servers_owned | 2 | assumption (confidence Medium) | Owned options never run on fewer servers than this, whatever the load (v0.10.1): one server is a single point of failure, and a failed GPU server can take days or weeks to repair or replace. With 2, one server can fail or be serviced while the other keeps the most important services running. N+1 in Setup adds a spare on top. Power outages are a facility question (UPS and generators in the colocation or own data centre), not a server count |
 | server_end_policy | auto | S114, S117, analyst | What happens to owned servers after the 5-year refresh period. keep: kept in service until server_life_years, out of warranty. sell: replaced at the refresh period and sold at auction for resale_share of their price. auto (default): the cheaper of the two for the portfolio, shown in the results |
 | resale_share | 0.05 | S117, assumption (confidence Low) | Auction price of a 5-year-old GPU server, as a share of its purchase price. AM Compute's conservative residual band for an HGX H100 server is 5-14% in 2028 and 2-6% in 2029, about 5 years after its launch (S117); a quick public auction sells at the low end |
 
@@ -1016,7 +1032,7 @@ Evidence per profile:
 - *R*: gpt-oss-120b: 4,618 / 6,798 tok/s per GPU at 143 / 90 tok/s per user, measured (S132); 9,588 at 50 tok/s per user derived from H100 x 6,798 / 6,362.
 - *L*: DeepSeek R1: 625 / 819 / 1,591 tok/s per GPU at 128 / 89 / 50 tok/s per user, from the same InferenceX comparison as the B200 profile, so the two are measured at identical points (S44).
 - *M*: Llama 3.3 70B: 1,152 / 1,930 / 2,978 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).
-- *S*: Derived: about 4x the 70B figure for an 8B model. Low confidence: derated and to calibrate with AIConfigurator.
+- *S*: Derived: about 4x the measured 70B figure for an 8B model, not derated again (v0.10.1: derating a ratio of a measured figure counted the production discount twice and gave only 1.8-2.4x the 70B model). Low confidence: to calibrate with AIConfigurator.
 - *power*: 1.4 kW per GPU all-in, implied by InferenceX tokens per MW for H200 (S44). The DGX H200 server alone is 10.2 kW per 8 GPUs = 1.275 kW (S10); the difference is the share of networking, storage and management.
 - *price*: GPU rental $2.60/hour, market rental (S11). NVIDIA's $1.41 (S02) and SemiAnalysis's $1.22 (S44) are ownership costs per chip-hour, not rental prices; they are used only as ratios between profiles. Capex $40,000 per GPU, confirmed: Supermicro lists the HGX H200 8-GPU SYS-821GE-TNHR from $319,421.64, about $39,900 per GPU (S89); Epoch chip prices (H200 ~$30k) x a server factor of ~1.35 give the same (S88).
 
@@ -1025,7 +1041,7 @@ Evidence per profile:
 - *R*: gpt-oss-120b: 24,876 / 36,090 / 44,489 tok/s per GPU at 143 / 90 / 50 tok/s per user, measured, vLLM, FP4 (S132).
 - *L*: DeepSeek R1: 1,051 / 1,461 / 4,852 tok/s per GPU at 128 / 89 / 50 tok/s per user (S44). Same comparison as P1: B200 gains more than H200 at relaxed speeds (3.0x H200 at 50 tok/s per user, 1.8x at 89) because larger batches fit in its memory.
 - *M*: Llama 3.3 70B: 2,352 / 3,981 / 5,994 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).
-- *S*: Derived: about 3x the 70B figure. Low confidence: derated.
+- *S*: Derived: about 3x the measured 70B figure, not derated again (v0.10.1). Low confidence.
 - *power*: 2.0 kW per GPU all-in: the DGX B200 system draws ~14.3 kW max for 8 GPUs = 1.79 kW per GPU for the server alone (S60), plus the share of networking and storage. Consistent with ~2x the 1,000 W TDP per B200 GPU (S94), the same ratio as H200 (1.4 kW for 700 W).
 - *price*: Rental scaled from H200 by the SemiAnalysis ownership cost ratio, $1.73 vs $1.22 per chip-hour (S44). Capex $50,000 per GPU, confirmed: new HGX B200 8-GPU nodes sell for $360K-$470K, midpoint $415,000 or about $51,900 per GPU (S90); street prices $300K-$500K+, Aivres from about $340K (S91); Epoch B200 chip price $25-32k (S88).
 
