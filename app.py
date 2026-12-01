@@ -15,7 +15,7 @@ from shiny import App, reactive, render, ui
 
 from engine import TIERS, load_api_prices, load_catalogue, load_countries, load_defaults, run
 from engine.model import cost_params
-from engine.options import OPTIONS, colo_price, compare, with_no_placement
+from engine.options import OPTIONS, colo_price, compare, upfront_usd, with_no_placement
 from engine.archetypes import (processing_for, processing_key, EXAMPLE_PORTFOLIO, POPULATION_BASIS, example_portfolio, basis_label, build_profile, is_llm,
                                load_archetypes, low_usage_note, normalize_app, parse_custom_types, rate_for,
                                reference_sizes, volume_warning, CUSTOM_TEMPLATE)
@@ -505,7 +505,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, sizing_panel, bom_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.10.1 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.11.1 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -841,8 +841,15 @@ def server(input, output, session):
             return None
         r = opt()["total"]
         pv, best = r["base"]["pv"], r["cheapest"]
+        sv = r.get("sensitivity") or {}
+        be, dec = sv.get("break_even_api_decline"), (sv.get("defaults") or {}).get("api_decline")
+        note = ""
+        if be is not None and dec is not None and pv["API"] > 0 and not r.get("spare_capacity"):
+            note = (f" The API is the cheapest only if its prices fall more than {be:.0%} a year (set: {dec:.0%})."
+                    if best == "API" else
+                    f" The API becomes the cheapest if its prices fall more than {be:.0%} a year (set: {dec:.0%}).")
         return ui.div(ui.tags.b(f"Cheapest over 10 years: {OPT_SHORT[best]}, {usd(pv[best])}. "),
-                      "Full comparison in step 5 · Costs.", class_="hint",
+                      (note.strip() + " " if note else "") + "Full comparison in step 5 · Costs.", class_="hint",
                       style="background:#f1f5f9;border-radius:6px;padding:8px 12px;margin:8px 0")
 
     @render.ui
@@ -930,7 +937,26 @@ def server(input, output, session):
                 f'{usd(pv["GPU-as-a-service"])} on demand assumes GPUs are there when the peak needs them. Large on-demand '
                 f'GPU capacity is often not available at short notice; reserving the peak fleet all year costs '
                 f'{usd(sv["reserved"])}.'))
+        grid = []
+        for ad, row in (sv.get("api_decline_grid") or {}).items():
+            for g, p_ in row.items():
+                best = min(p_, key=p_.get)
+                used = ad == sv["defaults"]["api_decline"] and g == sv["defaults"]["compute_gain"]
+                grid.append(ui.tags.tr(ui.tags.td(f"{ad:.0%}"), ui.tags.td(f"{g:.0%}" + (" (used)" if used else "")),
+                                       *[ui.tags.td(usd(p_[o]), style="font-weight:700" if o == best else "") for o in OPTIONS]))
+        be = sv.get("break_even_api_decline")
+        if be is not None:
+            items.append(ui.tags.li(ui.tags.b("API price decline: "),
+                f'the API is the cheapest option only if its prices fall more than {be:.1%} a year (set in Setup: '
+                f'{sv["defaults"]["api_decline"]:.0%}), with the other settings as they are.'))
+        else:
+            items.append(ui.tags.li(ui.tags.b("API price decline: "), "the API is not the cheapest option at any decline up to 90% a year."))
         return ui.div(ui.tags.ul(*items),
+                      ui.p(ui.tags.b("API price decline and compute gain "),
+                           "(both set in Setup; they are different assumptions and are not merged):", style="margin:6px 0 2px"),
+                      ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("API decline a year"), ui.tags.th("Compute gain a year"),
+                                                             *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
+                                    ui.tags.tbody(*grid), class_="table table-sm"),
                       ui.p(ui.tags.b("Compute gain "), "(work per GPU of hardware bought or rented later; Setup):",
                            style="margin:6px 0 2px"),
                       ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("Gain"), *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
@@ -1157,9 +1183,7 @@ def server(input, output, session):
         b = r["base"]
         rows = []
         for o in OPTIONS:
-            parts = b["pv_parts"].get(o, {})
-            up = (parts.get("facility_build", 0) + b["fleet"][b["first_year"]]["buy"] * b["capex_gpu"]
-                  * D_GPS.get(b["hardware"], 8)) if o.startswith("Owned") and b["first_year"] else 0
+            up = upfront_usd(b, o)
             rows.append(ui.tags.tr(
                 ui.tags.td(ui.tags.b(OPT_SHORT[o]) if o == r["cheapest"] else OPT_SHORT[o]),
                 ui.tags.td(usd(b["pv"][o]), style="font-weight:600" if o == r["cheapest"] else ""),

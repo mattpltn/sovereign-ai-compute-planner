@@ -70,12 +70,13 @@ apps:
     type: speech_to_text
     driver: population
     share: 0.0000143
-    rule: "1 hour of hearings recorded per day per 70,000 people"
+    rule: "1 hour of hearings recorded per sitting day per 70,000 people, 250 sitting days a year"
+    active_days_per_year: 250
     processing: batch
     data_class: 3
     start_year: 1
     growth: 0.0
-    growth_note: "No growth: court hearing hours are stable (assumption, Low)."
+    growth_note: "No growth: court hearing hours are stable (assumption, Low). Courts sit about 250 days a year (assumption, Low)."
   - name: ID enrolment deduplication
     type: biometric_dedup
     driver: population

@@ -236,8 +236,10 @@ def test_discounting_and_growth():
 
 def test_staff_scales_with_gpus():
     assert staff_fte(0, D) == 0
-    assert staff_fte(1, D) == pytest.approx(2.01)
-    assert staff_fte(300, D) == pytest.approx(5)
+    m, per = D["fte_min"]["value"], D["gpus_per_fte"]["value"]
+    assert m == 4                                          # raised from 2 in v0.11.1 (review of v0.10.1)
+    assert staff_fte(1, D) == pytest.approx(m + 1 / per)
+    assert staff_fte(300, D) == pytest.approx(m + 300 / per)
 
 
 def test_below_gpu_threshold():
@@ -1060,3 +1062,96 @@ def test_review_fixes_v0101():
     prof = dict(share=0.8, window=8.0, days=250.0)
     h = _billed_hours(20000, 0.45, 8, 32, prof)
     assert h >= max(8 * 8760, 20000 / 0.45) and h <= 32 * 8760
+
+
+def test_n_plus_one_covers_the_loss_of_the_largest_server_without_overbuilding_v0111():
+    """N+1 (v0.11.1): the fleet still meets the need after losing its largest server, and does not add a whole extra
+    server of the newest generation on top of one that already covers it (v0.10.1 built 146.6 GPU-equivalents for a
+    need of 29.3 in year 10 of the DRC example)."""
+    apps = [dict(COP, uid="cop", volume=400000), dict(uid="tut", name="Tutor", type="tutor", volume=300000, data_class=2)]
+    meta = {"cop": {"start_year": 1, "growth": 0.05}, "tut": {"start_year": 3, "growth": 0.3}}
+    on = _eval(apps, meta, "P3", redundancy=True)
+    off = _eval(apps, meta, "P3")
+    for y, f in on["fleet"].items():
+        need = on["sizing"][y]["gpus"]
+        if need:
+            assert f["capacity"] - f["largest_server"] >= need - 1e-6
+        assert f["servers"] <= off["fleet"][y]["servers"] + 1
+    assert max(f["servers"] for f in on["fleet"].values()) >= 2
+    assert on["pv"]["Owned + colocation"] > off["pv"]["Owned + colocation"]
+
+
+def test_on_demand_fleet_rounds_up_to_whole_rentable_units_v0111():
+    """A need of 8.2 GPUs in the busy window bills 16 when rental comes in 8-GPU units; single GPUs bill 9."""
+    from engine.options import _billed_hours
+    prof = dict(share=0.8, window=8.0, days=250.0)
+    work_h = 41 * 250                                   # 41 GPU-hours of work per active day, 80% in the busy window
+    whole = _billed_hours(work_h, 0.5, 8, 16, prof, 8)
+    single = _billed_hours(work_h, 0.5, 8, 16, prof, 1)
+    assert abs(whole - (250 * (8 * 16 + 16 * 8) + 115 * 24 * 8)) < 1
+    assert abs(single - (250 * (8 * 9 + 16 * 8) + 115 * 24 * 8)) < 1      # whole GPUs: 8.2 rounds to 9
+    assert whole > single
+
+
+def test_upfront_includes_network_allowance_v0111():
+    """Upfront, first year of use = servers + the 15% network, storage and security allowance (+ build for own DC)."""
+    from engine.options import upfront_usd
+    e = _eval([dict(COP, uid="cop", volume=400000)], {"cop": {"start_year": 1, "growth": 0}}, "P3")
+    f1 = e["first_year"]
+    buy = e["fleet"][f1]["buy"] * e["gpus_per_server"] * e["capex_gpu"]
+    infra = D["owned_infra_share"]["value"]
+    assert abs(upfront_usd(e, "Owned + colocation") - buy * (1 + infra)) < 1
+    assert abs(upfront_usd(e, "Owned + own data centre") - (buy * (1 + infra) + e["facility_capex"])) < 1
+    assert upfront_usd(e, "API") == 0 and upfront_usd(e, "GPU-as-a-service") == 0
+
+
+def test_api_decline_grid_and_break_even_v0111():
+    """The sensitivity carries an API decline x compute gain grid and the decline above which the API is cheapest."""
+    r = _opts([dict(COP, uid="cop", volume=1000000)], {"cop": {"start_year": 1, "growth": 0}})["total"]
+    sv = r["sensitivity"]
+    assert set(sv["api_decline_grid"]) >= {0.0, 0.10, sv["defaults"]["api_decline"]}
+    assert set(next(iter(sv["api_decline_grid"].values()))) >= {0.0, 0.10, sv["defaults"]["compute_gain"]}
+    be = sv["break_even_api_decline"]
+    # No decline: the API is dearer; the grid's API figure falls as the decline rises and does not depend on the gain
+    pv0 = sv["api_decline_grid"][0.0][0.0]
+    assert pv0["API"] >= sv["api_decline_grid"][0.10][0.0]["API"]
+    assert pv0["API"] == sv["api_decline_grid"][0.0][0.10]["API"]
+    if be not in (None, 0.0):
+        # The break-even is the point where the API meets the cheapest other option, at the default compute gain
+        from engine.options import evaluate
+        others = min(v for o, v in r["base"]["pv"].items() if o != "API")
+        hw = next(h for h in CAT["hardware"] if h["id"] == r["base"]["hardware"])
+        c = dict(COUNTRIES_["GHA"], iso3="GHA")
+        p = with_no_placement(build_profile(c, "Base", [dict(COP, uid="cop", volume=1000000)], ARCH, dict(D["class_to_tier"])))
+        p.finance = {"api_price_decline": be}
+        api = evaluate(p, D, hw, D["api_prices_fallback"], {"cop": {"start_year": 1, "growth": 0}}, "base")["pv"]["API"]
+        assert abs(api - others) / others < 0.01
+
+
+def test_nontoken_workloads_use_active_days_v0111():
+    """Other-AI workloads annualise with their active days (default 365), not a fixed 365: courts sit about 250 days."""
+    stt = dict(uid="stt", name="Court", type="speech_to_text", volume=1600, data_class=3, processing="batch")
+    meta = {"stt": {"start_year": 1, "growth": 0}}
+
+    def api_units(app):
+        e = _eval([app], meta, "P3")
+        ln = [x for x in e["bom"]["API"][1] if x["part"] == "per-unit APIs"]
+        return ln[0]["qty"], e["pv"]["API"]
+
+    q365, pv365 = api_units(stt)
+    q250, pv250 = api_units(dict(stt, active_days_per_year=250))
+    assert q365 == 1600 * 365 and q250 == 1600 * 250
+    assert abs(pv250 / pv365 - 250 / 365) < 1e-6
+    # The example portfolio sizes court transcription per sitting day and says so
+    from engine.archetypes import example_portfolio
+    apps, _ = example_portfolio(dict(COUNTRIES_["COD"], iso3="COD"))
+    court = next(a for a in apps if a["type"] == "speech_to_text")
+    assert court["active_days_per_year"] == 250
+
+
+def test_rented_gpus_come_in_whole_model_copies_v0111():
+    """A 70B model needs 2 H100 per copy (min_gpus_per_replica), so a rented H100 fleet for it is always even
+    (v0.10.1 rented 5 and 3 for this portfolio)."""
+    e = _eval([dict(COP, uid="cop", volume=50000)], {"cop": {"start_year": 1, "growth": 0.1}}, "P0")
+    rented = [s["gpus_rented"] for s in e["sizing"].values() if s["gpus_rented"]]
+    assert rented and all(n % 2 == 0 for n in rented), rented

@@ -143,6 +143,7 @@ def nontoken_rows(p: Profile, d: dict) -> list[dict]:
                     / (w["peak_window_h"] * 3600) * w["burst"] / der)
         out.append(dict(id=w["id"], name=w["name"], mode=w["mode"], gpu_hours_day=gpu_h,
                         units_per_day=w["units_per_day"] if inc else 0.0,
+                        active_days=float(w.get("active_days_per_year") or 365),
                         peak_gpus=peak, tier=p.class_to_tier[int(w["data_class"])]))
     return out
 
