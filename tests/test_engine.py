@@ -648,8 +648,10 @@ def test_compute_gain_lowers_rental_and_owned_costs():
         assert b["pv"][o] <= a["pv"][o] + 1e-6
     assert b["fleet"][1] == a["fleet"][1]                          # year 1 is unchanged
     assert b["fleet"][6]["buy"] <= a["fleet"][6]["buy"]            # the refresh needs no more servers
-    for y in b["sizing"]:
-        assert b["sizing"][y]["gpus_rented"] == _m.ceil(b["sizing"][y]["gpus"] / 1.25 ** (y - 1) - 1e-9)
+    e = _eval(big, flat, b["rental_hardware"], finance=dict(_gain(0.25), **nc))     # sizing on the rental hardware
+    for y in e["sizing"]:
+        assert e["sizing"][y]["gpus_rented"] == max(e["rental_floor_gpus"],
+                                                     _m.ceil(e["sizing"][y]["gpus"] / 1.25 ** (y - 1) - 1e-9))
 
 
 def test_compute_gain_default_is_sourced():
@@ -732,7 +734,10 @@ def test_owned_infrastructure_share_and_redundancy():
     y1 = a["yearly_parts"]["Owned + colocation"][1]
     assert y1["network_storage_security"] == pytest.approx(0.15 * y1["gpu_servers"])
     b = _opts(APPS3[:1], meta, redundancy=True)["total"]["base"]
-    assert b["fleet"][1]["servers"] == a["fleet"][1]["servers"] + 1
+    k = b["gpus_per_server"]
+    need = _m.ceil(b["sizing"][1]["gpus"] / k)                    # servers the load needs
+    assert a["fleet"][1]["servers"] == max(need, D["min_servers_owned"]["value"])        # never fewer than 2 (v0.10.1)
+    assert b["fleet"][1]["servers"] == max(need + 1, D["min_servers_owned"]["value"])    # N+1: one spare on top
 
 
 def test_example_portfolio_sized_from_country():
@@ -918,10 +923,11 @@ def test_resale_at_auction_and_auto_policy():
 
 
 def test_out_of_warranty_servers_retired_when_redundant():
-    big = [dict(COP, uid="cop", volume=400000)]
+    big = [dict(COP, uid="cop", volume=1200000)]                        # enough servers to retire some above the minimum
     r = _opts(big, {"cop": {"start_year": 1, "growth": 0.08}},
               finance={"server_end_policy": "keep", "server_life_years": 10})["total"]["base"]
     for y, f in r["fleet"].items():
+        assert f["servers"] >= D["min_servers_owned"]["value"]
         assert f["capacity"] >= r["sizing"][y]["gpus"] - 1e-9            # need always covered
         if f["retired"]:                                                  # only old servers, and only when redundant
             assert f["buy"] or f["capacity"] >= r["sizing"][y]["gpus"]
@@ -1032,3 +1038,25 @@ def test_bill_of_materials_reconciles_v0100():
                     for part, pv_ in (b["yearly_parts"].get(opt, {}).get(y) or {}).items():
                         got = sum(l["cost"] for l in lines if l["part"] == part)
                         assert got == pytest.approx(pv_, rel=1e-9, abs=1e-6), (iso, key, opt, y, part)
+
+
+def test_review_fixes_v0101():
+    """Pooling by weight, never below the largest application; at least 2 owned servers; on-demand billing by profile."""
+    from engine.model import size_tier, diversity
+    one = diversity(1.0, D)
+    assert one == 1.0
+    # A dominant application with small ones pools like little more than one, and adding one never lowers the need
+    meta = {"cop": {"start_year": 1, "growth": 0}, "x": {"start_year": 1, "growth": 0}}
+    a = _opts([dict(COP, uid="cop", volume=400000)], meta)["total"]["base"]
+    b = _opts([dict(COP, uid="cop", volume=400000), dict(COP, uid="x", volume=20000)], meta)["total"]["base"]
+    assert b["sizing"][1]["gpus"] >= a["sizing"][1]["gpus"]
+    assert b["sizing"][1]["diversity"] > 0.9
+    # Owned: never fewer than 2 servers
+    small = _opts([dict(COP, uid="cop", volume=20000)], {"cop": {"start_year": 1, "growth": 0}})["total"]["base"]
+    assert all(f["servers"] >= 2 for f in small["fleet"].values() if f["servers"])
+    # On demand: billed hours cover the work, at least the GPUs kept running, at most the peak all year; and more
+    # than the old rule (larger of the kept-running GPUs and the work) when the peak is above the kept-running GPUs
+    from engine.options import _billed_hours
+    prof = dict(share=0.8, window=8.0, days=250.0)
+    h = _billed_hours(20000, 0.45, 8, 32, prof)
+    assert h >= max(8 * 8760, 20000 / 0.45) and h <= 32 * 8760

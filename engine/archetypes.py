@@ -332,6 +332,8 @@ def example_portfolio(country: dict) -> tuple[list, list]:
             continue
         vol = max(1.0, _sig2(base * r["share"]))
         a = {k: r[k] for k in ("name", "type", "data_class", "start_year", "growth")}
+        if r.get("growth_note"):
+            a["growth_note"] = r["growth_note"]
         if r.get("processing"):
             a["processing"] = r["processing"]
         a["volume"] = int(vol) if vol >= 1 else vol

@@ -158,7 +158,7 @@ def diversity(n: int, d: dict) -> float:
         return d["diversity_factor"]["value"]
     if n <= 1:
         return 1.0
-    dmin = d["diversity_factor_min"]["value"]
+    dmin = d["diversity_factor_min"]["value"]                 # n may be fractional: effective number (v0.10.1)
     return dmin + (1 - dmin) / math.sqrt(n)
 
 
@@ -207,12 +207,28 @@ def size_tier(tier: str, dem: list, nt: list, hw: dict, d: dict, speed: str = "b
     rows = [r for r in dem if r["tier"] == tier and r["sessions"] > 0]
     ntr = [w for w in nt if w["tier"] == tier and w["gpu_hours_day"] > 0]
     n_apps = len({r["id"] for r in rows} | {w["id"] for w in ntr if w["mode"] == "Interactive"})
-    D = diversity(n_apps, d)
-    # Effective throughput: measured figures are used as is; derived or placeholder figures are derated.
+    # Effective throughput: measured figures are used as is; derived or placeholder figures are derated, except
+    # figures derived as a ratio of a measured one (derate_exempt), which would otherwise be derated twice (v0.10.1).
     eff = {}
     for c in CLASSES:
         tps, measured = throughput(hw, c, speed)
-        eff[c] = (tps if measured else tps * der) * tps_mult
+        eff[c] = (tps if measured or c in hw.get("derate_exempt", []) else tps * der) * tps_mult
+    D = diversity(n_apps, d)
+    if d.get("diversity_mode", {}).get("value", "scaled") == "weighted":
+        # Pooling counts applications by their weight (v0.10.1): one large application and several small ones pool
+        # like little more than one. n_eff = (sum of peaks)^2 / sum of squared peaks, in GPUs. The pooled peak is never
+        # below the largest single peak, so adding an application can never lower the need.
+        w_ = {}
+        for r in rows:
+            w_[r["id"]] = w_.get(r["id"], 0.0) + r["peak_eq_tps"] / eff[r["model_class"]]
+        for w in ntr:
+            if w["mode"] == "Interactive":
+                w_[w["id"]] = w_.get(w["id"], 0.0) + w["peak_gpus"]
+        tot, sq = sum(w_.values()), sum(v * v for v in w_.values())
+        n_eff = tot * tot / sq if sq else 1.0
+        D = diversity(n_eff, d) if n_eff > 1 else 1.0
+        if tot:
+            D = max(D, max(w_.values()) / tot)
     peak = {c: sum(r["peak_eq_tps"] for r in rows if r["model_class"] == c) * D for c in CLASSES}
     avg = {c: sum(r["avg_eq_tps"] for r in rows if r["model_class"] == c) for c in CLASSES}
     llm_need = sum(peak[c] / eff[c] for c in CLASSES)

@@ -386,8 +386,11 @@ sizing_panel = ui.nav_panel(
     ui.card(ui.card_header("Model and GPUs per application, by option"), ui.output_ui("sz_grid"),
             ui.p("Model sizes are set per application type (Evidence tab) and can be changed per application in step 2. "
                  "API: the model priced by the API reference in Setup. GPU rental and owned servers run an open model of "
-                 "the same size on the hardware chosen below. Owned servers are shared by all applications. GPUs rented: "
-                 "the peak fleet in the application's first year; on demand, fewer are billed most hours.", class_="hint")),
+                 "the same size on the hardware chosen below. Owned servers are shared by all applications. GPU rental per "
+                 "application: the application rented alone, on the cheapest rental GPU for it alone (small applications "
+                 "fit single H100s), peak fleet in its first year. The portfolio row rents one GPU type for the combined "
+                 "load: it can differ from the rows above, and it is never smaller than the largest application alone. "
+                 "On demand, fewer GPUs are billed most hours.", class_="hint")),
     ui.h4("2 · Hardware choice", class_="sec"),
     ui.card(ui.card_header("Every GPU profile, why it was or was not chosen (portfolio, 10-year present value)"),
             ui.output_ui("sz_hw")),
@@ -437,6 +440,7 @@ results_panel = ui.nav_panel(
                      "dollars, present value, rounded to the dollar.",
                      class_="hint")),
         col_widths=[7, 5]),
+    ui.card(ui.card_header("What moves the ranking (portfolio, 10-year present value)"), ui.output_ui("sensitivity")),
     ui.h4("2 · Cost per application", class_="sec"),
     ui.card(ui.card_header("10-year cost of each application if bought on its own, by option (present value)"),
             ui.output_ui("app_opts"),
@@ -501,7 +505,7 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, sizing_panel, bom_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.10.0 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.10.1 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -899,8 +903,40 @@ def server(input, output, session):
                                           f'({tb["rental_reference"]}, {tb["rental_mode"].replace("_", " ")})'),
                                ui.tags.td(f'up to {servers} × {own_hw}'), style="border-top:2px solid #cbd5e1"))
         return ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
-            "Application", "Model size", "API", "GPU rental", "Own (colocation or own data centre)")])),
+            "Application", "Model size", "API", "GPU rental (application alone)", "Own (colocation or own data centre)")])),
             ui.tags.tbody(*rows), class_="table table-sm")
+
+    @render.ui
+    def sensitivity():
+        if not apps.get():
+            return None
+        t = opt()["total"]
+        sv = t.get("sensitivity")
+        if not sv:
+            return None
+        pv = t["base"]["pv"]
+        REF = {"hyperscaler": "hyperscaler in region", "open_market": "open market", "frontier": "frontier models"}
+        dref = sv["defaults"]["api_reference"]
+        api = " · ".join(f'{REF[r]} {usd(v)}' + (" (used)" if r == dref else "") for r, v in sv["api_reference"].items())
+        rows = []
+        for g, p_ in sv["compute_gain"].items():
+            best = min(p_, key=p_.get)
+            rows.append(ui.tags.tr(ui.tags.td(f"{g:.0%} a year" + (" (used)" if g == sv["defaults"]["compute_gain"] else "")),
+                                   *[ui.tags.td(usd(p_[o]), style="font-weight:700" if o == best else "") for o in OPTIONS]))
+        items = [ui.tags.li(ui.tags.b("API price reference: "), api + ". The API figure above uses the reference set in "
+                            "Setup; open-market prices are the cheapest providers of the same open models.")]
+        if sv.get("reserved") is not None:
+            items.append(ui.tags.li(ui.tags.b("GPU rental capacity: "),
+                f'{usd(pv["GPU-as-a-service"])} on demand assumes GPUs are there when the peak needs them. Large on-demand '
+                f'GPU capacity is often not available at short notice; reserving the peak fleet all year costs '
+                f'{usd(sv["reserved"])}.'))
+        return ui.div(ui.tags.ul(*items),
+                      ui.p(ui.tags.b("Compute gain "), "(work per GPU of hardware bought or rented later; Setup):",
+                           style="margin:6px 0 2px"),
+                      ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("Gain"), *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
+                                    ui.tags.tbody(*rows), class_="table table-sm"),
+                      ui.p("Each line changes one assumption; the hardware stays as chosen. Compute gain lowers GPU rental "
+                           "and owning, not the API, whose prices have their own yearly decline.", class_="hint"))
 
     @render.ui
     def sz_hw():
@@ -1175,7 +1211,8 @@ def server(input, output, session):
             if not a:
                 continue
             label = ui.div(a["name"] + (f" ({b})" if (b := basis_label(a, A())) else ""), gpu_hint(a, res))
-            sub = f'year {a.get("start_year", 1)}, {a.get("growth", 0) * 100:+.0f}%/yr'
+            sub = ui.div(f'year {a.get("start_year", 1)}, {a.get("growth", 0) * 100:+.0f}%/yr',
+                         ui.div(a["growth_note"], style="font-size:0.8em") if a.get("growth_note") else None)
             if not any(res["base"]["pv"].values()):
                 rows.append(ui.tags.tr(ui.tags.td(label), ui.tags.td(sub, class_="hint"),
                                        ui.tags.td(f"Below {D['gpu_threshold']['value']:g} GPU on its own: runs on existing "
@@ -1397,7 +1434,9 @@ def server(input, output, session):
             "Peak load: share of daily traffic in the busy hours, x burst, x service headroom, x seasonal factor, set per type "
             "(Evidence tab).",
             f"Pooling: applications rarely peak together. In year {H} the {sz['n_apps']} active applications share the "
-            f"capacity with a factor of {sz['diversity']:.2f} on their summed peaks.",
+            f"capacity with a factor of {sz['diversity']:.2f} on their summed peaks. The factor counts applications by "
+            "weight: one dominant application pools like little more than one, and the portfolio is never sized below "
+            "its largest application.",
             f"Throughput per GPU on {hw} at the chosen response speed, tokens/s: {eff} (InferenceX measurements; "
             "derived figures derated).",
             f"API prices per million tokens, {b['api_reference'].replace('_', ' ')} reference (Setup): {pr}. "
