@@ -184,7 +184,7 @@ def test_liquid_vs_air_gap_matches_independent_benchmarks():
 
 def test_reliable_grid_and_large_load_allows_liquid():
     c = dict(default_profile("XEX").country, outages_per_month=0)
-    apps = [dict(uid="a", name="x", type="research_agent", volume=400000, data_class=3)]
+    apps = [dict(uid="a", name="x", type="research_agent", volume=400000, data_class=3, model_class="L")]   # large model
     r = run(build_profile(c, "Base", apps, ARCH, dict(D["class_to_tier"])), CAT, D)
     assert r["tiers"]["T3"]["hardware"] == "P2"
 
@@ -996,3 +996,39 @@ def test_large_model_needs_a_full_copy_v0921():
     r = _eval(big, FLAT, "P1", iso="IND", finance={"gpu_rental_reference": "neocloud"})
     assert r["rental_floor_gpus"] == 8 and r["sizing"][1]["gpus_rented"] >= 8
     assert r["sizing"][1]["gpu_hours_billed"] >= 8 * 8760
+
+
+def test_agents_default_to_medium_reasoning_v0923():
+    """Agents use the ~120B reasoning model by default: one GPU per copy, so no 8-GPU block for small countries."""
+    assert ARCH["process_agent"]["model_class"] == "R" and ARCH["research_agent"]["model_class"] == "R"
+    hw = {h["id"]: h for h in CAT["hardware"]}
+    assert "R" in hw["P0"]["supported_classes"] and "R" in hw["P0"]["measured"]
+    assert all(h.get("min_gpus_per_replica", {}).get("R", 1) == 1 for h in hw.values())
+    a = [dict(uid="ag", name="agent", type="process_agent", volume=3200, data_class=4)]
+    r = _opts(a, {"ag": {"start_year": 1, "growth": 0}}, iso="IND")["total"]["base"]
+    assert r["rental_floor_gpus"] <= 1 or r["rental_hardware"] == "P0"
+    assert r["sizing"][1]["gpus_rented"] <= 8
+    big = [dict(a[0], model_class="L")]                     # Large reasoning stays a choice
+    rl = _opts(big, {"ag": {"start_year": 1, "growth": 0}}, iso="IND")["total"]["base"]
+    assert rl["rental_floor_gpus"] == 8
+    assert rl["pv"]["GPU-as-a-service"] > r["pv"]["GPU-as-a-service"]
+def test_bill_of_materials_reconciles_v0100():
+    """Every cost is a bill-of-materials line, quantity x unit price: lines add up to each part and each yearly cost."""
+    from engine.archetypes import example_portfolio
+    for iso, fin in (("GTM", {}), ("IND", {"gpu_rental_mode": "reserved", "idle_sharing_share": 0.3}),
+                     ("LAO", {"server_end_policy": "sell", "software_stack": "open_source"}),
+                     ("KEN", {"gpu_rental_reference": "neocloud", "server_end_policy": "keep"})):
+        c = dict(COUNTRIES_[iso], iso3=iso)
+        lst, _ = example_portfolio(c)
+        apps = [dict(a, uid=f"a{i}") for i, a in enumerate(lst)]
+        meta = {a["uid"]: {"start_year": a.get("start_year", 1), "growth": a.get("growth", 0)} for a in apps}
+        o = _opts(apps, meta, iso=iso, finance=fin)
+        for key, res in [("total", o["total"])] + list(o["apps"].items()):
+            b = res["base"]
+            for opt, yearly in b["yearly"].items():
+                for y, v in yearly.items():
+                    lines = b["bom"][opt].get(y, [])
+                    assert sum(l["cost"] for l in lines) == pytest.approx(v, rel=1e-9, abs=1e-6), (iso, key, opt, y)
+                    for part, pv_ in (b["yearly_parts"].get(opt, {}).get(y) or {}).items():
+                        got = sum(l["cost"] for l in lines if l["part"] == part)
+                        assert got == pytest.approx(pv_, rel=1e-9, abs=1e-6), (iso, key, opt, y, part)

@@ -13,6 +13,7 @@
   software_per_gpu_year_usd: 4500
   weak_grid_ok: true
   measured:
+  - R
   - L
   - M
   tokens_per_s_per_gpu:
@@ -24,6 +25,10 @@
       low: 1152
       base: 1930
       high: 2978
+    R:
+      low: 4618
+      base: 6798
+      high: 9588
     L:
       low: 625
       base: 819
@@ -35,6 +40,7 @@
   - S88
   - S89
   evidence:
+    R: 'gpt-oss-120b: 4,618 / 6,798 tok/s per GPU at 143 / 90 tok/s per user, measured (S132); 9,588 at 50 tok/s per user derived from H100 x 6,798 / 6,362.'
     L: 'DeepSeek R1: 625 / 819 / 1,591 tok/s per GPU at 128 / 89 / 50 tok/s per user, from the same InferenceX comparison as the B200 profile, so the two are measured at identical points (S44).'
     M: 'Llama 3.3 70B: 1,152 / 1,930 / 2,978 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).'
     S: 'Derived: about 4x the 70B figure for an 8B model. Low confidence: derated and to calibrate with AIConfigurator.'
@@ -55,6 +61,7 @@
   software_per_gpu_year_usd: 4500
   weak_grid_ok: true
   measured:
+  - R
   - L
   - M
   tokens_per_s_per_gpu:
@@ -66,6 +73,10 @@
       low: 2352
       base: 3981
       high: 5994
+    R:
+      low: 24876
+      base: 36090
+      high: 44489
     L:
       low: 1051
       base: 1461
@@ -77,6 +88,7 @@
   - S91
   - S94
   evidence:
+    R: 'gpt-oss-120b: 24,876 / 36,090 / 44,489 tok/s per GPU at 143 / 90 / 50 tok/s per user, measured, vLLM, FP4 (S132).'
     L: 'DeepSeek R1: 1,051 / 1,461 / 4,852 tok/s per GPU at 128 / 89 / 50 tok/s per user (S44). Same comparison as P1: B200 gains more than H200 at relaxed speeds (3.0x H200 at 50 tok/s per user, 1.8x at 89) because larger
       batches fit in its memory.'
     M: 'Llama 3.3 70B: 2,352 / 3,981 / 5,994 tok/s per GPU at 108 / 76 / 45 tok/s per user (S44).'
@@ -108,6 +120,10 @@
       low: 2352
       base: 3981
       high: 5994
+    R:
+      low: 24876
+      base: 36090
+      high: 44489
     L:
       low: 1051
       base: 1461
@@ -118,6 +134,7 @@
   - S121
   - S122
   evidence:
+    R: 'Derived: B200 figures (as for the other model sizes of this profile).'
     L: 'Measured B200 figures (S44), no gain credited: B300 has the same 8 TB/s memory bandwidth as B200; its extra FP4 compute and memory (288 GB) help large models and long contexts, which a conservative profile does not count.'
     M: 'Measured B200 figures (S44), no gain credited (dense 70B decoding is limited by memory bandwidth, unchanged from B200).'
     S: 'As B200. Low confidence: derated.'
@@ -148,6 +165,10 @@
       low: 2890
       base: 4893
       high: 7366
+    R:
+      low: 30573
+      base: 44355
+      high: 54677
     L:
       low: 3404
       base: 5667
@@ -162,6 +183,7 @@
   - S118
   - S119
   evidence:
+    R: 'Derived: B200 x 1.229, the measured GB300 / B200 ratio on Llama 3.3 70B.'
     L: 'DeepSeek R1: 3,404 / 5,667 / 8,552 tok/s per GPU at 130 / 94 / 57 tok/s per user (S44): 5.6-7.3x H200 at the same interactivity. NVIDIA''s own comparison (6,000 vs 90, 65x) uses an operating point where H200 barely
       runs (S02).'
     M: 'B200 70B figures (S44) x 1.229, the measured MLPerf Llama 2 70B ratio per GPU (offline): GB300 NVL72 1,136,100 tok/s for 72 GPUs = 15,779 (S118) vs 8x B200 102,725 tok/s = 12,841 (MLPerf v5.1, S119). Treated as measured (v0.9.14; was a derated x1.3 estimate). Caveats: rack-scale result, short-sequence batch workload, rounds may differ. Lower than L is not an error: L is a mixture-of-experts model with ~37B active
@@ -182,7 +204,8 @@
   capex_per_gpu_usd: 30000
   software_per_gpu_year_usd: 4500
   weak_grid_ok: true
-  measured: []
+  measured:
+  - R
   tokens_per_s_per_gpu:
     S:
       low: 3900
@@ -192,15 +215,20 @@
       low: 899
       base: 1505
       high: 2323
+    R:
+      low: 4148
+      base: 6362
+      high: 8973
     L:          # placeholder for the sizing code only: supported_classes excludes L
       low: 488
       base: 639
       high: 1241
-  supported_classes: [S, M]
+  supported_classes: [S, M, R]
   sources:
   - S129
   - S130
   evidence:
+    R: 'gpt-oss-120b: 4,148 / 6,362 / 8,973 tok/s per GPU at 143 / 90 / 50 tok/s per user, measured, vLLM, MXFP4 (S132).'
     M: 'Derived: H200 x 0.78. MLPerf Inference v4.0 Llama 2 70B: 8 x H100 21,806 tok/s against 8 x H200 31,712 (+45%), of which up to 14% came from a 1,000 W custom thermal solution; against a standard H200 the H100 does about 21,806 / (31,712 / 1.14) = 0.78 (S130). A 70B model in 8-bit (about 70 GB) needs 2 H100 of 80 GB per copy for useful concurrency: the H200 removes the need for tensor parallelism that the H100 has (S130).'
     S: 'Derived: H200 x 0.78, as for 70B. Low confidence.'
     price: 'Rental only: GPU options for small portfolios. AWS p5.4xlarge, 1 H100 (August 2025): $6.88/hour on demand, $4.418 1-year reserved, $2.972 3-year, US East; Azure NC40ads H100 v5, 1 H100 NVL: $6.98/hour on demand (S129). Base $2.00 = AWS 1-year reserved / the hyperscaler reserved multiple 2.216, which then gives $4.43 reserved and $7.12 on demand at a hyperscaler, close to both list prices. Google sells 1-, 2- and 4-GPU H100 only as Spot or Flex-start, not for a production service. Not offered as an owned server: H100 is the previous generation and no longer the cheapest to buy.'

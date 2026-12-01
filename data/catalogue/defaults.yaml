@@ -42,6 +42,7 @@ costs:
 api_prices_fallback:
   S: {input: 0.10, output: 0.40}
   M: {input: 0.50, output: 1.50}
+  R: {input: 0.10, output: 0.50}     # gpt-oss-120b, open market: lowest $0.09 / $0.45 (DeepInfra, S131)
   L: {input: 1.00, output: 4.00}
 
 # OpenRouter model id prefixes used to compute the median price per class (sync/openrouter.py).
@@ -49,6 +50,7 @@ api_prices_fallback:
 api_reference_models:
   S: [meta-llama/llama-3.1-8b-instruct, qwen/qwen-2.5-7b-instruct, mistralai/mistral-7b-instruct, qwen/qwen3-8b]
   M: [meta-llama/llama-3.3-70b-instruct, qwen/qwen-2.5-72b-instruct, qwen/qwen3-32b]
+  R: [openai/gpt-oss-120b]
   L: [deepseek/deepseek-r1, deepseek/deepseek-v3, deepseek/deepseek-chat, qwen/qwen3-235b, moonshotai/kimi-k2]
 
 # Default mapping data class -> tier (World Bank data classification approach, S14). Users can change it per country.
@@ -71,14 +73,23 @@ api_reference_prices:
   hyperscaler:
     S: {input: 0.15, output: 0.15}     # Ministral 8B, Amazon Bedrock (S109): same size as the 8B used for sizing
     M: {input: 0.72, output: 0.72}     # Llama 3.3 70B Instruct, Amazon Bedrock (S109): the model used for sizing
+    R: {input: 0.18, output: 0.72}     # gpt-oss-120b, Amazon Bedrock regional ($0.15 / $0.60 in US East) (S131)
     L: {input: 0.74, output: 2.22}     # DeepSeek v3.2, Bedrock Mumbai / Sao Paulo / Jakarta / Tokyo / Stockholm (S109)
     source: "S109"
   frontier:
     S: {input: 0.20, output: 1.25}     # GPT-5.4 nano (S110)
     M: {input: 0.75, output: 4.50}     # GPT-5.4 mini (S110)
+    R: {input: 0.75, output: 4.50}     # GPT-5.4 mini (S110): the frontier reasoning model of the same tier
     L: {input: 2.50, output: 15.00}    # GPT-5.4 (S110); Claude Sonnet 5 is $3 / $15 (S109)
     regional_uplift: 0.10              # regional processing (data residency) endpoints, +10% (S110)
     source: "S110, S109"
+model_names:     # what each model size means, for display (v0.10.0): hosted = open model run on rented or owned GPUs
+  hosted: {S: "Llama 3.1 8B class", M: "Llama 3.3 70B class", R: "gpt-oss-120b class", L: "DeepSeek R1 class"}
+  api:
+    hyperscaler: {S: "Ministral 8B, Bedrock", M: "Llama 3.3 70B, Bedrock", R: "gpt-oss-120b, Bedrock", L: "DeepSeek v3.2, Bedrock"}
+    open_market: {S: "8B open models, market median", M: "70B open models, market median", R: "gpt-oss-120b, market median", L: "DeepSeek / Qwen3 235B / Kimi K2, market median"}
+    frontier: {S: "GPT-5.4 nano", M: "GPT-5.4 mini", R: "GPT-5.4 mini", L: "GPT-5.4"}
+  source: "S109, S110, S131, S21, S132"
 api_commit_discount: {value: 0.0, source: "S111, client", note: "Discount negotiated for a multi-year API commitment. 0 by default: published discounts apply to reserved capacity (Azure provisioned reservations: up to 64% monthly, 70% yearly, against the hourly provisioned rate, S111), not to the per-token price. Set it from a real offer"}
 gpu_rental_reference: {value: hyperscaler, source: "S112, S113, S11", note: "hyperscaler (default): Azure or AWS, as most governments would rent. neocloud: specialised GPU cloud, the hardware profile price"}
 gpu_rental_mode: {value: on_demand, source: "S112, S113", note: "on_demand (default): rented only for the hours of work, at the on-demand price, switched off when not needed. reserved: GPUs rented all year on a 1-year commitment (24/7)"}

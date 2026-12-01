@@ -65,6 +65,14 @@ Recommended step, worded after the option chosen:
   · Step 2 own servers in a colocation data centre · Step 3 dedicated facility via PPP
 ```
 
+**How the app presents the calculation (v0.10.0).** Three tabs follow the same order as the calculation:
+
+- *3 · Sizing*: what the workload needs and where it runs. For each application, its model size and the model each option uses (API: the model priced by the API reference; GPU rental and owned servers: an open model of the same size on the chosen hardware); every GPU profile with the reason it was or was not chosen and its 10-year cost for owning and for renting; requests, tokens and peak load per application; the pooled need, GPUs and servers year by year.
+- *4 · Bill of materials*: what each option acquires, in quantities only, for a year chosen by the user (by default the peak year, the year with the most GPUs needed): tokens by model size and per-unit API volumes for the API; reserved and on-demand GPU-hours, staff and licences for GPU rental; servers bought, licences, maintenance, staff, energy and colocation kW for owning; the data centre built and its maintenance for the own data centre. Lines in italics show what is in place that year (servers installed, GPUs rented at the peak, data-centre capacity).
+- *5 · Costs*: the comparison, and every bill-of-materials line × its unit price = its cost.
+
+The engine records each cost as a bill-of-materials line (quantity, unit, unit price, cost) at the point where it computes it. A test checks, for every option and year of several example portfolios and policies, that the lines add up to the yearly cost and to each cost item, so the bill of materials and the costs cannot drift apart. Some lines are allowances, a share of another line (network, storage and security equipment: 15% of servers bought; cloud overhead: 10% of rental; facility maintenance: 5% of the build). The bill of materials for every year is in the full calculation download (file 8) and as its own CSV.
+
 The token layers follow the structure of the NVIDIA AI Tokenomics worksheet [S01], with two corrections: input and output tokens are kept separate, because they load the hardware differently [S07], and the system prompt is added to input before cache savings are removed.
 
 ## 3. Inputs
@@ -480,11 +488,13 @@ The cost of each option depends on what the government actually buys. The defaul
 
 **API prices.** Three references, per model class (dollars per million tokens, input / output):
 
-| Reference | Small (8B) | Medium (70B) | Large (DeepSeek class) | Source |
-|---|---|---|---|---|
-| Hyperscaler in region (default): the same open models on AWS or Azure | 0.15 / 0.15 (Ministral 8B) | 0.72 / 0.72 (Llama 3.3 70B) | 0.74 / 2.22 (DeepSeek v3.2, Mumbai, São Paulo, Jakarta) | [S109] |
-| Open market: median of the cheapest providers | synced weekly | synced weekly | synced weekly | [S21] |
-| Proprietary frontier models, regional processing (+10%) | 0.22 / 1.375 (GPT-5.4 nano) | 0.825 / 4.95 (GPT-5.4 mini) | 2.75 / 16.50 (GPT-5.4) | [S110] |
+| Reference | Small (8B) | Medium (70B) | Medium reasoning (~120B, v0.9.23) | Large (DeepSeek class) | Source |
+|---|---|---|---|---|---|
+| Hyperscaler in region (default): the same open models on AWS or Azure | 0.15 / 0.15 (Ministral 8B) | 0.72 / 0.72 (Llama 3.3 70B) | 0.18 / 0.72 (gpt-oss-120b, Bedrock regional; 0.15 / 0.60 in US East) | 0.74 / 2.22 (DeepSeek v3.2, Mumbai, São Paulo, Jakarta) | [S109, S131] |
+| Open market: median of the cheapest providers | synced weekly | synced weekly | synced weekly (fallback 0.10 / 0.50) | synced weekly | [S21, S131] |
+| Proprietary frontier models, regional processing (+10%) | 0.22 / 1.375 (GPT-5.4 nano) | 0.825 / 4.95 (GPT-5.4 mini) | 0.825 / 4.95 (GPT-5.4 mini) | 2.75 / 16.50 (GPT-5.4) | [S110] |
+
+**Model sizes (v0.9.23).** Four sizes: small (~8B), medium (~70B), medium reasoning (~120B mixture of experts, gpt-oss-120b class) and large reasoning (~670B mixture of experts, DeepSeek R1 class). The process and research agents use medium reasoning by default; large reasoning stays a choice for each application. Until v0.9.22 both agents used the large model. That was an assumption, not a requirement: the agents need multi-step reasoning and tool use, which gpt-oss-120b provides on a single 80 GB GPU (its mixture-of-experts weights are quantized to about 4 bits) [S132]. On published benchmarks it is close to DeepSeek R1 (GPQA with tools 80.9% vs 81.0%; SWE-bench Verified 62.4% vs about 65.8%), though below it on Artificial Analysis's overall index [S132]. The difference in cost is large: one copy of the large model needs 8 H200 (about 700 GB of weights), the medium reasoning model one GPU. Throughput is measured on InferenceX: 6,362 tokens/s per H100, 6,798 per H200 and 36,090 per B200 at 90 tokens/s per user, 8,000 input and 1,000 output tokens [S132]. For small countries this removes an 8-GPU block rented all year: hyperscaler GPU rental for the Guatemala example portfolio falls from $3.93M to $1.74M over 10 years, and for Laos from $3.93M to $1.12M.
 
 A government can also commit for several years and negotiate a discount. Published discounts apply to reserved capacity (Azure provisioned reservations: up to 64% for a month, 70% for a year, against the hourly provisioned rate [S111]), not to the per-token price, so the default is 0% and the discount is set from a real offer.
 
@@ -544,7 +554,7 @@ Keeping servers is often the dearer policy. Newer GPUs do much more work each (2
 
 The v0.9.18 rental figure billed 31,810 GPU-hours in year 1 for work needing 19 GPUs at the peak: as if the fleet tracked every minute of demand and dropped to nothing at night. With v0.9.21 rules, year 1 costs $719,905 against $829,521 for the API: one 8-GPU H200 server reserved all year carries the average load, and staff, licence and overhead add $163,134. Over 10 years the API wins, because API prices fall faster and the reserved server does not shrink as newer GPUs need fewer of them. A neocloud renting single GPUs in-country stays the cheapest option, where one exists.
 
-At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10 years (v0.9.19: $3.93M on a whole 8-GPU server), against $0.15M for the API and $2.10M to own. A portfolio that includes a ~670B model (the process and research agents) still needs a full 8-GPU H200 copy at a hyperscaler, rented all year: in the Laos example portfolio that copy alone puts hyperscaler rental at $3.93M over 10 years, the most expensive option; without the two agents it is $1.12M on 2 H100s.
+At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10 years (v0.9.19: $3.93M on a whole 8-GPU server), against $0.15M for the API and $2.10M to own. A portfolio that includes a ~670B model needs a full 8-GPU H200 copy at a hyperscaler, rented all year: with the agents on the large model (the default until v0.9.22), the Laos example portfolio cost $3.93M in hyperscaler rental over 10 years, the most expensive option. With the agents on the medium reasoning model (v0.9.23), it is $1.12M on 2 H100s.
 
 Shared idle hours apply to owned and reserved GPUs only.
 
