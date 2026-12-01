@@ -501,11 +501,14 @@ saved_panel = ui.nav_panel(
     ui.card(ui.card_header("Saved versions (this browser)"), ui.output_ui("saved_list_ui")),
 )
 
+APP_VERSION = "0.11.5"
+SCENARIO_SCHEMA = "0.9"  # layout of the saved scenario file, not the app version; loading ignores both fields
+
 app_ui = ui.page_navbar(
     setup_panel, apps_panel, sizing_panel, bom_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.11.4 draft · planning-grade estimates · every default is sourced in the Evidence tab · ",
+    footer=ui.div(f"v{APP_VERSION} draft · planning-grade estimates · every default is sourced in the Evidence tab · ",
                   ui.a("Documentation", href="../docs/", target="_blank"), " · ",
                   ui.a("Download for offline reading", href="../docs/sovereign-ai-compute-planner-docs.zip", download=""),
                   class_="hint", style="text-align:center;padding:16px"),
@@ -850,6 +853,13 @@ def server(input, output, session):
             note = (f" The API is the cheapest only if its prices fall more than {be:.0%} a year (set: {dec:.0%})."
                     if best == "API" else
                     f" The API becomes the cheapest if its prices fall more than {be:.0%} a year (set: {dec:.0%}).")
+        g, g0 = (sv.get("defaults") or {}).get("compute_gain"), (sv.get("compute_gain") or {}).get(0.0)
+        if g and g0 and not r.get("spare_capacity"):
+            best0 = min(g0, key=g0.get)
+            if best == "GPU-as-a-service" or best0 != best:
+                note += (f" GPU rental depends on the {g:.0%} yearly compute gain set in Setup (each rented GPU does that much "
+                         f"more work every year). With no gain, rental costs {usd(g0['GPU-as-a-service'])} and the cheapest is "
+                         f"{OPT_SHORT[best0]}, {usd(g0[best0])}.")
         return ui.div(ui.tags.b(f"Cheapest over 10 years: {OPT_SHORT[best]}, {usd(pv[best])}. "),
                       (note.strip() + " " if note else "") + "Full comparison in step 5 · Costs.", class_="hint",
                       style="background:#f1f5f9;border-radius:6px;padding:8px 12px;margin:8px 0")
@@ -1145,6 +1155,13 @@ def server(input, output, session):
         own = (f'Owning needs up to {peak["servers"]} server{"s" if peak["servers"] != 1 else ""} '
                f'({peak["gpus"]} GPUs, {r["base"]["peak_it_kw"]:,.0f} kW of IT load) by year {yr}.'
                if peak["servers"] else "")
+        if own and not input.redundancy():
+            served = [min(1.0, (f["capacity"] - f["largest_server"]) / need) for y, f in fl.items()
+                      if f["servers"] and (need := r["base"]["sizing"][y]["gpu_need"]) > 0]
+            if served and min(served) < 1:
+                own += (f' Owned fleets are sized without a spare server: if one server fails at the worst year, '
+                        f'{min(served):.0%} of the peak need is still served. Tick N+1 in Setup to add redundancy. '
+                        f'Backup power is not costed.')
         return ui.div(
             ui.div(f"Cheapest over 10 years: {OPT_SHORT[best]}, {usd(pv[best])}", class_="big"),
             ui.div(f'10-year present value at {num(input.disc()) or 0:g}% · '
@@ -1754,9 +1771,11 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
             a = nm.get(uid)
             if not a:
                 continue
+            sp = res.get("spare_capacity")
             rows.append({"application": a["name"], "start_year": a.get("start_year", 1),
                          "growth_per_year": a.get("growth", 0),
-                         **{f"{OPT_SHORT[o]} (10-year, USD)": round(res["base"]["pv"][o]) for o in OPTIONS},
+                         **{f"{OPT_SHORT[o]} (10-year, USD)": ("spare capacity" if sp and o != "API" else round(res["base"]["pv"][o]))
+                            for o in OPTIONS},
                          "cheapest": OPT_SHORT[res["cheapest"]] if any(res["base"]["pv"].values()) else "-",
                          "note": _note(uid, res)})
         t = o_["total"]
@@ -1808,7 +1827,7 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
 
 
     def scenario_dict():
-        return {"version": "0.9", "own_dc_existing": bool(input.own_dc_existing()),
+        return {"schema_version": SCENARIO_SCHEMA, "app_version": APP_VERSION, "own_dc_existing": bool(input.own_dc_existing()),
                 "iso": input.iso(), "ambition": input.ambition(), "grid": input.grid(), "hw": input.hw(),
                 "speed": input.speed(), "finance": {"disc": input.disc(), "decline": input.decline(), "decline_hw": input.decline_hw(), "gain": input.gain(),
                             "api_ref": input.api_ref(), "api_disc": input.api_disc(), "rent_ref": input.rent_ref(),
