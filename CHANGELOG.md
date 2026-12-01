@@ -5,6 +5,17 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.5] - 2026-12-01
+### Added
+- The headline now says when GPU rental depends on the compute-gain assumption: if rental is the cheapest option, or the cheapest option changes when the gain is 0%, it states the gain set in Setup, the cost of rental at 0% and the cheapest option at 0%.
+- When N+1 is off, the Costs tab says what share of the peak need is still served if one server fails in the worst year, and that backup power is not costed.
+- Decision 0010 (open): inputs to confirm with the client (copilot volume, court audio hours, cost per FTE).
+
+### Changed
+- The saved scenario file now carries `schema_version` (the layout of the file, still 0.9) and `app_version`. It said `"version": "0.9"`, which read as the app version. Older files load unchanged.
+- The summary CSV writes "spare capacity" where the app does, not 0, for work that runs on spare GPU capacity (court transcription and ID deduplication in the Madagascar example).
+- The app footer reads its version from one constant.
+
 ## [0.11.4] - 2026-12-01
 ### Changed
 - README rewritten to match the tool: the eight-step calculation with links to the documentation, the four options and the app tabs, layered electricity tariffs and API price references in the data table, current known limits (technology progress assumptions, no mixed option), the documentation commands and the updated layout. Removed the out-of-date "v0.2" title and the "Known gaps (v0.1)" list, which said there was no growth curve and no discounting.

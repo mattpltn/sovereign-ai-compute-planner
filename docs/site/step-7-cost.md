@@ -244,7 +244,7 @@ Each server purchase carries 15% of its price for switches, storage, firewalls a
 
 #### Redundancy (optional)
 
-Setup can add N+1, for workloads that must survive a server failure: the fleet must still meet the need after losing its largest server. The test is applied to the fleet as a whole, so it counts the two-server minimum and servers of older generations, and a spare is bought only when the fleet does not already pass it. Until v0.11.0 a whole extra server of the newest generation was added on top of the need every year, which built 146.6 GPU-equivalents for a need of 29.3 in year 10 of the DRC example. The extra servers add their purchase, equipment, software, maintenance, energy and colocation space. A second site for disaster recovery is not modelled.
+Setup can add N+1, for workloads that must survive a server failure: the fleet must still meet the need after losing its largest server. The test is applied to the fleet as a whole, so it counts the two-server minimum and servers of older generations, and a spare is bought only when the fleet does not already pass it. Until v0.11.0 a whole extra server of the newest generation was added on top of the need every year, which built 146.6 GPU-equivalents for a need of 29.3 in year 10 of the DRC example. The extra servers add their purchase, equipment, software, maintenance, energy and colocation space. A second site for disaster recovery is not modelled. With N+1 off (the default), the Costs tab says what share of the peak need one failed server would still leave served, for the worst year (v0.11.5). In the Madagascar example two servers run at 50% to 92% of capacity, so at year 10 one server serves 55% of the need.
 
 #### Price declines
 

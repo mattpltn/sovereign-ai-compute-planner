@@ -15,3 +15,4 @@ Choices that were argued and settled, with the problem, the options and the reas
 | [0007. Owned servers are kept for the horizon unless selling is cheaper](0007-servers-kept-ten-years.md) | accepted, v0 |
 | [0008. Compute gain of 25% a year, for hardware only](0008-compute-gain-default.md) | accepted with a flag, v0 |
 | [0009. API price decline of 20% a year (open)](0009-api-price-decline.md) | open |
+| [0010. Inputs to confirm with the client (open)](0010-inputs-to-confirm-with-client.md) | open |

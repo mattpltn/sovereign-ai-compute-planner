@@ -47,6 +47,7 @@ nav:
       - "0007 Servers kept ten years": decisions/0007-servers-kept-ten-years.md
       - "0008 Compute gain": decisions/0008-compute-gain-default.md
       - "0009 API price decline (open)": decisions/0009-api-price-decline.md
+      - "0010 Inputs to confirm (open)": decisions/0010-inputs-to-confirm-with-client.md
   - Reference:
       - Application types: application-types.md
       - Global defaults: defaults.md

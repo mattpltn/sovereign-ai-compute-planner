@@ -88,3 +88,11 @@ def test_offline_copy_builds_and_needs_no_network(tmp_path):
 def test_footer_offers_the_offline_download():
     src = (ROOT / "app.py").read_text()
     assert "../docs/sovereign-ai-compute-planner-docs.zip" in src
+
+
+def test_scenario_file_labels_its_schema_v0115():
+    """The saved file said "version": "0.9" while the app was v0.11.x. It now names the file layout and the app apart."""
+    src = (ROOT / "app.py").read_text()
+    assert '"schema_version": SCENARIO_SCHEMA' in src and '"app_version": APP_VERSION' in src
+    assert '"version": "0.9"' not in src
+    assert 'f"v{APP_VERSION} draft' in src
