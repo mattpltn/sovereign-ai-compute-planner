@@ -7,6 +7,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.6] - 2026-12-01
+### Changed
+- The headline always states that GPU rental depends on the compute-gain assumption: the gain set in Setup, the cost of rental at 0% gain and, if it changes, the cheapest option at 0%. In 0.11.5 the sentence appeared only when rental was cheapest or the winner flipped at 0%, so the Madagascar example showed nothing.
+
 ## [0.11.5] - 2026-12-01
 ### Added
 - The headline now says when GPU rental depends on the compute-gain assumption: if rental is the cheapest option, or the cheapest option changes when the gain is 0%, it states the gain set in Setup, the cost of rental at 0% and the cheapest option at 0%.

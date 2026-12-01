@@ -501,7 +501,7 @@ saved_panel = ui.nav_panel(
     ui.card(ui.card_header("Saved versions (this browser)"), ui.output_ui("saved_list_ui")),
 )
 
-APP_VERSION = "0.11.5"
+APP_VERSION = "0.11.6"
 SCENARIO_SCHEMA = "0.9"  # layout of the saved scenario file, not the app version; loading ignores both fields
 
 app_ui = ui.page_navbar(
@@ -856,10 +856,9 @@ def server(input, output, session):
         g, g0 = (sv.get("defaults") or {}).get("compute_gain"), (sv.get("compute_gain") or {}).get(0.0)
         if g and g0 and not r.get("spare_capacity"):
             best0 = min(g0, key=g0.get)
-            if best == "GPU-as-a-service" or best0 != best:
-                note += (f" GPU rental depends on the {g:.0%} yearly compute gain set in Setup (each rented GPU does that much "
-                         f"more work every year). With no gain, rental costs {usd(g0['GPU-as-a-service'])} and the cheapest is "
-                         f"{OPT_SHORT[best0]}, {usd(g0[best0])}.")
+            note += (f" GPU rental assumes a {g:.0%} yearly compute gain (Setup); with no gain it costs "
+                     f"{usd(g0['GPU-as-a-service'])} instead of {usd(pv['GPU-as-a-service'])}"
+                     + (f" and the cheapest becomes {OPT_SHORT[best0]}, {usd(g0[best0])}." if best0 != best else "."))
         return ui.div(ui.tags.b(f"Cheapest over 10 years: {OPT_SHORT[best]}, {usd(pv[best])}. "),
                       (note.strip() + " " if note else "") + "Full comparison in step 5 · Costs.", class_="hint",
                       style="background:#f1f5f9;border-radius:6px;padding:8px 12px;margin:8px 0")
