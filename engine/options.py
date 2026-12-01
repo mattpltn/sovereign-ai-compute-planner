@@ -621,7 +621,7 @@ def _sensitivity(p, catalogue, d, api_prices, meta, total):
     for ref in ("hyperscaler", "open_market", "frontier"):
         out["api_reference"][ref] = (b["pv"]["API"] if ref == pick("api_reference")
                                      else run(api_reference=ref)["pv"]["API"])
-    for g in sorted({0.0, 0.10, pick("compute_gain_per_year")}):
+    for g in sorted({0.0, 0.10, 0.40, pick("compute_gain_per_year")}):
         out["compute_gain"][g] = (b["pv"] if g == pick("compute_gain_per_year")
                                   else run(compute_gain_per_year=g)["pv"])
     if pick("gpu_rental_mode") == "on_demand":

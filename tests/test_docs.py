@@ -96,3 +96,15 @@ def test_scenario_file_labels_its_schema_v0115():
     assert '"schema_version": SCENARIO_SCHEMA' in src and '"app_version": APP_VERSION' in src
     assert '"version": "0.9"' not in src
     assert 'f"v{APP_VERSION} draft' in src
+
+
+def test_compute_gain_table_has_a_40_percent_row_v0117():
+    """Epoch's ML-GPU price-performance trend is about 40% a year, above the 25% default: the table shows it."""
+    from engine import load_catalogue, load_defaults
+    src = (ROOT / "engine" / "options.py").read_text()
+    assert "0.40" in src and "compute_gain" in src
+    import yaml
+    ids = {s["id"] for s in yaml.safe_load((ROOT / "data" / "catalogue" / "sources.yaml").read_text())} \
+        if not isinstance(yaml.safe_load((ROOT / "data" / "catalogue" / "sources.yaml").read_text()), dict) else \
+        {s["id"] for s in yaml.safe_load((ROOT / "data" / "catalogue" / "sources.yaml").read_text())["sources"]}
+    assert {"S133", "S134", "S135", "S136", "S137", "S138"} <= ids

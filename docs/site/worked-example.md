@@ -238,6 +238,7 @@ The tool reruns the engine with one input changed:
 | 0% | $4,305,291 | $8,988,531 | $7,483,215 | $9,683,177 |
 | 10% | $4,305,291 | $7,201,054 | $7,299,379 | $8,728,727 |
 | 25% (default) | $4,305,291 | $6,228,839 | $6,653,365 | $8,277,474 |
+| 40% | $4,305,291 | $6,018,534 | $6,649,607 | $8,273,715 |
 
 Reserving the rented peak all year would cost $9,908,031 for GPU rental.
 

@@ -252,11 +252,11 @@ setup_panel = ui.nav_panel(
             ui.input_numeric("disc", "Discount rate (%/year)", value=round(D["discount_rate"]["value"] * 100, 1), min=0, max=20, step=0.5),
             ui.input_numeric("decline", "API price decline (%/year)", value=round(D["api_price_decline"]["value"] * 100, 1), min=0, max=80, step=5),
             ui.input_numeric("decline_hw", "GPU rental and hardware price decline (%/year)", value=round(D["hw_price_decline"]["value"] * 100, 1), min=-20, max=50, step=5),
-            ui.input_numeric("gain", "Newer hardware: more work per GPU (%/year)", value=round(D["compute_gain_per_year"]["value"] * 100, 1), min=0, max=60, step=5),
+            ui.input_numeric("gain", "Newer hardware: more work per dollar (%/year)", value=round(D["compute_gain_per_year"]["value"] * 100, 1), min=0, max=60, step=5),
             col_widths=[6, 6]),
         ui.p("Costs are shown as present value over 10 years. Growth is set per application. Price decline applies to API "
              "tokens, GPU rental and GPU purchases. Newer hardware: servers bought or refreshed in later years, and rented GPUs, "
-             "do more work per GPU at the same price (Epoch AI: +40% per year in FLOP/s per dollar, +18% in memory bandwidth).",
+             "do more work for the same spend, measured per dollar (Epoch AI: +40% per year in FLOP/s per dollar, +18% in memory bandwidth; SemiAnalysis InferenceX: 35% to 55% a year between Hopper and Blackwell). A GPU of a later year is a year-1 equivalent, not a literal instance.",
              class_="hint"),
     ),
     ui.card(
@@ -501,7 +501,7 @@ saved_panel = ui.nav_panel(
     ui.card(ui.card_header("Saved versions (this browser)"), ui.output_ui("saved_list_ui")),
 )
 
-APP_VERSION = "0.11.6"
+APP_VERSION = "0.11.7"
 SCENARIO_SCHEMA = "0.9"  # layout of the saved scenario file, not the app version; loading ignores both fields
 
 app_ui = ui.page_navbar(
@@ -968,7 +968,7 @@ def server(input, output, session):
                       ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("API decline a year"), ui.tags.th("Compute gain a year"),
                                                              *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
                                     ui.tags.tbody(*grid), class_="table table-sm"),
-                      ui.p(ui.tags.b("Compute gain "), "(work per GPU of hardware bought or rented later; Setup):",
+                      ui.p(ui.tags.b("Compute gain "), "(work per dollar of hardware bought or rented later; Setup):",
                            style="margin:6px 0 2px"),
                       ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("Gain"), *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
                                     ui.tags.tbody(*rows), class_="table table-sm"),
@@ -1351,7 +1351,7 @@ def server(input, output, session):
                     f"the smallest unit of this hardware is one server); "
                     f"servers past the refresh period are sold, or retired as soon as newer ones cover the need, without a replacement (−N). Servers are "
                     f"{end}{why}. Servers bought in later years do "
-                    f"{b['compute_gain']:.0%} more work per GPU for each year of purchase, so fewer are needed. Peak IT load "
+                    f"{b['compute_gain']:.0%} more work per dollar for each year of purchase, so fewer GPU equivalents are needed (counts and kW in later years are year-1 equivalents). Peak IT load "
                     f"{b['peak_it_kw']:,.0f} kW ({b['peak_facility_kw']:,.0f} kW with cooling, PUE {b['pue']:.2f}). "
                     f"An own data centre is built for {b['design_it_kw']:,.0f} kW of IT: the peak plus "
                     f"{D['facility_buffer']['value']:.0%} spare capacity.",
@@ -1514,7 +1514,7 @@ def server(input, output, session):
                 ("API prices", API_PROV),
                 ("Discount rate", f'{num(input.disc()) or 0:g}% · API price decline {num(input.decline()) or 0:g}% per year · '
                                    f'GPU rental and hardware {num(input.decline_hw()) or 0:g}% per year'),
-                ("Newer hardware", f'{num(input.gain()) or 0:g}% more work per GPU per year of purchase (Epoch AI)'),
+                ("Newer hardware", f'{num(input.gain()) or 0:g}% more work per dollar per year of purchase (Epoch AI, SemiAnalysis)'),
                 ("API price reference", {"hyperscaler": "Hyperscaler in region", "open_market": "Open market median",
                                          "frontier": "Proprietary frontier models (+10% regional processing)"}[b["api_reference"]]
                                         + (f' · negotiated discount {num(input.api_disc()):g}%' if num(input.api_disc()) else "")),
