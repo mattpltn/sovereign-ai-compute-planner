@@ -4,7 +4,7 @@ Planning tool for governments: from AI use cases to tokens, GPUs, megawatts, pla
 
 **Status:** private draft. Not cleared for publication. Do not share outside the core team until clearance.
 
-**Methodology:** [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (formulas, evidence, sources). **Changes:** [CHANGELOG.md](CHANGELOG.md).
+**Documentation:** site in `docs/site/` (published at `/docs/` next to the app; `mkdocs serve` to read it locally). **Methodology:** [docs/METHODOLOGY.md](docs/METHODOLOGY.md) (formulas, evidence, sources). **Changes:** [CHANGELOG.md](CHANGELOG.md).
 
 ## Flow
 

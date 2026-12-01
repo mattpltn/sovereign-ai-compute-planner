@@ -1,6 +1,6 @@
 # Sovereign AI Compute Planner: Methodology
 
-Version 0.5 (draft). Planning-grade estimates for early discussions with governments. It does not replace an engineering design or a procurement specification.
+Version 0.11 (draft). Planning-grade estimates for early discussions with governments. It does not replace an engineering design or a procurement specification.
 
 ## Summary for presenters (one page)
 
@@ -687,6 +687,14 @@ Each synced value keeps its indicator code and year.
 6. *Global default*, $0.15 ($0.10 to $0.25 by scenario) [S20], only if nothing else exists.
 
 Household prices are not used: many countries price households and industry very differently, in both directions (Kazakhstan households about half the business price; Uganda households almost four times the industrial price). Aggregator sites that republish household prices were reviewed and not used. The app reads stored snapshots only, so it also works on servers without internet access.
+
+### How this documentation is produced (v0.11.0)
+
+The method is written once, in `docs/methodology_text.md`. Two documents are generated from it: the single-file `docs/METHODOLOGY.md` (for printing and for clearance review) and a documentation site in `docs/site/`, built with MkDocs and published at `/docs/` next to the app. The site has one page per calculation step (inputs, requests per day, tokens per request, peak load and pooling, placement, GPUs power and facility, cost of the four options, ranking and sensitivity). Each page states the question, the inputs and output, the formula, the code and tests that implement it, a worked example, the assumptions used, the known limits and open points, and the method text.
+
+The worked example is the default portfolio for the Democratic Republic of the Congo, with the country record frozen in `docs/worked_example.json` so that the weekly data sync does not change the documentation. Its numbers come from running the engine when the site is built. The assumptions register lists every default with its source, its confidence, and what happens to each option's 10-year total when it is moved down and up by 20%, and the nearest value at which another option becomes cheapest. The decision log (`docs/decisions/`) records the problem, the options and the reason for each choice that was argued, and marks the ones that are still open after review.
+
+`python docs/build_site.py` rewrites the site, `python docs/build_site.py --check` fails if it is out of date or if a step names code or a test that no longer exists, and `python docs/build_site.py --refresh-example` re-freezes the example from the current country data.
 
 ## 16. Limitations
 

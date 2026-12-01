@@ -505,7 +505,8 @@ app_ui = ui.page_navbar(
     setup_panel, apps_panel, sizing_panel, bom_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.10.1 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.11.0 draft · planning-grade estimates · every default is sourced in the Evidence tab · ",
+                  ui.a("Documentation", href="docs/", target="_blank"),
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
