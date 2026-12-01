@@ -7,6 +7,16 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.7] - 2026-12-01
+### Added
+- Six sources (S133 to S138): Silicon Data's neocloud H100 index, SemiAnalysis InferenceX per-dollar comparisons, Epoch's "plunging price of thought", two papers on inference and token prices, and Artificial Analysis cost per task.
+- A 40% row in the compute-gain sensitivity table.
+- Two limitations: the neocloud H100 rate ($2.00) is about a third below the market ($3.04 on 30 November 2026), and tokens per request are fixed, so cost per task is not modelled.
+
+### Changed
+- The compute gain is now described per dollar, not per GPU, in Setup, the Costs tab, the methodology and decision 0008. The arithmetic is unchanged; GPU counts and kW in later years are labelled year-1 equivalents. Evidence for the 25% default is extended (Epoch's 27% for top GPUs, InferenceX 35% to 55% a year between generations), and the note says it is conservative.
+- Decision 0009 adds the evidence on token price declines (36% to 47% a year for the mid and economy tiers) and on cost per task.
+
 ## [0.11.6] - 2026-12-01
 ### Changed
 - The headline always states that GPU rental depends on the compute-gain assumption: the gain set in Setup, the cost of rental at 0% gain and, if it changes, the cheapest option at 0%. In 0.11.5 the sentence appeared only when rental was cheapest or the winner flipped at 0%, so the Madagascar example showed nothing.

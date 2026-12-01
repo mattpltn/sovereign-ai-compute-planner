@@ -779,4 +779,39 @@
   url: https://inferencex.semianalysis.com/compare/gptoss-120b-b200-vs-h100
   used_for: "Medium reasoning model class: fits a single 80 GB GPU (MXFP4 MoE weights); GPQA with tools 80.9% vs DeepSeek R1 81.0%, SWE-bench Verified 62.4% vs ~65.8%; below DeepSeek R1 on the Artificial Analysis index. Throughput per GPU (8k in / 1k out): H100 4,148 / 6,362 / 8,973 at 143 / 90 / 50 tok/s per user; H200 4,618 / 6,798 at 143 / 90; B200 24,876 / 36,090 / 44,489"
   type: Model card, independent evaluation and benchmark
-
+- id: S133
+  title: "H100 neocloud rental index (SDH100RT)"
+  publisher: Silicon Data (daily index of GPU-focused clouds); history as reported by FourWeekMBA and BuySellRam (2026)
+  url: https://www.silicondata.com/products/silicon-index
+  used_for: "H100 rented from neoclouds: $3.04 per GPU-hour on 30 November 2026 (30-day range $2.93 to $3.13), against $2.00 on 9 December 2025 (index history as reported by FourWeekMBA). The hyperscaler H100 list prices used in the tool (AWS $6.88, Azure $6.98, S129) are unchanged. Retrieved by web search on 1 December 2026; index history is second-hand"
+  type: Price index
+- id: S134
+  title: "InferenceX performance per dollar: B200 against H200 and H100"
+  publisher: SemiAnalysis InferenceX (July 2026 pricing surveys and AI cloud TCO model)
+  url: https://inferencex.semianalysis.com/compare-per-dollar/llama-3-3-70b-b200-vs-h200
+  used_for: "Gain in work per dollar between GPU generations at matched interactivity, on owning-hyperscaler TCO per chip-hour (B200 $1.73, H100 $1.17). Llama 3.3 70B, B200 against H200: $0.090 against $0.138, $0.146 against $0.265 and $0.291 against $0.650 per million tokens (1.5x to 2.2x). MiniMax M2.5/M2.7, B200 against H100: $0.050 against $0.172, $0.101 against $0.256 and $0.151 against $0.403 (2.5x to 3.4x). Over the two to three years between Hopper and Blackwell this is about 35% to 55% a year per dollar; vendor software gains are included. Retrieved by web search on 1 December 2026"
+  type: Benchmark
+- id: S135
+  title: "The plunging price of thought"
+  publisher: Epoch AI (22 September 2026); Epoch AI, LLM inference price trends (2025)
+  url: https://epoch.ai/publications/the-plunging-price-of-thought
+  used_for: "Cost of reaching a fixed level of AI performance has fallen about 47% a quarter (13x a year) over three years; across benchmarks the fall ranges from 9x to 900x a year depending on the capability milestone. This is the price of a fixed capability, not the bill for a named model, so it is a reference for the API price decline and not a default for it"
+  type: Research
+- id: S136
+  title: "The Price of Progress: Algorithmic Efficiency and the Falling Cost of AI Inference"
+  publisher: Gundlach, Lynch, Mertens and Thompson (arXiv 2511.23455, November 2025)
+  url: https://arxiv.org/abs/2511.23455
+  used_for: "Price to reach a given benchmark level falls quickly, but for GPQA-Diamond about half of measured progress comes with higher inference prices, and reasoning models can have a lower per-token price and a larger cost per task because they generate more tokens"
+  type: Research
+- id: S137
+  title: "Economics of LLM token pricing"
+  publisher: arXiv 2603.28576 (March 2026)
+  url: https://arxiv.org/pdf/2603.28576
+  used_for: "Token prices fall faster than Moore's law only in the economy and mid-tier segments (half-lives of 1.10 and 1.55 years, about 47% and 36% a year); reasoning models carry a price premium averaging 31.5 times non-reasoning prices. Reference for the API price decline of a chosen tier"
+  type: Research
+- id: S138
+  title: "Artificial Analysis Intelligence Index: cost per task and tokens per task"
+  publisher: Artificial Analysis (methodology page, and Intelligence Index v4.1, 15 June 2026)
+  url: https://artificialanalysis.ai/methodology
+  used_for: "Cost per task reflects actual token use, so models that produce longer answers or more reasoning tokens cost more per task at the same per-token price. Index v4.1 reports $0.04 per task for DeepSeek V4 Pro against $0.99 for GPT-5.5 (xhigh) and $1.78 for Claude Opus 4.8 (max). The tool holds tokens per request fixed, so this is a stated limit"
+  type: Benchmark

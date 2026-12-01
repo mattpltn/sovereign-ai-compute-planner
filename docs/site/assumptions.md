@@ -52,9 +52,9 @@ Every default of the model in one table, with its source, its confidence and wha
 | `tiers`<br>table (see the Defaults page and Anne... |  | - | 5 | not tested (category, table or fixed) | not within 0 to 3x the default |
 | `agri_volume_tolerance`<br>1.5 | assumption (confidence Low) | Low | 1 | no effect on this portfolio | not within 0 to 3x the default |
 | `facility_buffer`<br>0.3 | analyst (best practice) | Not stated | 6 | Own + own DC: -1.8% / +1.8% (tested at 0.24 / 0.36) | not within 0 to 3x the default |
-| `api_price_decline`<br>0.2 | assumption (confidence Low), [S82](sources.md#src-s82), [S83](sources.md#src-s83) | Low | 7 | API: +14.7% / -12.0% (tested at 0.16 / 0.24) | below 0.0969: GPU rental |
+| `api_price_decline`<br>0.2 | assumption (confidence Low), [S82](sources.md#src-s82), [S83](sources.md#src-s83), [S135](sources.md#src-s135), [S137](sources.md#src-s137) | Low | 7 | API: +14.7% / -12.0% (tested at 0.16 / 0.24) | below 0.0969: GPU rental |
 | `hw_price_decline`<br>0 | [S84](sources.md#src-s84) | Sourced | 7 | not tested (category, table or fixed) | not within 0 to 3x the default |
-| `compute_gain_per_year`<br>0.25 | [S86](sources.md#src-s86), [S87](sources.md#src-s87), assumption (confidence Medium) | Medium | 7 | GPU rental: +3.1% / -3.4% (tested at 0.2 / 0.3) | not within 0 to 3x the default |
+| `compute_gain_per_year`<br>0.25 | [S86](sources.md#src-s86), [S87](sources.md#src-s87), [S134](sources.md#src-s134), assumption (confidence Medium) | Medium | 7 | GPU rental: +3.1% / -3.4% (tested at 0.2 / 0.3) | not within 0 to 3x the default |
 | `owned_infra_share`<br>0.15 | [S85](sources.md#src-s85), assumption (confidence Medium) | Medium | 7 | Own + colo: -0.8% / +0.8% (tested at 0.12 / 0.18) | not within 0 to 3x the default |
 | `api_reference`<br>hyperscaler | [S109](sources.md#src-s109), [S110](sources.md#src-s110), [S111](sources.md#src-s111) | Sourced | 7 | not tested (category, table or fixed) | not within 0 to 3x the default |
 | `api_reference_prices`<br>table (see the Defaults page and Anne... |  | - | 7 | not tested (category, table or fixed) | not within 0 to 3x the default |
