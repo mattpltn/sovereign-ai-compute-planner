@@ -30,6 +30,7 @@ jobs:
         run: |
           python docs/build_site.py --check
           mkdocs build --strict -d site/docs
+          python docs/build_offline.py site/docs
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
   deploy:

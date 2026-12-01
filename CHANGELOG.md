@@ -5,6 +5,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.3] - 2026-12-01
+### Added
+- Download of the documentation for offline reading: a button on the documentation home page and a link in the app footer. The zip (`sovereign-ai-compute-planner-docs.zip`, about 1 MB) opens from a folder or a USB stick with no network, and search works. It carries a READ-ME with its version and date. Built by `docs/build_offline.py` with `mkdocs-offline.yml`; the iframe-worker shim that Material loads from a CDN is vendored in `docs/vendor/` (MIT), and the build fails if the offline copy still reaches the network.
+
 ## [0.11.2] - 2026-12-01
 ### Fixed
 - The Documentation link in the footer showed "An internal server error occurred". The app runs in an iframe at `/app_<id>/`, so the relative link `docs/` pointed at `/app_<id>/docs/`, a path the app's service worker answers with an error. The link is now `../docs/`, which reaches `/docs/` next to the app.

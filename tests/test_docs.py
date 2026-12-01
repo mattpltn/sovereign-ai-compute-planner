@@ -64,3 +64,27 @@ def test_footer_link_leaves_the_app_iframe():
     src = (ROOT / "app.py").read_text()
     assert 'href="../docs/"' in src
     assert 'href="docs/"' not in src
+
+
+def test_offline_copy_builds_and_needs_no_network(tmp_path):
+    import subprocess
+    import sys
+    import zipfile
+
+    import pytest
+    pytest.importorskip("material")
+    subprocess.run([sys.executable, str(ROOT / "docs" / "build_offline.py"), str(tmp_path)], check=True, cwd=ROOT)
+    z = zipfile.ZipFile(tmp_path / "sovereign-ai-compute-planner-docs.zip")
+    names = z.namelist()
+    root = "sovereign-ai-compute-planner-docs/"
+    assert root + "index.html" in names and root + "READ-ME.txt" in names
+    assert root + "assets/javascripts/iframe-worker-shim.js" in names
+    for n in names:
+        if n.endswith(".html"):
+            html = z.read(n).decode()
+            assert "unpkg.com" not in html and "fonts.googleapis" not in html, n
+
+
+def test_footer_offers_the_offline_download():
+    src = (ROOT / "app.py").read_text()
+    assert "../docs/sovereign-ai-compute-planner-docs.zip" in src

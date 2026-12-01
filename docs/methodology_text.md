@@ -710,6 +710,8 @@ The method is written once, in `docs/methodology_text.md`. Two documents are gen
 
 The worked example is the default portfolio for the Democratic Republic of the Congo, with the country record frozen in `docs/worked_example.json` so that the weekly data sync does not change the documentation. Its numbers come from running the engine when the site is built. The assumptions register lists every default with its source, its confidence, and what happens to each option's 10-year total when it is moved down and up by 20%, and the nearest value at which another option becomes cheapest. The decision log (`docs/decisions/`) records the problem, the options and the reason for each choice that was argued, and marks the ones that are still open after review.
 
+The site can be read offline: `python docs/build_offline.py` builds a zip (`sovereign-ai-compute-planner-docs.zip`, published next to the site and offered by a button on the home page and a link in the app footer) that opens from a folder with no network, search included. The zip states its version and date.
+
 `python docs/build_site.py` rewrites the site, `python docs/build_site.py --check` fails if it is out of date or if a step names code or a test that no longer exists, and `python docs/build_site.py --refresh-example` re-freezes the example from the current country data.
 
 ## 16. Limitations
