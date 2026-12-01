@@ -5,6 +5,13 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.8] - 2026-12-01
+### Fixed
+- Corrections to 0.11.7 after the sources were opened. The InferenceX per-dollar gain at the tool's own interactivity points is 1.4x to 1.45x for B200 against H200 (up to 2.2x at higher interactivity), not 1.5x to 2.2x, and the 35% to 55% a year figure came from an unopened MiniMax page. The text now says 25% is at the low end of the evidence, not below all of it.
+- The cost-per-task limitation no longer says the API is understated. All options run the same model at the same tokens per request, so the ranking is unaffected; token use matters only when a client picks a different API model.
+- Silicon Data index: latest reading $3.10 on 1 December 2026; the index page does not state on-demand or contract pricing, and the $2.00 reading of December 2025 is second-hand.
+- Token-price paper: the half-lives are for list-price bands with weak fits (R2 0.19 and 0.31), and the flagship band has no meaningful fit (R2 0.03).
+
 ## [0.11.7] - 2026-12-01
 ### Added
 - Six sources (S133 to S138): Silicon Data's neocloud H100 index, SemiAnalysis InferenceX per-dollar comparisons, Epoch's "plunging price of thought", two papers on inference and token prices, and Artificial Analysis cost per task.
