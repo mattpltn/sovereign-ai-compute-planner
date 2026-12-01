@@ -783,7 +783,7 @@
   title: "H100 neocloud rental index (SDH100RT)"
   publisher: Silicon Data (daily index of GPU-focused clouds); history as reported by FourWeekMBA and BuySellRam (2026)
   url: https://www.silicondata.com/products/silicon-index
-  used_for: "H100 rented from neoclouds: $3.10 per GPU-hour on 1 December 2026 (30-day range $2.94 to $3.13). The page does not say whether the index is on-demand or contract pricing, names no H100 variant, and shows only the last 30 days. A December 2025 reading of $2.00 is reported second-hand (FourWeekMBA; a second site reports $2.00 spot) and is not confirmed on the index page. The hyperscaler H100 list prices used in the tool (AWS $6.88, Azure $6.98, S129) are unchanged. Retrieved 1 December 2026"
+  used_for: "H100 rented from neoclouds: $3.10 per GPU-hour on 1 December 2026 (30-day range $2.94 to $3.13), used as the neocloud rate of the H100 rental profile (P0) from v0.11.9. The page does not say whether the index is on-demand or contract pricing, names no H100 variant, and shows only the last 30 days. A December 2025 reading of $2.00 is reported second-hand (FourWeekMBA; a second site reports $2.00 spot) and is not confirmed on the index page. The hyperscaler H100 list prices (AWS $6.88, Azure $6.98, S129) are set on the profile and unchanged. Retrieved 1 December 2026"
   type: Price index
 - id: S134
   title: "InferenceX performance per dollar: B200 against H200 and H100"

@@ -501,7 +501,7 @@ saved_panel = ui.nav_panel(
     ui.card(ui.card_header("Saved versions (this browser)"), ui.output_ui("saved_list_ui")),
 )
 
-APP_VERSION = "0.11.8"
+APP_VERSION = "0.11.9"
 SCENARIO_SCHEMA = "0.9"  # layout of the saved scenario file, not the app version; loading ignores both fields
 
 app_ui = ui.page_navbar(
