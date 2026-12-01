@@ -5,6 +5,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.4] - 2026-12-01
+### Changed
+- README rewritten to match the tool: the eight-step calculation with links to the documentation, the four options and the app tabs, layered electricity tariffs and API price references in the data table, current known limits (technology progress assumptions, no mixed option), the documentation commands and the updated layout. Removed the out-of-date "v0.2" title and the "Known gaps (v0.1)" list, which said there was no growth curve and no discounting.
+
 ## [0.11.3] - 2026-12-01
 ### Added
 - Download of the documentation for offline reading: a button on the documentation home page and a link in the app footer. The zip (`sovereign-ai-compute-planner-docs.zip`, about 1 MB) opens from a folder or a USB stick with no network, and search works. It carries a READ-ME with its version and date. Built by `docs/build_offline.py` with `mkdocs-offline.yml`; the iframe-worker shim that Material loads from a CDN is vendored in `docs/vendor/` (MIT), and the build fails if the offline copy still reaches the network.
