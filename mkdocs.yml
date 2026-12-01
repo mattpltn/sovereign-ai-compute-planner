@@ -1,0 +1,59 @@
+site_name: Sovereign AI Compute Planner, documentation
+site_description: How the planner turns AI applications into a 10-year cost for four delivery options
+docs_dir: docs/site
+site_dir: site/docs
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - search.suggest
+  palette:
+    scheme: default
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - toc:
+      permalink: true
+extra_css:
+  - extra.css
+plugins:
+  - search
+nav:
+  - Home: index.md
+  - Overview of the method: overview.md
+  - Worked example: worked-example.md
+  - Calculation steps:
+      - "1. Inputs": step-1-inputs.md
+      - "2. Requests per day": step-2-requests.md
+      - "3. Tokens per request": step-3-tokens.md
+      - "4. Peak load and pooling": step-4-peak.md
+      - "5. Placement": step-5-placement.md
+      - "6. GPUs, power and facility": step-6-gpus-power.md
+      - "7. Cost of the four options": step-7-cost.md
+      - "8. Ranking and sensitivity": step-8-recommendation.md
+  - Assumptions register: assumptions.md
+  - Decision log:
+      - decisions/index.md
+      - "0001 Weighted pooling": decisions/0001-weighted-pooling.md
+      - "0002 Two-server minimum": decisions/0002-two-server-minimum.md
+      - "0003 Rental billing": decisions/0003-rental-billed-by-daily-profile.md
+      - "0004 Rental hardware": decisions/0004-rental-hardware-separate.md
+      - "0005 Medium reasoning default": decisions/0005-medium-reasoning-default.md
+      - "0006 Electricity tariff": decisions/0006-layered-electricity-tariff.md
+      - "0007 Servers kept ten years": decisions/0007-servers-kept-ten-years.md
+      - "0008 Compute gain": decisions/0008-compute-gain-default.md
+      - "0009 API price decline (open)": decisions/0009-api-price-decline.md
+  - Reference:
+      - Application types: application-types.md
+      - Global defaults: defaults.md
+      - Data sources and updates: data-sources.md
+      - Limitations: limitations.md
+      - "Annex A. Facility": annex-facility.md
+      - "Annex B. Hardware evidence": annex-hardware.md
+      - A simple example: simple-example.md
+      - Sources: sources.md
+  - Changelog: changelog.md

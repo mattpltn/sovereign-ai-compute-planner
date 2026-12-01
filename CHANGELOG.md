@@ -16,8 +16,20 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 - Costs, "What moves the ranking": a grid of API price decline (0%, 10%, default) against compute gain, and the API price decline above which the API is the cheapest option (found by bisection on the engine), also shown next to the cheapest option. The two assumptions stay separate settings.
 - Methodology: "Follow-up review of the DRC example (v0.11.1)" and a v0.11.1 row in the India example table.
 ### Changed
+- Documentation site regenerated on the fixed engine: worked example, assumptions register and step 8 (API decline grid and break-even). Decision log entries 0002, 0003, 0008 and 0009 updated: the N+1 and whole-unit rental points are resolved.
 - Minimum operations staff per owned site (`fte_min`): 2 to 4 FTE (assumption, Low). Platform, security and on-call cover for a national platform needs more than two people. DRC own + own data centre rises by about $0.9M.
 - DRC example portfolio, 10-year present value (v0.10.1 in brackets): API $4.31M ($4.43M), GPU rental $6.23M ($5.66M), own + colocation $6.65M ($5.78M), own + own data centre $8.28M ($7.41M). The API is cheapest only if its prices fall more than 9.7% a year.
+
+## [0.11.0] - 2026-12-01
+### Added
+- Documentation site (`docs/site/`, built with MkDocs Material, published at `/docs/` next to the app): one page per calculation step with the same layout (question, inputs, output, formula, code and tests, worked example, assumptions used, known limits, method text), a worked example that follows the default DRC portfolio through every step, reference pages (application types, defaults, data sources, limitations, annexes, sources) and the changelog.
+- Assumptions register (`docs/site/assumptions.md` and `assumptions.csv`): every default with its source, confidence, step, the effect on each option's 10-year total when moved by 20%, and the nearest value at which another option becomes cheapest.
+- Decision log (`docs/decisions/`): nine entries (pooling, two-server minimum, rental billing, rental hardware, medium reasoning default, electricity tariff layers, server life, compute gain, API price decline). Two are marked with open points from the review of v0.10.1.
+- `docs/build_site.py` generates the site from the method text, the catalogue and the engine; `--check` fails CI when the site is stale or a step names code or a test that no longer exists; `--refresh-example` re-freezes the worked example (`docs/worked_example.json`).
+- `docs/steps.yaml` (the shape of each step page, with known limits), `mkdocs.yml`, `requirements-docs.txt`, `tests/test_docs.py`.
+- Link to the documentation in the app footer.
+### Changed
+- Pages workflow also builds the documentation site; the tests workflow runs `python docs/build_site.py --check`.
 
 ## [0.10.1] - 2026-12-01
 ### Fixed

@@ -20,12 +20,16 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: {python-version: "3.11"}
-      - run: pip install -r requirements-dev.txt
+      - run: pip install -r requirements-dev.txt -r requirements-docs.txt
       - run: python -m pytest -q
       - name: Export static app (runs in the browser via WebAssembly)
         run: |
           mkdir -p /tmp/app && cp -r app.py engine data requirements.txt /tmp/app/
           shinylive export /tmp/app site
+      - name: Build the documentation site (served at /docs/)
+        run: |
+          python docs/build_site.py --check
+          mkdocs build --strict -d site/docs
       - uses: actions/upload-pages-artifact@v3
         with: {path: site}
   deploy:

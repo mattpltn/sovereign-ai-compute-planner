@@ -1,0 +1,186 @@
+# The calculation chain, one entry per step page of the documentation site (docs/site/).
+# Hand-written. docs/build_site.py adds the generated parts: worked example, assumption rows and method text.
+# `sections` are the numbers of the headings in docs/methodology_text.md that the page carries.
+# `defaults` are keys of data/catalogue/defaults.yaml (costs.<key> for the cost ranges). Every key must appear
+# in exactly one step (tests/test_docs.py), so the assumptions register can say where each one is used.
+# `code` entries are "file::symbol" and `tests` are test function names; build_site.py fails if one no longer exists.
+
+steps:
+  - slug: step-1-inputs
+    title: "Step 1. Inputs: the country and the applications"
+    sections: ["3"]
+    question: "What does the client plan to run, for how many people, and where?"
+    inputs: "Country (World Bank and other public data), applications (type, volume, data class, start year, growth), scenario (cautious, expected, aggressive)."
+    output: "A profile: one country record and a list of applications with volumes."
+    formula: "No arithmetic. Volumes are entered or sized from the country by the example rules."
+    defaults: [global_egdi_average, horizon_years, demand_growth, agri_volume_tolerance]
+    code:
+      - "engine/archetypes.py::build_profile"
+      - "engine/archetypes.py::example_portfolio"
+      - "engine/data.py::load_countries"
+    tests: [test_example_portfolio_sized_from_country, test_volume_warning, test_custom_template_parses_and_runs]
+    limits:
+      - "Country data are public statistics of different years and quality. Missing values show as no data and the tool falls back to defaults."
+      - "The example portfolio is sized by rough rules (shares and ratios, Low confidence) from population, labour force and trade. It is a starting point to edit, not a forecast."
+    worked: inputs
+
+  - slug: step-2-requests
+    title: "Step 2. Requests per day"
+    sections: ["4"]
+    question: "How many requests does each application send on a busy day, and over a year?"
+    inputs: "Volume (people with access, or items per day), the usage rate of the application type for the scenario, active days per year."
+    output: "Requests per active day and per year, per application."
+    formula: "requests per active day = volume x rate(scenario); annual requests = requests per active day x active days"
+    defaults: []
+    code:
+      - "engine/model.py::app_demand"
+      - "engine/model.py::demand_rows"
+    tests: [test_active_days_scale_annual_not_peak, test_population_basis_rates, test_evidence_based_rates, test_nontoken_workloads_use_active_days_v0111]
+    limits:
+      - "Other AI workloads (speech to text, vision, biometrics) take an active-days field (default 365, calendar days). The example court transcription uses 250 sitting days (assumption, Low). Other types keep 365 unless the client says otherwise."
+      - "Usage rates for several application types are scenario estimates (Low confidence), not observed rates."
+    worked: requests
+
+  - slug: step-3-tokens
+    title: "Step 3. Tokens per request"
+    sections: ["5"]
+    question: "How many tokens does one request cost, once retries, agent steps, reasoning and caching are counted?"
+    inputs: "Input, system prompt and output length of the type, reasoning tokens, agent steps, retries, cache hit share."
+    output: "Input, cached and output tokens per day, and daily equivalent output tokens."
+    formula: "daily equivalent tokens = output + (input - cached) x prefill weight"
+    defaults: [prefill_weight, tokens_per_user_day_ceiling, costs.cached_input_price_share]
+    code:
+      - "engine/model.py::app_demand"
+    tests: [test_agent_token_totals_include_retry, test_cached_input_is_priced, test_agent_multipliers_match_anthropic_ranges]
+    limits:
+      - "Tokens per request come from the application type, not from measured logs. Pilot logs should replace them before any commitment."
+    worked: tokens
+
+  - slug: step-4-peak
+    title: "Step 4. Peak load and pooling"
+    sections: ["6"]
+    question: "How much throughput must be ready at the busiest moment, and how much do applications share?"
+    inputs: "Daily equivalent tokens, peak share and window, burst, SLA headroom, seasonal factor; throughput per GPU for each model class."
+    output: "Peak equivalent tokens per second per model class, pooled across applications."
+    formula: "peak = daily eq x peak share / (window x 3,600) x burst x SLA x seasonal; pooled peak = sum of peaks x D, D = D_min + (1 - D_min) / sqrt(n_eff), never below the largest share"
+    defaults: [diversity_mode, diversity_factor, diversity_factor_min, production_derating, throughput_uncertainty, gpu_threshold]
+    code:
+      - "engine/model.py::size_tier"
+      - "engine/model.py::diversity"
+      - "engine/model.py::throughput"
+    tests: [test_diversity_scales_with_number_of_apps, test_review_fixes_v0101, test_response_speed_changes_gpus, test_throughput_uncertainty_widens_gpu_range]
+    limits:
+      - "The floor of the pooling factor (D_min = 0.6) is an assumption (Low confidence). See decision 0001."
+      - "Throughput per GPU mixes measured benchmarks and derived figures. The small (8B) model on B200 is derived from the 70B figure and is conservative; the medium reasoning model is measured. Together they are under 0.3 GPU of load in the DRC example."
+    worked: peak
+
+  - slug: step-5-placement
+    title: "Step 5. Placement: which options are allowed"
+    sections: ["7"]
+    question: "Given the data class of each application, where may it run?"
+    inputs: "Data class (1 to 4), the class to tier mapping, grid reliability, local provider availability."
+    output: "A tier per application and the options it may use. Since v0.9 the results do not enforce this: they carry a note."
+    formula: "No arithmetic. A lookup from data class to tier, then thresholds on facility size."
+    defaults: [class_to_tier, tiers, weak_grid_outages_threshold, weak_grid_firm_share_threshold, step1_max_facility_mw, step3_min_facility_mw]
+    code:
+      - "engine/model.py::effective_placement"
+      - "engine/model.py::grid_weak"
+      - "engine/model.py::step_for"
+    tests: [test_grid_from_outages_then_firm_share, test_weak_grid_forces_air_cooled, test_steps_thresholds, test_unknown_grid_never_ok]
+    limits:
+      - "The tool does not decide which options are allowed. The results carry a note: the client must check its data protection and sector rules."
+    worked: placement
+
+  - slug: step-6-gpus-power
+    title: "Step 6. GPUs, power and facility"
+    sections: ["8", "10"]
+    question: "How many GPUs and servers cover the peak, how much power do they draw, and what does the building cost?"
+    inputs: "Pooled peak per model class, tokens per second per GPU, hardware profile, country PUE and build cost, electricity tariff."
+    output: "GPUs, servers, IT kW, facility kW, energy (MWh), facility build cost."
+    formula: "GPUs = roundup(peak / tokens per second per GPU); IT kW = GPUs x kW per GPU; facility kW = IT kW x PUE"
+    defaults: [facility_mode, pue, idle_power_fraction, dense_profile_min_it_mw, facility_buffer, costs.electricity_usd_kwh, costs.facility_capex_usd_per_mw_it, facility, colocation]
+    code:
+      - "engine/model.py::size_tier"
+      - "engine/model.py::facility_for"
+      - "engine/options.py::_hardware"
+    tests: [test_gpus_match_excel, test_facility_mw_matches_excel, test_facility_by_country_and_cooling, test_electricity_tariff_layers_v0920, test_large_model_needs_a_full_copy_v0921]
+    limits:
+      - "Backup fuel on weak grids is not costed."
+      - "Colocation prices outside North America, Europe, Latin America and the main Asia-Pacific markets are regional assumptions (Low confidence). Replace them with a local quote."
+      - "The colocation price is per kW of contracted IT load and excludes metered energy, which is charged on top. The bill line says so (v0.11.1)."
+    worked: gpus
+
+  - slug: step-7-cost
+    title: "Step 7. Cost of the four options over 10 years"
+    sections: ["11", "11a"]
+    question: "What does each delivery option cost year by year, discounted to today?"
+    inputs: "Yearly sizing, prices (API per token, GPU per hour, server and facility capex), operations costs, price declines, compute gain, discount rate."
+    output: "Present value per option, split into parts, and a bill of materials: every cost as quantity times unit price."
+    formula: "present value = sum over years of yearly cost x 1 / (1 + discount rate)^(year - 1)"
+    defaults:
+      - discount_rate
+      - price_decline
+      - api_price_decline
+      - hw_price_decline
+      - compute_gain_per_year
+      - api_reference
+      - api_reference_prices
+      - api_prices_fallback
+      - api_reference_models
+      - model_names
+      - api_commit_discount
+      - costs.api_price_multiplier
+      - gpu_rental_reference
+      - gpu_rental_mode
+      - gpu_rental_multipliers
+      - gpu_rental_unit
+      - on_demand_utilisation
+      - rental_fte_min
+      - rental_gpus_per_fte
+      - cloud_overhead_share
+      - costs.gpu_hour_multiplier
+      - costs.gpu_capex_multiplier
+      - owned_infra_share
+      - maintenance_share
+      - maintenance_after_warranty_multiplier
+      - staff_mode
+      - fte_min
+      - gpus_per_fte
+      - fte_per_owned_tier
+      - cost_per_fte_usd
+      - software_stack
+      - gpu_refresh_years
+      - server_life_years
+      - server_end_policy
+      - resale_share
+      - min_servers_owned
+      - idle_sharing_share
+      - idle_sharing_price_share
+    code:
+      - "engine/options.py::evaluate"
+      - "engine/options.py::_billed_hours"
+      - "engine/options.py::_on_demand_utilisation"
+      - "engine/options.py::_with_rental"
+      - "engine/options.py::compare"
+    tests: [test_bill_of_materials_reconciles_v0100, test_rental_carries_operations_costs, test_resale_at_auction_and_auto_policy, test_compute_gain_lowers_rental_and_owned_costs, test_discounting_and_growth, test_fleet_covers_need_and_refreshes, test_n_plus_one_covers_the_loss_of_the_largest_server_without_overbuilding_v0111, test_on_demand_fleet_rounds_up_to_whole_rentable_units_v0111, test_upfront_includes_network_allowance_v0111]
+    limits:
+      - "N+1 redundancy is off by default. The two-server floor is not N+1: in the DRC example years 1 to 5 run three servers at 85% to 100% of peak, and losing one leaves 67%. With the option on, N+1 means the fleet still meets the need after losing its largest server (decision 0002)."
+      - "Staffing for owned options: 4 FTE as a minimum (since v0.11.1) plus 1 per 100 GPUs, Low confidence. Platform, security and on-call cover for a national platform needs more than two people."
+      - "Compute gain (25% a year, hardware only) and API price decline (20% a year) are both Low or Medium confidence and drive the ranking."
+    worked: options
+
+  - slug: step-8-recommendation
+    title: "Step 8. Reading the result: ranking and sensitivity"
+    sections: ["12"]
+    question: "Which option is cheapest, and what would change that?"
+    inputs: "Present value of the four options, and the sensitivity runs (API price reference, compute gain, reserved rental)."
+    output: "A ranking, a range, and the assumptions that flip it."
+    formula: "cheapest = min of present value over the four options; the sensitivity reruns the same engine with one input changed"
+    defaults: []
+    code:
+      - "engine/options.py::compare"
+      - "engine/options.py::_sensitivity"
+    tests: [test_all_modes_and_winner_flag_present, test_spare_capacity_rows_are_api_cheapest, test_review_fixes_v0101, test_api_decline_grid_and_break_even_v0111]
+    limits:
+      - "The ranking depends on the API price decline. In the DRC example the API is cheapest only above 9.7% a year at the default compute gain; below that, GPU rental is cheaper. The step shows the grid and the break-even. See decision 0009."
+    worked: ranking
