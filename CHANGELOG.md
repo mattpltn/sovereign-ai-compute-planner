@@ -5,9 +5,13 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.6] - 2026-12-01
+### Changed
+- The headline always states that GPU rental depends on the compute-gain assumption: the gain set in Setup, the cost of rental at 0% gain and, if it changes, the cheapest option at 0%. In 0.11.5 the sentence appeared only when rental was cheapest or the winner flipped at 0%, so the Madagascar example showed nothing.
+
 ## [0.11.5] - 2026-12-01
 ### Added
-- The headline now states that GPU rental depends on the compute-gain assumption: the gain set in Setup, the cost of rental at 0% gain and, if it changes, the cheapest option at 0%. It shows whenever the gain is above 0%, not only when rental wins.
+- The headline now says when GPU rental depends on the compute-gain assumption: if rental is the cheapest option, or the cheapest option changes when the gain is 0%, it states the gain set in Setup, the cost of rental at 0% and the cheapest option at 0%.
 - When N+1 is off, the Costs tab says what share of the peak need is still served if one server fails in the worst year, and that backup power is not costed.
 - Decision 0010 (open): inputs to confirm with the client (copilot volume, court audio hours, cost per FTE).
 
