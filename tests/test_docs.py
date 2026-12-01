@@ -1,0 +1,58 @@
+"""Guards for the documentation site (docs/build_site.py). The full freshness check, which runs the engine for the
+assumptions register, is `python docs/build_site.py --check` (CI). These tests are the quick ones."""
+import importlib.util
+import re
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _site():
+    spec = importlib.util.spec_from_file_location("build_site", ROOT / "docs" / "build_site.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+def test_every_default_is_assigned_to_exactly_one_step():
+    m = _site()
+    d = m.load_defaults()
+    keys = [k for k, _ in m.flat_defaults(d)]
+    steps = yaml.safe_load((ROOT / "docs" / "steps.yaml").read_text())["steps"]
+    assigned = [k for st in steps for k in st["defaults"]]
+    assert sorted(assigned) == sorted(set(assigned)), "a default is listed in two steps"
+    assert not set(keys) - set(assigned), f"defaults without a step: {sorted(set(keys) - set(assigned))}"
+    assert not set(assigned) - set(keys), f"steps name defaults that do not exist: {sorted(set(assigned) - set(keys))}"
+
+
+def test_step_code_and_test_references_exist():
+    assert _site().check_references() == []
+
+
+def test_every_methodology_section_reaches_a_page():
+    m = _site()
+    sec = m.split_sections()
+    steps = yaml.safe_load((ROOT / "docs" / "steps.yaml").read_text())["steps"]
+    used = {s for st in steps for s in st["sections"]} | {"pre", "summary", "1", "2", "9", "13", "14", "15", "16", "17", "annex-a", "annex-b"}
+    assert not set(sec) - used, f"method sections that no page carries: {sorted(set(sec) - used)}"
+
+
+def test_worked_tables_render_with_numbers():
+    m = _site()
+    x = m.context()
+    for name, fn in m.WORKED.items():
+        text = fn(x)
+        assert len(text) > 100, name
+        assert not re.search(r"\bnan\b|\binf\b", text, re.I), f"{name} shows nan or inf"
+    # The frozen example must reproduce a sane ranking: four options, all positive.
+    pv = x["tot"]["pv"]
+    assert set(pv) == set(m.OPTIONS) and all(v > 0 for v in pv.values())
+
+
+def test_decisions_state_their_status_and_evidence():
+    for f in sorted((ROOT / "docs" / "decisions").glob("*.md")):
+        t = f.read_text()
+        assert re.search(r"\*\*Status:\*\*", t), f.name
+        assert "## Decision" in t or "**Status:** open" in t, f.name

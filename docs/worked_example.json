@@ -1,0 +1,130 @@
+{
+ "apps": [
+  {
+   "data_class": 3,
+   "growth": 0.02,
+   "growth_note": "Civil service headcount growth (assumption, Low). No adoption ramp: the copilot reaches all staff in year 1.",
+   "name": "Civil servant copilot",
+   "start_year": 1,
+   "type": "staff_copilot",
+   "uid": "a0",
+   "volume": 1100000
+  },
+  {
+   "data_class": 2,
+   "growth": 0.25,
+   "growth_note": "Adoption ramp of a new public service (assumption, Low).",
+   "name": "National services assistant",
+   "population_basis": "users",
+   "start_year": 2,
+   "type": "citizen_assistant",
+   "uid": "a1",
+   "volume": 440000
+  },
+  {
+   "data_class": 2,
+   "growth": 0.2,
+   "growth_note": "Adoption ramp as more farmers use the service (assumption, Low).",
+   "name": "Agriculture advisory",
+   "population_basis": "users",
+   "start_year": 2,
+   "type": "agriculture_advisory",
+   "uid": "a2",
+   "volume": 1100000
+  },
+  {
+   "data_class": 3,
+   "growth": 0.0,
+   "growth_note": "No growth: volume follows registry transactions, all processed from year 1 (assumption, Low).",
+   "name": "Land registry intake",
+   "start_year": 1,
+   "type": "document_extraction",
+   "uid": "a3",
+   "volume": 37000
+  },
+  {
+   "data_class": 4,
+   "growth": 0.05,
+   "growth_note": "Trade growth (assumption, Low).",
+   "name": "Customs risk agent",
+   "start_year": 2,
+   "type": "process_agent",
+   "uid": "a4",
+   "volume": 3900
+  },
+  {
+   "data_class": 2,
+   "growth": 0.1,
+   "growth_note": "More analysts and tasks over time (assumption, Low).",
+   "name": "Legal research",
+   "start_year": 3,
+   "type": "research_agent",
+   "uid": "a5",
+   "volume": 1100
+  },
+  {
+   "data_class": 3,
+   "growth": 0.0,
+   "growth_note": "No growth: court hearing hours are stable (assumption, Low).",
+   "name": "Court transcription",
+   "processing": "batch",
+   "start_year": 1,
+   "type": "speech_to_text",
+   "uid": "a6",
+   "volume": 1600
+  },
+  {
+   "data_class": 4,
+   "growth": 0.0,
+   "growth_note": "No growth: enrolments follow population registration, stable (assumption, Low).",
+   "name": "ID enrolment deduplication",
+   "start_year": 1,
+   "type": "biometric_dedup",
+   "uid": "a7",
+   "volume": 7700
+  }
+ ],
+ "country": {
+  "_sources": {
+   "agri_employment_share": "World Bank API SL.AGR.EMPL.ZS, 2025",
+   "agri_workers_est": "derived: employed labour force x ILO modeled agriculture share of employment, 2025",
+   "electricity_usd_kwh": "Doing Business price of electricity, small commercial customer, 2019: old, likely high for a data centre (S128)",
+   "firms_with_outages_share": "World Bank API IC.ELC.OUTG.ZS, 2024",
+   "internet_share": "World Bank API IT.NET.USER.ZS, 2024",
+   "labour_force": "World Bank API SL.TLF.TOTL.IN, 2025",
+   "merch_exports_usd": "World Bank API TX.VAL.MRCH.CD.WT, 2025",
+   "merch_imports_usd": "World Bank API TM.VAL.MRCH.CD.WT, 2025",
+   "outages_per_month": "World Bank API IC.FRM.INFRA.IN2, 2013",
+   "population": "World Bank API SP.POP.TOTL, 2025",
+   "rural_population": "World Bank API SP.RUR.TOTL, 2025",
+   "unemployment_share": "World Bank API SL.UEM.TOTL.ZS, 2025"
+  },
+  "agri_employment_share": 0.585244697326526,
+  "agri_workers_est": 21934305.085500773,
+  "electricity_usd_kwh": 0.1,
+  "firms_with_outages_share": 0.7736276245,
+  "income": "Low income",
+  "internet_share": 0.1967350006,
+  "labour_force": 39217778,
+  "merch_exports_usd": 32100000000,
+  "merch_imports_usd": 28100000000,
+  "name": "Congo, Dem. Rep.",
+  "outages_per_month": 12.3,
+  "population": 112832473,
+  "region": "Sub-Saharan Africa ",
+  "rural_population": 61929724,
+  "unemployment_share": 0.044340000000000004
+ },
+ "frozen_on": "2026-12-01",
+ "iso": "COD",
+ "notes": [
+  "Civil servant copilot: 1,100,000 = 50% of civil servants get access (~2,300,000 civil servants (estimated as 2% of population)); starts year 1, +2% per year.",
+  "National services assistant: 440,000 = 2% of internet users register in the first year (~22,000,000 internet users); starts year 2, +25% per year.",
+  "Agriculture advisory: 1,100,000 = 5% of agricultural workers onboarded through extension or cooperatives (~22,000,000 agricultural workers (ILO modeled)); starts year 2, +20% per year.",
+  "Land registry intake: 37,000 = 1 document per working day per 3,000 people (~110,000,000 people); starts year 1, +0% per year.",
+  "Customs risk agent: 3,900 = 16 declarations per $1 million of merchandise trade a year (WCO, WTO), over 250 working days (~60,000,000,000 US$ of merchandise imports and exports a year); starts year 2, +5% per year.",
+  "Legal research: 1,100 = 0.05% of civil servants are legal or policy analysts with access (~2,300,000 civil servants (estimated as 2% of population)); starts year 3, +10% per year.",
+  "Court transcription: 1,600 = 1 hour of hearings recorded per day per 70,000 people (~110,000,000 people); starts year 1, +0% per year.",
+  "ID enrolment deduplication: 7,700 = 2.5% of the population enrols each year (births and new adults), spread over 365 days (~110,000,000 people); starts year 1, +0% per year."
+ ]
+}

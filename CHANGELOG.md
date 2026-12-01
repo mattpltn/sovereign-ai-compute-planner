@@ -5,6 +5,17 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-01
+### Added
+- Documentation site (`docs/site/`, built with MkDocs Material, published at `/docs/` next to the app): one page per calculation step with the same layout (question, inputs, output, formula, code and tests, worked example, assumptions used, known limits, method text), a worked example that follows the default DRC portfolio through every step, reference pages (application types, defaults, data sources, limitations, annexes, sources) and the changelog.
+- Assumptions register (`docs/site/assumptions.md` and `assumptions.csv`): every default with its source, confidence, step, the effect on each option's 10-year total when moved by 20%, and the nearest value at which another option becomes cheapest.
+- Decision log (`docs/decisions/`): nine entries (pooling, two-server minimum, rental billing, rental hardware, medium reasoning default, electricity tariff layers, server life, compute gain, API price decline). Two are marked with open points from the review of v0.10.1.
+- `docs/build_site.py` generates the site from the method text, the catalogue and the engine; `--check` fails CI when the site is stale or a step names code or a test that no longer exists; `--refresh-example` re-freezes the worked example (`docs/worked_example.json`).
+- `docs/steps.yaml` (the shape of each step page, with known limits), `mkdocs.yml`, `requirements-docs.txt`, `tests/test_docs.py`.
+- Link to the documentation in the app footer.
+### Changed
+- Pages workflow also builds the documentation site; the tests workflow runs `python docs/build_site.py --check`.
+
 ## [0.10.1] - 2026-12-01
 ### Fixed
 - Pooling: the factor counted applications, so small applications lowered the portfolio peak (DRC year 1 to 2) and the portfolio could be smaller than its largest application (copilot alone 48 rented GPUs, portfolio 40). Now weighted by size (effective number of applications), never below the largest application.
