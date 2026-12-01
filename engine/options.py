@@ -190,6 +190,9 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     rm = d["gpu_rental_multipliers"]["value"][rent_ref]
     rate = base_rate * (rm["reserved"] if not q.get("gpu_hour_usd") else 1.0)       # rented all year (and API fallback)
     rate_od = base_rate * (rm["on_demand"] if not q.get("gpu_hour_usd") else 1.0)   # rented only when needed
+    hs = hw.get("gpu_hour_usd_hyperscaler")   # a profile may carry its own hyperscaler rates (H100, v0.11.9)
+    if hs and rent_ref == "hyperscaler" and not q.get("gpu_hour_usd"):
+        rate, rate_od = hs["reserved"] * cp["hour_mult"], hs["on_demand"] * cp["hour_mult"]
     od_cap = d["on_demand_utilisation"]["value"]
     # Smallest rentable unit: a hyperscaler rents whole servers (8-GPU HGX, 72-GPU rack), a neocloud single GPUs.
     unit = d["gpu_rental_unit"]["value"][rent_ref]

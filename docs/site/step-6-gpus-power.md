@@ -166,7 +166,7 @@ The user can force a profile in Setup.
 | P3 | HGX B200 8-GPU, air-cooled | Air | 60 | 2.0 | 1,051 / 1,461 / 4,852 (measured) | 2,352 / 3,981 / 5,994 (measured) | 8,000 / 12,000 / 18,000 (derived, derated) | 3.69 | 50,000 | 4500 | yes |
 | P4 | HGX B300 8-GPU, liquid-cooled | Liquid | 122 | 1.9 | 1,051 / 1,461 / 4,852 (measured) | 2,352 / 3,981 / 5,994 (measured) | 8,000 / 12,000 / 18,000 (derived, derated) | 4.81 | 60,000 | 4500 | no |
 | P2 | GB300 NVL72, liquid-cooled rack | Liquid | 130 | 2.1 | 3,404 / 5,667 / 8,552 (measured) | 2,890 / 4,893 / 7,366 (measured) | 12,000 / 16,000 / 18,370 (derived, derated) | 4.92 | 65,000 | 4500 | no |
-| P0 | H100 80GB, single-GPU cloud instance (rental only) | Air | 41 | 1.3 | 488 / 639 / 1,241 (derived, derated) | 899 / 1,505 / 2,323 (derived, derated) | 3,900 / 6,240 / 9,360 (derived, derated) | 2.0 | 30,000 | 4500 | yes |
+| P0 | H100 80GB, single-GPU cloud instance (rental only) | Air | 41 | 1.3 | 488 / 639 / 1,241 (derived, derated) | 899 / 1,505 / 2,323 (derived, derated) | 3,900 / 6,240 / 9,360 (derived, derated) | 3.1 | 30,000 | 4500 | yes |
 
 Throughput figures come from independent, open benchmarks run at a fixed **interactivity** (output speed seen by each user): about 90-95 tokens/s per user for the large reasoning model and about 75 for the medium model, from SemiAnalysis InferenceX [S44]; small-model figures from MLPerf Inference v5.1 [S45] or derived (marked). Power per GPU is implied by the benchmark's tokens per MW or taken from the vendor's system rating. Measured figures are used as they are; the production derating (0.6) applies only to derived figures (Section 8).
 

@@ -1155,3 +1155,13 @@ def test_rented_gpus_come_in_whole_model_copies_v0111():
     e = _eval([dict(COP, uid="cop", volume=50000)], {"cop": {"start_year": 1, "growth": 0.1}}, "P0")
     rented = [s["gpus_rented"] for s in e["sizing"].values() if s["gpus_rented"]]
     assert rented and all(n % 2 == 0 for n in rented), rented
+
+
+def test_h100_profile_prices_neocloud_and_hyperscaler_separately_v0119():
+    """Neocloud H100 follows the market index ($3.10, S133); the hyperscaler rates stay at the AWS and Azure list prices."""
+    apps = [dict(COP, uid="cop", volume=40000)]
+    meta = {"cop": {"start_year": 1, "growth": 0.0}}
+    hs = _eval(apps, meta, "P0", finance={"gpu_rental_reference": "hyperscaler"})
+    nc = _eval(apps, meta, "P0", finance={"gpu_rental_reference": "neocloud"})
+    assert round(hs["gpu_hour"], 3) == 4.432 and round(hs["gpu_hour_on_demand"], 2) == 7.12
+    assert round(nc["gpu_hour"], 2) == 3.10 and round(nc["gpu_hour_on_demand"], 2) == 3.10

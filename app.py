@@ -256,7 +256,7 @@ setup_panel = ui.nav_panel(
             col_widths=[6, 6]),
         ui.p("Costs are shown as present value over 10 years. Growth is set per application. Price decline applies to API "
              "tokens, GPU rental and GPU purchases. Newer hardware: servers bought or refreshed in later years, and rented GPUs, "
-             "do more work for the same spend, measured per dollar (Epoch AI: +40% per year in FLOP/s per dollar, +18% in memory bandwidth; SemiAnalysis InferenceX: 35% to 55% a year between Hopper and Blackwell). A GPU of a later year is a year-1 equivalent, not a literal instance.",
+             "do more work for the same spend, measured per dollar (Epoch AI: +40% per year in FLOP/s per dollar, +18% in memory bandwidth; SemiAnalysis InferenceX: 1.4x to 2.2x per dollar from H200 to B200). A GPU of a later year is a year-1 equivalent, not a literal instance.",
              class_="hint"),
     ),
     ui.card(
@@ -501,7 +501,7 @@ saved_panel = ui.nav_panel(
     ui.card(ui.card_header("Saved versions (this browser)"), ui.output_ui("saved_list_ui")),
 )
 
-APP_VERSION = "0.11.7"
+APP_VERSION = "0.11.9"
 SCENARIO_SCHEMA = "0.9"  # layout of the saved scenario file, not the app version; loading ignores both fields
 
 app_ui = ui.page_navbar(
