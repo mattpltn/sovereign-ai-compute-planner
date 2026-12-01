@@ -26,7 +26,7 @@
 | dense_profile_min_it_mw | 1 | analyst | Below this IT load, a 130 kW liquid-cooled rack is not worth it; use air-cooled |
 | maintenance_share | 0.05 | analyst | Share of capex per year |
 | staff_mode | scaled | method | scaled: FTE = minimum + GPUs / GPUs per FTE; flat: v0.1 constant |
-| fte_min | 2 | assumption | Operations staff per owned site (one site per tier) |
+| fte_min | 4 | assumption (confidence Low) | Operations staff per owned site (one site per tier). Raised from 2 to 4 in v0.11.1: a national platform needs platform, security and on-call cover, which two people cannot give around the clock (review of v0.10.1 suggested 4 to 6). Replace with the client's own staffing plan |
 | gpus_per_fte | 100 | assumption | One additional FTE per ~100 GPUs |
 | fte_per_owned_tier | 4 | analyst | Used only in flat mode (v0.1 parity) |
 | cost_per_fte_usd | 60000 | analyst | Local market; override if known |

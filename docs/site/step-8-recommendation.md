@@ -9,29 +9,43 @@
 | Output | A ranking, a range, and the assumptions that flip it. |
 | Formula | `cheapest = min of present value over the four options; the sensitivity reruns the same engine with one input changed` |
 | Code | `engine/options.py::compare`<br>`engine/options.py::_sensitivity` |
-| Tests | `test_all_modes_and_winner_flag_present`<br>`test_spare_capacity_rows_are_api_cheapest`<br>`test_review_fixes_v0101` |
+| Tests | `test_all_modes_and_winner_flag_present`<br>`test_spare_capacity_rows_are_api_cheapest`<br>`test_review_fixes_v0101`<br>`test_api_decline_grid_and_break_even_v0111` |
 
 ## Worked example
 
-The cheapest option is **API** at $4,430,058.
+The cheapest option is **API** at $4,305,291.
 
 The tool reruns the engine with one input changed:
 
 | API price reference | API, 10-year cost |
 |---|---|
-| hyperscaler (default) | $4,430,058 |
-| open_market | $3,813,205 |
-| frontier | $7,760,011 |
+| hyperscaler (default) | $4,305,291 |
+| open_market | $3,688,438 |
+| frontier | $7,635,244 |
 
 | Compute gain a year | API | GPU rental | Own + colo | Own + own DC |
 |---|---|---|---|---|
-| 0% | $4,430,058 | $9,279,934 | $6,613,589 | $8,813,550 |
-| 10% | $4,430,058 | $7,153,973 | $6,429,753 | $7,859,101 |
-| 25% (default) | $4,430,058 | $5,658,067 | $5,783,738 | $7,407,847 |
+| 0% | $4,305,291 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 10% | $4,305,291 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 25% (default) | $4,305,291 | $6,228,839 | $6,653,365 | $8,277,474 |
 
-Reserving the rented peak all year would cost $12,976,056 for GPU rental.
+Reserving the rented peak all year would cost $9,908,031 for GPU rental.
 
-The API price decline (default 20% a year) is not in this table. It decides the winner here: see [decision 0009](decisions/0009-api-price-decline.md).
+API price decline against compute gain. The two are separate assumptions: compute gain is hardware only, API price decline also covers cheaper models and competition:
+
+| API price decline a year | Compute gain a year | API | GPU rental | Own + colo | Own + own DC |
+|---|---|---|---|---|---|
+| 0% | 0% | $9,276,134 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 0% | 10% | $9,276,134 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 0% | 25% (default) | $9,276,134 | $6,228,839 | $6,653,365 | $8,277,474 |
+| 10% | 0% | $6,163,437 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 10% | 10% | $6,163,437 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 10% | 25% (default) | $6,163,437 | $6,228,839 | $6,653,365 | $8,277,474 |
+| 20% (default) | 0% | $4,305,291 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 20% (default) | 10% | $4,305,291 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 20% (default) | 25% (default) | $4,305,291 | $6,228,839 | $6,653,365 | $8,277,474 |
+
+The API is the cheapest option only if its prices fall more than **9.7% a year** (default 20%), everything else as set. Below that, another option is cheaper. See [decision 0009](decisions/0009-api-price-decline.md).
 
 
 ## Assumptions used in this step
@@ -41,7 +55,7 @@ No default of its own. The usage rates and sizes of the application types carry 
 
 ## Known limits and open points
 
-- The ranking depends on the API price decline. In the DRC example the API is cheapest only above about 13% a year; below that, GPU rental or own + colocation is cheaper. See decision 0009.
+- The ranking depends on the API price decline. In the DRC example the API is cheapest only above 9.7% a year at the default compute gain; below that, GPU rental is cheaper. The step shows the grid and the break-even. See decision 0009.
 
 
 ## Method

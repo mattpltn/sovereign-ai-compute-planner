@@ -111,17 +111,21 @@ def _daily_profile(p, dem, nt, eff):
         tot += w
         P += w * 10 / 24
         W += w * 10
-        A_ += w * 365
+        A_ += w * x.get("active_days", 365)
     if not tot:
         return dict(share=10 / 24, window=10.0, days=365.0)
     return dict(share=P / tot, window=W / tot, days=A_ / tot)
 
 
-def _billed_hours(work_h, u, floor_gpus, peak_gpus, prof):
-    """On-demand GPU-hours billed in a year, from a busy window and the rest of the day (v0.10.1)."""
+def _billed_hours(work_h, u, floor_gpus, peak_gpus, prof, unit=1):
+    """On-demand GPU-hours billed in a year, from a busy window and the rest of the day (v0.10.1).
+
+    The rented fleet in each period is rounded up to whole rentable units (v0.11.1): a hyperscaler rents an 8-GPU
+    server, so a need of 8.2 GPUs bills 16."""
     days, win, share = prof["days"], prof["window"], prof["share"]
     per_day = work_h / days                           # GPU-hours of work on an active day
-    fleet = lambda work, hours: min(peak_gpus, max(floor_gpus, work / (hours * u)))
+    unit = max(int(unit), 1)
+    fleet = lambda work, hours: min(peak_gpus, max(floor_gpus, _roundup(work / (hours * u) / unit - 1e-9) * unit))
     active = days * (win * fleet(per_day * share, win) + (24 - win) * fleet(per_day * (1 - share), 24 - win))
     return min(peak_gpus * 8760, active + (365 - days) * 24 * floor_gpus)
 
@@ -173,7 +177,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     dec_api, dec_hw = pick("api_price_decline"), pick("hw_price_decline")
     cg = pick("compute_gain_per_year")                       # inference capacity per GPU of a newer purchase
     infra = d["owned_infra_share"]["value"]
-    spare = 1 if getattr(p, "redundancy", False) else 0      # N+1: one spare server whenever servers are needed
+    spare = 1 if getattr(p, "redundancy", False) else 0      # N+1: the fleet meets the need without its largest server
     min_srv = int(d.get("min_servers_owned", {}).get("value", 1))   # never a single point of failure (v0.10.1)
     R = int(d["gpu_refresh_years"]["value"])
     idle = d["idle_power_fraction"]["value"]
@@ -226,7 +230,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         for w in ny:
             ap = (nt_meta.get(w["id"]) or {}).get("api_price") or {}
             if ap.get("available", True) and scenario in ap:
-                api_nt += w["units_per_day"] * 365 * ap[scenario]
+                api_nt += w["units_per_day"] * w["active_days"] * ap[scenario]
             elif w["gpu_hours_day"]:
                 no_api_gpus += w["peak_gpus"] if w["mode"] == "Interactive" else w["gpu_hours_day"] / 24
         below = no_api_gpus < d["gpu_threshold"]["value"]      # tiny work runs on existing servers, as elsewhere
@@ -249,19 +253,31 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
     # at the same price per GPU. Sizing (sz[y]["gpus"]) is in year-1 GPUs.
     gain = {y: (1 + cg) ** (y - 1) for y in yrs}
     for y in yrs:
-        sz[y]["gpus_rented"] = (max(floor_gpus, _roundup(_roundup(sz[y]["gpus"] / gain[y]) / inst) * inst)
+        # Rented in whole model copies as well as whole rentable units (v0.11.1): a 70B model needs 2 H100 per copy,
+        # so 3.2 GPUs of need rent 4, not 5 (floor_gpus is the smallest fleet that is a whole number of both).
+        sz[y]["gpus_rented"] = (max(floor_gpus, _roundup(_roundup(sz[y]["gpus"] / gain[y]) / floor_gpus) * floor_gpus)
                                 if sz[y]["gpus"] else 0)
 
     # Owned fleet: whole servers bought when the pooled need exceeds the installed capacity; each cohort is
     # replaced after the refresh period if still needed, by newer servers that do more per GPU. Never sold.
     cohorts, fleet, sold = [], {}, {}
+
+    def _cap(cs):
+        return sum(n * k * gain[b] for b, n in cs)
+
+    def _covers(cs, need):
+        """The fleet meets the need; with redundancy, it still does after losing its largest server (N+1, v0.11.1)."""
+        biggest = max((k * gain[b] for b, n in cs if n), default=0.0)
+        return _cap(cs) - spare * biggest >= need - 1e-9
+
     for y in yrs:
         sold[y] = sum(n * k * capex_gpu * price[b] for b, n in cohorts if y - b >= max(life, R)) * resale
         aged_out = sum(n for b, n in cohorts if y - b >= max(life, R))   # end of life (or sold) this year
         cohorts = [(b, n) for b, n in cohorts if y - b < max(life, R)]
-        need_cap = (sz[y]["gpus"] + spare * k * gain[y]) if sz[y]["gpus"] else 0
-        have_cap = sum(n * k * gain[b] for b, n in cohorts)
-        buy = _roundup((need_cap - have_cap) / (k * gain[y])) if need_cap > have_cap + 1e-9 else 0
+        need_cap = sz[y]["gpus"] if sz[y]["gpus"] else 0     # in year-1 GPUs; N+1 is checked on the fleet, not added here
+        buy = 0
+        while need_cap and not _covers(cohorts + ([(y, buy)] if buy else []), need_cap):
+            buy += 1                                         # one newer server at a time, until the need is covered
         if need_cap and sum(n for _, n in cohorts) + buy < min_srv:
             buy = min_srv - sum(n for _, n in cohorts)       # at least min_srv servers whenever servers are needed
         if buy:
@@ -270,7 +286,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         # paying double maintenance, licences, power and space for servers newer ones have made redundant (v0.9.13).
         retired = 0
         for b_, n_ in sorted(cohorts):
-            if (y - b_ >= R and need_cap and sum(n * k * gain[bb] for bb, n in cohorts if (bb, n) != (b_, n_)) >= need_cap - 1e-9
+            if (y - b_ >= R and need_cap and _covers([c_ for c_ in cohorts if c_ != (b_, n_)], need_cap)
                     and sum(n for _, n in cohorts) - n_ >= min_srv):
                 cohorts.remove((b_, n_))
                 retired += n_
@@ -279,7 +295,8 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
         cap = sum(n * k * gain[b] for b, n in cohorts)
         old = sum(n for b, n in cohorts if y - b >= R)       # past the refresh period: kept, out of warranty
         replaced = min(buy, aged_out)                        # purchases that replace servers at end of life
-        fleet[y] = dict(servers=active, gpus=active * k, buy=buy, replaced=replaced, aged_out=aged_out, retired=retired, capacity=cap, gpus_old=old * k)
+        fleet[y] = dict(servers=active, gpus=active * k, buy=buy, replaced=replaced, aged_out=aged_out, retired=retired, capacity=cap, gpus_old=old * k,
+                        largest_server=max((k * gain[b] for b, n in cohorts if n), default=0.0))
     peak_it_kw = max((f["gpus"] for f in fleet.values()), default=0) * kw_gpu
     first = next((y for y in yrs if fleet[y]["gpus"]), None)
     # Own data centre: built once, in the first year of use, for the peak installed IT load plus a spare buffer.
@@ -325,7 +342,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
             if ap.get("available", True) and scenario in ap:
                 u_ = (ap.get("unit") or "per unit").replace("per ", "", 1)
                 u_ = u_ if u_.endswith("s") else u_ + "s"
-                line("API", y, "per-unit APIs", nt_name.get(w["id"], w["id"]), w["units_per_day"] * 365,
+                line("API", y, "per-unit APIs", nt_name.get(w["id"], w["id"]), w["units_per_day"] * w["active_days"],
                      u_, ap[scenario] * price_api[y] * api_disc)
         if s["api_fb_gpus"]:
             fbh = s["api_fb_gpus"] * 8760
@@ -354,7 +371,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
             # the fleet is never below the GPUs kept running, and never above the peak fleet. Before, billed hours
             # were the larger of the GPUs kept running and the work: the reserved GPUs were assumed to absorb the
             # peaks for free.
-            hrs = _billed_hours(work_h, od_util, floor_gpus, s["gpus_rented"], prof) if s["gpus_rented"] else 0.0
+            hrs = _billed_hours(work_h, od_util, floor_gpus, s["gpus_rented"], prof, floor_gpus) if s["gpus_rented"] else 0.0
             capped = s["gpus_rented"] * 8760 * rate <= floor_h * rate + (hrs - floor_h) * rate_od
             rent = min(s["gpus_rented"] * 8760 * rate, floor_h * rate + (hrs - floor_h) * rate_od)
             idle_rent = 0.0
@@ -435,7 +452,7 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
                 line(o, y, "shared_capacity_value", "Idle GPU-hours shared with universities (value)", night_h,
                      "GPU-hours", -night_rate * price[y])
         if g:
-            line("Owned + colocation", y, "colocation", "Colocation space and power (contracted IT kW)", g * kw_gpu * 12,
+            line("Owned + colocation", y, "colocation", "Colocation, per kW of contracted IT load (metered electricity is a separate line)", g * kw_gpu * 12,
                  "kW-months", cpr["value"])
         if fb:
             line("Owned + own data centre", y, "facility_build", f"Data centre built ({design_kw:,.0f} kW of IT)",
@@ -465,6 +482,15 @@ def evaluate(p, d, hw, api_prices, meta, scenario="base", ids=None) -> dict:
                 end_policy=end_policy, resale_share=resale, night_share=share_night, night_rate=night_rate,
                 capex_gpu=capex_gpu, first_year=first, compute_gain=cg, gain=gain,
                 tokens_pv_m=sum(disc[y] * sz[y]["annual_eq_m"] for y in yrs))
+
+
+def upfront_usd(b: dict, option: str) -> float:
+    """What an owned option buys in its first year of use (v0.11.1), from that year's bill of materials: servers, the
+    network, storage and security allowance, and the data centre build. Zero for API and GPU rental."""
+    if not option.startswith("Owned") or not b.get("first_year"):
+        return 0.0
+    return sum(ln["cost"] for ln in b["bom"][option].get(b["first_year"], [])
+               if ln["part"] in ("gpu_servers", "network_storage_security", "facility_build"))
 
 
 def _fits(h, dem):
@@ -600,8 +626,34 @@ def _sensitivity(p, catalogue, d, api_prices, meta, total):
                                   else run(compute_gain_per_year=g)["pv"])
     if pick("gpu_rental_mode") == "on_demand":
         out["reserved"] = run(gpu_rental_mode="reserved")["pv"]["GPU-as-a-service"]
-    out["defaults"] = dict(api_reference=pick("api_reference"), compute_gain=pick("compute_gain_per_year"))
+    out["defaults"] = dict(api_reference=pick("api_reference"), compute_gain=pick("compute_gain_per_year"),
+                           api_decline=pick("api_price_decline"))
+    # API price decline x compute gain (v0.11.1). The API decline decides the winner in many portfolios and is as
+    # uncertain as the compute gain, but the two are different mechanisms (cheaper models and competition against
+    # hardware only), so they are shown as a grid and never merged into one setting.
+    cur_d, cur_g = pick("api_price_decline"), pick("compute_gain_per_year")
+    out["api_decline_grid"] = {ad: {g: (b["pv"] if (ad, g) == (cur_d, cur_g) else run(api_price_decline=ad, compute_gain_per_year=g)["pv"])
+                                    for g in sorted({0.0, 0.10, cur_g})} for ad in sorted({0.0, 0.10, cur_d})}
+    out["break_even_api_decline"] = _break_even_api_decline(b["pv"], run)
     return out
+
+
+def _break_even_api_decline(pv, run):
+    """The yearly API price decline above which the API is the cheapest option, with everything else as set.
+
+    Found by bisection on the engine (API cost falls as the decline rises; the other options do not depend on it).
+    Returns 0.0 if the API is cheapest even with no decline, None if it is not cheapest even at 90% a year."""
+    others = min(v for o, v in pv.items() if o != "API")
+    api = lambda x: run(api_price_decline=x)["pv"]["API"]
+    if api(0.0) <= others:
+        return 0.0
+    if api(0.9) > others:
+        return None
+    lo, hi = 0.0, 0.9
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if api(mid) > others else (lo, mid)
+    return hi
 
 
 def with_no_placement(p):

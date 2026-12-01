@@ -9,7 +9,7 @@
 | Output | Requests per active day and per year, per application. |
 | Formula | `requests per active day = volume x rate(scenario); annual requests = requests per active day x active days` |
 | Code | `engine/model.py::app_demand`<br>`engine/model.py::demand_rows` |
-| Tests | `test_active_days_scale_annual_not_peak`<br>`test_population_basis_rates`<br>`test_evidence_based_rates` |
+| Tests | `test_active_days_scale_annual_not_peak`<br>`test_population_basis_rates`<br>`test_evidence_based_rates`<br>`test_nontoken_workloads_use_active_days_v0111` |
 
 ## Worked example
 
@@ -39,7 +39,7 @@ No default of its own. The usage rates and sizes of the application types carry 
 
 ## Known limits and open points
 
-- Non-token workloads (speech to text, biometric matching) are annualised at 365 days and have no active-days field. The example sizes court transcription per calendar day, while courts sit about 250 days. In the DRC example the API total moves from $4.43M to $4.31M at 250 days. Open, planned for v0.11.1.
+- Other AI workloads (speech to text, vision, biometrics) take an active-days field (default 365, calendar days). The example court transcription uses 250 sitting days (assumption, Low). Other types keep 365 unless the client says otherwise.
 - Usage rates for several application types are scenario estimates (Low confidence), not observed rates.
 
 
@@ -54,6 +54,7 @@ annual requests         = requests per active day × active days per year
 
 - Every rate is per **active day**: a working day for office tools (250 per year), a school day for education (190), a clinic day for patient visits (300), and a calendar day for always-on services (365). Each type states its active days.
 - **Peak sizing uses the active-day rate**, because the busiest day is an active day. **Annual tokens and API cost use active days per year.** A working-day rate is never multiplied by 365.
+- **Other AI applications (speech, vision, biometrics) follow the same rule since v0.11.1.** Their units per day are per active day, and the annual volume is units per day × `active_days_per_year` (365 unless the type or the application says otherwise). The example Court transcription uses 250 sitting days a year (assumption, Low): before v0.11.1 it was counted every day of the year, 584,000 audio hours a year in the DRC example instead of 400,000.
 - For types measured in **people** (staff copilot, citizen assistant, tutor, health, coding, research agent, teacher, farmer), `rate` is requests per person with access per active day. It already includes the fact that most people with access are not active every day.
 - For types measured in **items** (documents, texts, calls, cases, visits), `rate` = 1: each item is one request, and the client gives the volume per active day.
 - The user can override `rate` per application under Advanced.

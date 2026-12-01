@@ -26,7 +26,7 @@ Facts used:
 | Fact | Value |
 |---|---|
 | Owned hardware | HGX B200 8-GPU, air-cooled (8 GPUs per server, 2.0 kW per GPU, rack 60 kW, Air) |
-| Rental hardware | HGX H200 8-GPU, air-cooled |
+| Rental hardware | HGX B200 8-GPU, air-cooled |
 | Electricity tariff used | $0.100 per kWh |
 | Facility build cost, own data centre | $38,218,182 per MW of IT (Sub-Saharan Africa proxy: Average of Lagos, Johannesburg, Nairobi) |
 | Colocation price | $450 per kW of IT per month, excluding metered energy |
@@ -36,11 +36,11 @@ Every hardware profile was tried; the cheapest allowed one is chosen:
 
 | Hardware | ID | Owned, 10-year cost | Rented, 10-year cost | Owned: why not | Rented: why not |
 |---|---|---|---|---|---|
-| HGX H200 8-GPU, air-cooled | P1 | $8,351,327 | $5,658,067 | costlier | chosen |
-| HGX B200 8-GPU, air-cooled | P3 | $5,783,738 | $5,716,214 | chosen | costlier |
-| HGX B300 8-GPU, liquid-cooled | P4 | - | $7,233,425 | weak grid: air-cooled only | costlier |
+| HGX H200 8-GPU, air-cooled | P1 | $9,220,953 | $6,365,531 | costlier | costlier |
+| HGX B200 8-GPU, air-cooled | P3 | $6,653,365 | $6,228,839 | chosen | chosen |
+| HGX B300 8-GPU, liquid-cooled | P4 | - | $7,892,461 | weak grid: air-cooled only | costlier |
 | GB300 NVL72, liquid-cooled rack | P2 | - | $57,756,392 | weak grid: air-cooled only | costlier |
-| H100 80GB, single-GPU cloud instance (rental only) | P0 | - | $7,297,445 | rental only | costlier |
+| H100 80GB, single-GPU cloud instance (rental only) | P0 | - | $7,706,597 | rental only | costlier |
 
 
 ## Assumptions used in this step
@@ -64,7 +64,7 @@ The effect of moving each one is in the [assumptions register](assumptions.md).
 
 - Backup fuel on weak grids is not costed.
 - Colocation prices outside North America, Europe, Latin America and the main Asia-Pacific markets are regional assumptions (Low confidence). Replace them with a local quote.
-- The colocation price is per kW of contracted IT load and excludes metered energy, which is charged on top. The bill line is labelled 'space and power'; the label is misleading and will be corrected.
+- The colocation price is per kW of contracted IT load and excludes metered energy, which is charged on top. The bill line says so (v0.11.1).
 
 
 ## Method

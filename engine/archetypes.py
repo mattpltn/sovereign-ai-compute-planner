@@ -51,6 +51,8 @@ def to_engine_rows(apps: list[dict], archetypes: dict) -> tuple[list, list]:
                 gpu_seconds_per_unit=t["gpu_seconds_per_unit"], mode=mode,
                 peak_share=t["peak_share"], peak_window_h=t["peak_window_h"], burst=t["burst"],
                 data_class=cls, type=a["type"], api_price=api_price,
+                # Days a year the workload runs (v0.11.1): units per day are per active day, as for language models
+                active_days_per_year=float(a.get("active_days_per_year") or t.get("active_days_per_year") or 365),
             ))
     return llm, nt
 
@@ -336,6 +338,8 @@ def example_portfolio(country: dict) -> tuple[list, list]:
             a["growth_note"] = r["growth_note"]
         if r.get("processing"):
             a["processing"] = r["processing"]
+        if r.get("active_days_per_year"):
+            a["active_days_per_year"] = r["active_days_per_year"]
         a["volume"] = int(vol) if vol >= 1 else vol
         if r.get("population_basis"):
             a["population_basis"] = r["population_basis"]

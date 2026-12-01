@@ -263,10 +263,21 @@ def w_ranking(x) -> str:
             for g, v in s["compute_gain"].items()]
     t2 = table(["Compute gain a year"] + [SHORT[o] for o in OPTIONS], rows)
     extra = f"\n\nReserving the rented peak all year would cost {usd(s['reserved'])} for GPU rental." if s.get("reserved") else ""
+    grid = s.get("api_decline_grid")
+    t3 = ""
+    if grid:
+        rows3 = [[pct(ad, 0) + (" (default)" if ad == s["defaults"]["api_decline"] else ""),
+                  pct(g, 0) + (" (default)" if g == s["defaults"]["compute_gain"] else "")] + [usd(pv[o]) for o in OPTIONS]
+                 for ad, byg in grid.items() for g, pv in byg.items()]
+        t3 = ("\n\nAPI price decline against compute gain. The two are separate assumptions: compute gain is hardware only, "
+              "API price decline also covers cheaper models and competition:\n\n"
+              + table(["API price decline a year", "Compute gain a year"] + [SHORT[o] for o in OPTIONS], rows3))
+    be = s.get("break_even_api_decline")
+    bt = (f"\n\nThe API is the cheapest option only if its prices fall more than **{be * 100:.1f}% a year** (default "
+          f"{pct(s['defaults']['api_decline'], 0)}), everything else as set. Below that, another option is cheaper. "
+          "See [decision 0009](decisions/0009-api-price-decline.md).") if be else ""
     return (f"The cheapest option is **{best}** at {usd(pv[best])}.\n\nThe tool reruns the engine with one input changed:\n\n" + t1
-            + "\n\n" + t2 + extra
-            + "\n\nThe API price decline (default 20% a year) is not in this table. It decides the winner here: see "
-              "[decision 0009](decisions/0009-api-price-decline.md).")
+            + "\n\n" + t2 + extra + t3 + bt)
 
 
 WORKED = dict(inputs=w_inputs, requests=w_requests, tokens=w_tokens, peak=w_peak, placement=w_placement, gpus=w_gpus,

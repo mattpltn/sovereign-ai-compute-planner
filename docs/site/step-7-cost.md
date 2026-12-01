@@ -9,7 +9,7 @@
 | Output | Present value per option, split into parts, and a bill of materials: every cost as quantity times unit price. |
 | Formula | `present value = sum over years of yearly cost x 1 / (1 + discount rate)^(year - 1)` |
 | Code | `engine/options.py::evaluate`<br>`engine/options.py::_billed_hours`<br>`engine/options.py::_on_demand_utilisation`<br>`engine/options.py::_with_rental`<br>`engine/options.py::compare` |
-| Tests | `test_bill_of_materials_reconciles_v0100`<br>`test_rental_carries_operations_costs`<br>`test_resale_at_auction_and_auto_policy`<br>`test_compute_gain_lowers_rental_and_owned_costs`<br>`test_discounting_and_growth`<br>`test_fleet_covers_need_and_refreshes` |
+| Tests | `test_bill_of_materials_reconciles_v0100`<br>`test_rental_carries_operations_costs`<br>`test_resale_at_auction_and_auto_policy`<br>`test_compute_gain_lowers_rental_and_owned_costs`<br>`test_discounting_and_growth`<br>`test_fleet_covers_need_and_refreshes`<br>`test_n_plus_one_covers_the_loss_of_the_largest_server_without_overbuilding_v0111`<br>`test_on_demand_fleet_rounds_up_to_whole_rentable_units_v0111`<br>`test_upfront_includes_network_allowance_v0111` |
 
 ## Worked example
 
@@ -17,24 +17,24 @@ Base scenario, hardware as chosen in Step 6, prices at the Base column of the ca
 
 | Option | Present value over 10 years | Against the cheapest |
 |---|---|---|
-| API (cheapest) | $4,430,058 | 1.00x |
-| GPU-as-a-service | $5,658,067 | 1.28x |
-| Owned + colocation | $5,783,738 | 1.31x |
-| Owned + own data centre | $7,407,847 | 1.67x |
+| API (cheapest) | $4,305,291 | 1.00x |
+| GPU-as-a-service | $6,228,839 | 1.45x |
+| Owned + colocation | $6,653,365 | 1.55x |
+| Owned + own data centre | $8,277,474 | 1.92x |
 
 Where the money goes:
 
 | Option | Part | Present value |
 |---|---|---|
-| GPU-as-a-service | rental | $4,415,286 |
-| GPU-as-a-service | staff | $457,716 |
-| GPU-as-a-service | software | $343,536 |
-| GPU-as-a-service | cloud_overhead | $441,529 |
+| GPU-as-a-service | rental | $4,982,839 |
+| GPU-as-a-service | staff | $454,370 |
+| GPU-as-a-service | software | $293,346 |
+| GPU-as-a-service | cloud_overhead | $498,284 |
 | Owned + colocation | gpu_servers | $1,744,467 |
 | Owned + colocation | network_storage_security | $261,670 |
 | Owned + colocation | software | $677,012 |
 | Owned + colocation | maintenance_gpu | $376,118 |
-| Owned + colocation | staff | $959,895 |
+| Owned + colocation | staff | $1,829,521 |
 | Owned + colocation | energy | $180,581 |
 | Owned + colocation | resale | -$40,835 |
 | Owned + colocation | colocation | $1,624,830 |
@@ -42,7 +42,7 @@ Where the money goes:
 | Owned + own data centre | network_storage_security | $261,670 |
 | Owned + own data centre | software | $677,012 |
 | Owned + own data centre | maintenance_gpu | $376,118 |
-| Owned + own data centre | staff | $959,895 |
+| Owned + own data centre | staff | $1,829,521 |
 | Owned + own data centre | energy | $180,581 |
 | Owned + own data centre | resale | -$40,835 |
 | Owned + own data centre | facility_build | $2,384,815 |
@@ -52,16 +52,16 @@ Year by year (undiscounted, then multiplied by the discount factor):
 
 | Year | Discount factor | API | GPU rental | Own + colo | Own + own DC |
 |---|---|---|---|---|---|
-| 1 | 1.000 | $1,027,215 | $1,061,249 | $1,970,344 | $4,215,199 |
-| 2 | 0.926 | $922,658 | $995,644 | $591,094 | $451,135 |
-| 3 | 0.857 | $770,094 | $890,133 | $591,357 | $451,398 |
-| 4 | 0.794 | $640,078 | $800,044 | $591,634 | $451,675 |
-| 5 | 0.735 | $533,838 | $726,357 | $591,950 | $451,990 |
-| 6 | 0.681 | $446,972 | $666,044 | $1,292,118 | $1,238,558 |
-| 7 | 0.630 | $375,896 | $616,642 | $432,254 | $378,695 |
-| 8 | 0.583 | $317,694 | $576,141 | $432,413 | $378,854 |
-| 9 | 0.540 | $269,989 | $542,904 | $432,599 | $379,040 |
-| 10 | 0.500 | $230,845 | $542,550 | $432,818 | $379,258 |
+| 1 | 1.000 | $993,175 | $993,675 | $2,090,344 | $4,335,199 |
+| 2 | 0.926 | $895,426 | $993,675 | $711,094 | $571,135 |
+| 3 | 0.857 | $748,308 | $993,675 | $711,357 | $571,398 |
+| 4 | 0.794 | $622,649 | $993,675 | $711,634 | $571,675 |
+| 5 | 0.735 | $519,895 | $728,752 | $711,950 | $571,990 |
+| 6 | 0.681 | $435,817 | $728,752 | $1,412,118 | $1,358,558 |
+| 7 | 0.630 | $366,973 | $728,752 | $552,254 | $498,695 |
+| 8 | 0.583 | $310,556 | $728,752 | $552,413 | $498,854 |
+| 9 | 0.540 | $264,278 | $728,752 | $552,599 | $499,040 |
+| 10 | 0.500 | $226,276 | $728,752 | $552,818 | $499,258 |
 
 Year 1, first six lines of each bill of materials (every cost is a quantity times a unit price; the full bill is on the Bill of materials tab of the app and in the ZIP download):
 
@@ -73,22 +73,22 @@ Year 1, first six lines of each bill of materials (every cost is a quantity time
 | API | Input tokens, medium model (~70B) | 1,086,277.5 | million tokens | 0.72 | $782,120 |
 | API | Cached input tokens, medium model (~70B) | 172,425 | million tokens | 0.18 | $31,036 |
 | API | Output tokens, medium model (~70B) | 137,940.0 | million tokens | 0.72 | $99,317 |
-| GPU rental | GPU-hours reserved (8 GPUs kept running all year) | 70,080 | GPU-hours | 5.76 | $403,773 |
-| GPU rental | GPU-hours on demand (above the reserved GPUs) | 48,343.0 | GPU-hours | 9.26 | $447,463 |
-| GPU rental | Staff to run the models | 1.1 | FTE | 60,000.00 | $64,056 |
-| GPU rental | Serving software licence | 13.5 | GPU-years | 4,500.00 | $60,834 |
-| GPU rental | Cloud overhead (support plan, storage, network, egress) | 851,236.0 | USD of rental | 0.10 | $85,124 |
+| GPU rental | GPU-hours reserved (8 GPUs kept running all year) | 70,080 | GPU-hours | 8.18 | $573,047 |
+| GPU rental | GPU-hours on demand (above the reserved GPUs) | 17,664.0 | GPU-hours | 13.14 | $232,041 |
+| GPU rental | Staff to run the models | 1.1 | FTE | 60,000.00 | $63,005 |
+| GPU rental | Serving software licence | 10.0 | GPU-years | 4,500.00 | $45,074 |
+| GPU rental | Cloud overhead (support plan, storage, network, egress) | 805,087.7 | USD of rental | 0.10 | $80,509 |
 | Own + colo | HGX B200 8-GPU, air-cooled (8 GPUs) | 3 | servers bought | 400,000.00 | $1,200,000 |
 | Own + colo | Network, storage and security equipment | 1,200,000 | USD of servers bought | 0.15 | $180,000 |
 | Own + colo | Serving software licence | 24 | GPU-years | 4,500.00 | $108,000 |
 | Own + colo | Maintenance, GPUs under warranty | 24 | GPU-years | 2,500.00 | $60,000 |
-| Own + colo | Staff (operations, security, platform) | 2.2 | FTE | 60,000.00 | $134,400 |
+| Own + colo | Staff (operations, security, platform) | 4.2 | FTE | 60,000.00 | $254,400 |
 | Own + colo | Electricity (IT x PUE) | 287.4 | MWh | 100.00 | $28,744 |
 | Own + own DC | HGX B200 8-GPU, air-cooled (8 GPUs) | 3 | servers bought | 400,000.00 | $1,200,000 |
 | Own + own DC | Network, storage and security equipment | 1,200,000 | USD of servers bought | 0.15 | $180,000 |
 | Own + own DC | Serving software licence | 24 | GPU-years | 4,500.00 | $108,000 |
 | Own + own DC | Maintenance, GPUs under warranty | 24 | GPU-years | 2,500.00 | $60,000 |
-| Own + own DC | Staff (operations, security, platform) | 2.2 | FTE | 60,000.00 | $134,400 |
+| Own + own DC | Staff (operations, security, platform) | 4.2 | FTE | 60,000.00 | $254,400 |
 | Own + own DC | Electricity (IT x PUE) | 287.4 | MWh | 100.00 | $28,744 |
 
 
@@ -122,7 +122,7 @@ Year 1, first six lines of each bill of materials (every cost is a quantity time
 | `maintenance_share` | 0.05 | analyst | Not stated | Share of capex per year |
 | `maintenance_after_warranty_multiplier` | 2 | assumption (confidence Low) | Low | Maintenance share of capex for servers past the refresh period (out of warranty): 2x the 5% per year |
 | `staff_mode` | scaled | method | Design choice | scaled: FTE = minimum + GPUs / GPUs per FTE; flat: v0.1 constant |
-| `fte_min` | 2 | assumption | Not stated | Operations staff per owned site (one site per tier) |
+| `fte_min` | 4 | assumption (confidence Low) | Low | Operations staff per owned site (one site per tier). Raised from 2 to 4 in v0.11.1: a national platform needs platform, security and on-call cover, which two people cannot give around the clock (review of v0.10.1 suggested 4 to 6). Replace with the client's own staffing plan |
 | `gpus_per_fte` | 100 | assumption | Not stated | One additional FTE per ~100 GPUs |
 | `fte_per_owned_tier` | 4 | analyst | Not stated | Used only in flat mode (v0.1 parity) |
 | `cost_per_fte_usd` | 60000 | analyst | Not stated | Local market; override if known |
@@ -140,8 +140,8 @@ The effect of moving each one is in the [assumptions register](assumptions.md).
 
 ## Known limits and open points
 
-- Open points from the review of v0.10.1, planned for v0.11.1: (1) turning on N+1 redundancy over-builds in later years (see decision 0002); (2) on-demand rental does not round the busy-window fleet up to whole rental units (decision 0003); (3) the 'Upfront, first year of use' column leaves out the network, storage and security allowance; (4) the API price decline decides the winner (decision 0009).
-- Staffing for owned options is light for a national platform with security and on-call duties: 2 FTE as a minimum plus 1 per 100 GPUs, Low confidence. At 5 FTE as the minimum, own + own data centre rises from $7.41M to $8.71M in the DRC example.
+- N+1 redundancy is off by default. The two-server floor is not N+1: in the DRC example years 1 to 5 run three servers at 85% to 100% of peak, and losing one leaves 67%. With the option on, N+1 means the fleet still meets the need after losing its largest server (decision 0002).
+- Staffing for owned options: 4 FTE as a minimum (since v0.11.1) plus 1 per 100 GPUs, Low confidence. Platform, security and on-call cover for a national platform needs more than two people.
 - Compute gain (25% a year, hardware only) and API price decline (20% a year) are both Low or Medium confidence and drive the ranking.
 
 
@@ -172,7 +172,7 @@ Owned:
   GPU purchase (each refresh)  = GPUs needed at the end of the cycle × capex per GPU × price(first year of cycle)
   opex(y)                      = energy × tariff + GPUs × software per GPU + staff(GPUs) × cost per FTE
                                  + 5% × (GPU capex + facility capex)
-  staff(GPUs)                  = 2 FTE per site + GPUs / 100        (assumption: one site per owned destination, and
+  staff(GPUs)                  = 4 FTE per site + GPUs / 100        (assumption: one site per owned destination, and
                                                                      Confidential + Restricted share one site by default;
                                                                      1 FTE per ~100 GPUs)
 present value                  = Σ discount(y) × cost(y)
@@ -191,7 +191,7 @@ Providers charge cached input tokens at a discount: 10% of the normal input pric
 
 #### Rent or own, side by side
 
-The results show, per tier, what the client would actually pay: API cost per year, GPU rental per year, and for owning the upfront capex (facility + first GPUs), the annual running cost (energy, staff, software, maintenance) and the GPU refresh. The cheapest option is marked, but the decision is the client's: renting has no upfront cost and can scale down; owning needs sustained utilisation.
+The results show, per tier, what the client would actually pay: API cost per year, GPU rental per year, and for owning the upfront capex (first-year servers, the network, storage and security allowance on them, and the facility build), the annual running cost (energy, staff, software, maintenance) and the GPU refresh. The cheapest option is marked, but the decision is the client's: renting has no upfront cost and can scale down; owning needs sustained utilisation.
 
 **The results page** is organised around three client questions (see the summary at the top): the 10-year cost under three adoption scenarios, the capacity to build or buy per destination, and the cost per application. Detailed tables (every option Low – Base – High, tiers and hardware, rent or own per tier, demand) are collapsed below. The raw CSV export is unrounded, for analysts.
 
@@ -232,11 +232,11 @@ For each year, the tool sizes one pool with the demand of every application acti
 | Option | Cost each year |
 |---|---|
 | API | Language-model tokens × API prices (cached input at a discount, Section 11). Other AI work at per-unit cloud API prices (table below). Work with no cloud API is priced as rented GPUs (marked † in the results); below 0.25 GPU it runs on existing servers. |
-| GPU rental (GPU-as-a-service) | On demand (default): one rentable unit reserved all year, plus the hours of work ÷ utilisation reached by autoscaling above it at the on-demand price, never more than reserving the peak all year. Reserved: GPUs needed that year (newer GPUs do more each, below), in whole rentable units, × 8,760 hours × reserved price. Both add staff, software licence and cloud overhead (v0.9.19). Rented capacity follows demand year by year. |
-| Own + colocation | Server purchases (whole 8-GPU servers, bought when the pooled need exceeds what is installed; after 5 years kept in service or sold at auction, below; optionally one spare server, N+1) + network, storage and security equipment (15% of each server purchase) + software + GPU maintenance + staff + energy (IT energy × PUE × tariff, paid to the operator) + colocation fee (installed IT kW × price per kW per month × 12). |
+| GPU rental (GPU-as-a-service) | On demand (default): one rentable unit reserved all year, plus the hours of work ÷ utilisation reached by autoscaling above it at the on-demand price, with the fleet in each period rounded up to whole rentable units and whole model copies (v0.11.1), never more than reserving the peak all year. Reserved: GPUs needed that year (newer GPUs do more each, below), in whole rentable units, × 8,760 hours × reserved price. Both add staff, software licence and cloud overhead (v0.9.19). Rented capacity follows demand year by year. |
+| Own + colocation | Server purchases (whole 8-GPU servers, bought when the pooled need exceeds what is installed; after 5 years kept in service or sold at auction, below; optionally one spare server, N+1) + network, storage and security equipment (15% of each server purchase) + software + GPU maintenance + staff + energy (IT energy × PUE × tariff, paid to the operator) + colocation fee (installed IT kW × price per kW per month × 12; the price is per kW of contracted IT load and excludes metered electricity, which is the separate energy line). |
 | Own + own data centre | The same server, software, maintenance, staff and energy lines + facility build in the first year with demand + facility maintenance every year from then on. If an existing facility has spare power and cooling (Setup), there is no build and no facility maintenance cost. |
 
-Staff follow Section 11 (2 FTE minimum per site + 1 per 100 GPUs) and are the same in both owned options; a colocation operator runs the building, not the servers.
+Staff follow Section 11 (4 FTE minimum per site + 1 per 100 GPUs; the minimum was 2 until v0.11.1, when a review found it too thin for platform, security and on-call cover) and are the same in both owned options; a colocation operator runs the building, not the servers.
 
 #### Network, storage and security equipment
 
@@ -244,7 +244,7 @@ Each server purchase carries 15% of its price for switches, storage, firewalls a
 
 #### Redundancy (optional)
 
-Setup can add one spare server (N+1) whenever servers are needed, for workloads that must survive a server failure. It adds a server's purchase, equipment, software, maintenance, energy and colocation space. A second site for disaster recovery is not modelled.
+Setup can add N+1, for workloads that must survive a server failure: the fleet must still meet the need after losing its largest server. The test is applied to the fleet as a whole, so it counts the two-server minimum and servers of older generations, and a spare is bought only when the fleet does not already pass it. Until v0.11.0 a whole extra server of the newest generation was added on top of the need every year, which built 146.6 GPU-equivalents for a need of 29.3 in year 10 of the DRC example. The extra servers add their purchase, equipment, software, maintenance, energy and colocation space. A second site for disaster recovery is not modelled.
 
 #### Price declines
 
@@ -393,6 +393,9 @@ At 50,000 users, rental moves to 2 single H100s at a hyperscaler: $1.12M over 10
 | v0.10.1 defaults (pooling by weight, 2 servers minimum, on-demand billing by daily profile) | $3.04M | $5.48M | $5.54M |
 | v0.10.1, neocloud on demand | $3.04M | $1.27M | $5.54M |
 | v0.10.1, open-source software + 30% of idle hours shared | $3.04M | $5.15M | $4.18M |
+| v0.11.1 defaults (rental fleet in whole units and model copies, 4 FTE minimum) | $3.04M | $6.01M | $6.41M |
+| v0.11.1, neocloud on demand | $3.04M | $1.34M | $6.41M |
+| v0.11.1, open-source software + 30% of idle hours shared | $3.04M | $5.65M | $5.05M |
 
 Shared idle hours apply to owned and reserved GPUs only.
 
@@ -408,6 +411,20 @@ An external review of the default portfolio for the Democratic Republic of the C
 - *What moves the ranking.* The Costs tab shows the API cost under each price reference, the four options at 0%, 10% and the default compute gain, and the cost of reserving the rented peak fleet if on-demand capacity is not available. In the DRC example: API $4.43M at hyperscaler prices, $2.44M at open-market prices, $7.76M at frontier prices; at 0% compute gain GPU rental rises from $5.66M to $9.28M and own + colocation from $5.78M to $6.61M; reserving the rented peak costs $12.98M. The ranking (API first) holds across compute gains; it changes only with frontier prices.
 
 The review also suggested that the medium reasoning throughput (36,090 tokens/s per B200) was a low-interactivity point. It is measured at 90 tokens/s per user, close to the 76 used for the 70B model [S132]; the model activates about 5 billion parameters per token, which explains most of the gap.
+
+#### Follow-up review of the DRC example (v0.11.1)
+
+A second review of v0.10.1 reproduced the sizing chain by hand and raised the following. Changes:
+
+- *N+1 redundancy.* Switching it on added a whole extra server of the newest generation every year, on top of a two-server minimum that already covered it (colocation $8.68M, own data centre $11.56M). The rule is now that the fleet meets the need after losing its largest server. Switching it on costs $8.53M in colocation and $10.62M in an own data centre with the other changes below. It stays off by default, so the headline figures carry no spare. Years 1 to 5 of the DRC example run 3 servers at 85% to 100% of the peak, so losing one leaves 67%.
+- *Rental fleet in whole units and whole copies.* The busy-window fleet was a continuous number of GPUs: a window need of 8.2 GPUs billed 8.2, where an 8-GPU server rents as 16. It is now rounded up to whole rentable units and whole model copies (a 70B model needs 2 H100, so a rented H100 fleet for it is even; v0.10.1 rented 5 and 3). GPU rental in the DRC example rises from $5.66M to $6.23M.
+- *Upfront column.* The "Upfront, first year of use" figure left out the 15% network, storage and security allowance. It is now taken from the first-year bill of materials.
+- *API price decline against compute gain.* The 20% a year API price decline decides the DRC ranking, and it is a different assumption from the 25% compute gain: the gain is hardware only, while the API price also falls as clients move to newer, cheaper models and as providers compete (the sources S82 and S83 measure the price of a fixed capability, not the list price of one model). The Costs tab now shows a grid of API decline (0%, 10% and the default) against compute gain, and the decline above which the API is cheapest, found by bisection on the engine: 9.7% a year in the DRC example, with the other settings at their defaults. The two settings stay separate.
+- *Colocation line.* The bill line said "space and power". The price is per kW of contracted IT load and excludes metered electricity, which has its own line, so power is not counted twice. It is now labelled that way. The Sub-Saharan Africa price ($250 wholesale × 1.8 for small deployments) is Low confidence; the only local check is a retail rate card [S73].
+- *Other AI applications and active days.* Annual volumes of non-token workloads were units per day × 365 with no active-days field. The field now exists (Section 4); Court transcription uses 250 sitting days.
+- *Staffing.* The minimum of 2 FTE per owned site was too thin for a national platform with security and on-call duties, and is now 4 (assumption, Low); the ratio of 1 FTE per 100 GPUs is unchanged.
+
+Result for the DRC example, 10-year present value, Base scenario, hardware as chosen by the tool: API $4.31M, GPU rental $6.23M, own + colocation $6.65M, own + own data centre $8.28M (v0.10.1: $4.43M, $5.66M, $5.78M, $7.41M). The API is cheapest only if its prices fall more than 9.7% a year.
 
 Independent studies that find owning cheaper compare it with frontier APIs or hyperscaler on-demand prices; against the cheapest open-model APIs, owning rarely wins [S116]. The tool shows both, by its choice of reference.
 

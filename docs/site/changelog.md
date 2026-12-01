@@ -7,6 +7,21 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-01
+### Fixed
+- N+1 redundancy over-built: it added a whole extra server of the newest generation every year on top of a need the two-server minimum already covered (DRC: own + colocation $8.68M, own data centre $11.56M; year-10 capacity 146.6 GPU-equivalents for a need of 29.3). N+1 now means the fleet meets the need after losing its largest server. Still off by default.
+- On-demand rental did not round the fleet up to whole rentable units: a busy-window need of 8.2 GPUs billed 8.2 where an 8-GPU server rents as 16. The fleet is now rounded up to whole rentable units and whole model copies (a 70B model needs 2 H100, so rented H100 fleets are even; the Agriculture example rented 5). DRC GPU rental: $5.66M to $6.23M.
+- "Upfront, first year of use" left out the 15% network, storage and security allowance. It now comes from the first-year bill of materials.
+- Other-AI workloads (speech, vision, biometrics) were annualised at 365 days with no way to say otherwise. They now take `active_days_per_year` (default 365); the example Court transcription uses 250 sitting days.
+- The colocation bill line was labelled "space and power". It is per kW of contracted IT load and excludes metered electricity (a separate line), and is labelled so.
+### Added
+- Costs, "What moves the ranking": a grid of API price decline (0%, 10%, default) against compute gain, and the API price decline above which the API is the cheapest option (found by bisection on the engine), also shown next to the cheapest option. The two assumptions stay separate settings.
+- Methodology: "Follow-up review of the DRC example (v0.11.1)" and a v0.11.1 row in the India example table.
+### Changed
+- Documentation site regenerated on the fixed engine: worked example, assumptions register and step 8 (API decline grid and break-even). Decision log entries 0002, 0003, 0008 and 0009 updated: the N+1 and whole-unit rental points are resolved.
+- Minimum operations staff per owned site (`fte_min`): 2 to 4 FTE (assumption, Low). Platform, security and on-call cover for a national platform needs more than two people. DRC own + own data centre rises by about $0.9M.
+- DRC example portfolio, 10-year present value (v0.10.1 in brackets): API $4.31M ($4.43M), GPU rental $6.23M ($5.66M), own + colocation $6.65M ($5.78M), own + own data centre $8.28M ($7.41M). The API is cheapest only if its prices fall more than 9.7% a year.
+
 ## [0.11.0] - 2026-12-01
 ### Added
 - Documentation site (`docs/site/`, built with MkDocs Material, published at `/docs/` next to the app): one page per calculation step with the same layout (question, inputs, output, formula, code and tests, worked example, assumptions used, known limits, method text), a worked example that follows the default DRC portfolio through every step, reference pages (application types, defaults, data sources, limitations, annexes, sources) and the changelog.

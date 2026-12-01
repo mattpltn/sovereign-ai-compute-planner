@@ -23,7 +23,7 @@ step3_min_facility_mw: {value: 10, source: assumption, note: "From this size, a 
 dense_profile_min_it_mw: {value: 1, source: analyst, note: "Below this IT load, a 130 kW liquid-cooled rack is not worth it; use air-cooled"}
 maintenance_share: {value: 0.05, source: analyst, note: "Share of capex per year"}
 staff_mode: {value: scaled, source: method, note: "scaled: FTE = minimum + GPUs / GPUs per FTE; flat: v0.1 constant"}
-fte_min: {value: 2, source: assumption, note: "Operations staff per owned site (one site per tier)"}
+fte_min: {value: 4, source: "assumption (confidence Low)", note: "Operations staff per owned site (one site per tier). Raised from 2 to 4 in v0.11.1: a national platform needs platform, security and on-call cover, which two people cannot give around the clock (review of v0.10.1 suggested 4 to 6). Replace with the client's own staffing plan"}
 gpus_per_fte: {value: 100, source: assumption, note: "One additional FTE per ~100 GPUs"}
 fte_per_owned_tier: {value: 4, source: analyst, note: "Used only in flat mode (v0.1 parity)"}
 cost_per_fte_usd: {value: 60000, source: analyst, note: "Local market; override if known"}

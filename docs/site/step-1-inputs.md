@@ -34,7 +34,7 @@ Frozen on 2026-12-01. Country data are the public data the tool held on that day
 | Land registry intake | Document intake and extraction | 37,000 | Documents per working day | 3 | 1 | 0% | No growth: volume follows registry transactions, all processed from year 1 (assumption, Low). |
 | Customs risk agent | Process agent (single agent, e.g. tax or customs risk check) | 3,900 | Cases per working day | 4 | 2 | 5% | Trade growth (assumption, Low). |
 | Legal research | Research agent (multi-agent, e.g. legal or policy analysis) | 1,100 | Analysts with access | 2 | 3 | 10% | More analysts and tasks over time (assumption, Low). |
-| Court transcription | Speech-to-text | 1,600 | Audio hours per day | 3 | 1 | 0% | No growth: court hearing hours are stable (assumption, Low). |
+| Court transcription | Speech-to-text | 1,600 | Audio hours per day | 3 | 1 | 0% | No growth: court hearing hours are stable (assumption, Low). Courts sit about 250 days a year (assumption, Low). |
 | ID enrolment deduplication | Biometric deduplication (1:N at enrolment) | 7,700 | Enrolments per day | 4 | 1 | 0% | No growth: enrolments follow population registration, stable (assumption, Low). |
 
 

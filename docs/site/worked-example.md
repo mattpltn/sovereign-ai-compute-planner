@@ -28,7 +28,7 @@ Frozen on 2026-12-01. Country data are the public data the tool held on that day
 | Land registry intake | Document intake and extraction | 37,000 | Documents per working day | 3 | 1 | 0% | No growth: volume follows registry transactions, all processed from year 1 (assumption, Low). |
 | Customs risk agent | Process agent (single agent, e.g. tax or customs risk check) | 3,900 | Cases per working day | 4 | 2 | 5% | Trade growth (assumption, Low). |
 | Legal research | Research agent (multi-agent, e.g. legal or policy analysis) | 1,100 | Analysts with access | 2 | 3 | 10% | More analysts and tasks over time (assumption, Low). |
-| Court transcription | Speech-to-text | 1,600 | Audio hours per day | 3 | 1 | 0% | No growth: court hearing hours are stable (assumption, Low). |
+| Court transcription | Speech-to-text | 1,600 | Audio hours per day | 3 | 1 | 0% | No growth: court hearing hours are stable (assumption, Low). Courts sit about 250 days a year (assumption, Low). |
 | ID enrolment deduplication | Biometric deduplication (1:N at enrolment) | 7,700 | Enrolments per day | 4 | 1 | 0% | No growth: enrolments follow population registration, stable (assumption, Low). |
 
 
@@ -123,7 +123,7 @@ Facts used:
 | Fact | Value |
 |---|---|
 | Owned hardware | HGX B200 8-GPU, air-cooled (8 GPUs per server, 2.0 kW per GPU, rack 60 kW, Air) |
-| Rental hardware | HGX H200 8-GPU, air-cooled |
+| Rental hardware | HGX B200 8-GPU, air-cooled |
 | Electricity tariff used | $0.100 per kWh |
 | Facility build cost, own data centre | $38,218,182 per MW of IT (Sub-Saharan Africa proxy: Average of Lagos, Johannesburg, Nairobi) |
 | Colocation price | $450 per kW of IT per month, excluding metered energy |
@@ -133,11 +133,11 @@ Every hardware profile was tried; the cheapest allowed one is chosen:
 
 | Hardware | ID | Owned, 10-year cost | Rented, 10-year cost | Owned: why not | Rented: why not |
 |---|---|---|---|---|---|
-| HGX H200 8-GPU, air-cooled | P1 | $8,351,327 | $5,658,067 | costlier | chosen |
-| HGX B200 8-GPU, air-cooled | P3 | $5,783,738 | $5,716,214 | chosen | costlier |
-| HGX B300 8-GPU, liquid-cooled | P4 | - | $7,233,425 | weak grid: air-cooled only | costlier |
+| HGX H200 8-GPU, air-cooled | P1 | $9,220,953 | $6,365,531 | costlier | costlier |
+| HGX B200 8-GPU, air-cooled | P3 | $6,653,365 | $6,228,839 | chosen | chosen |
+| HGX B300 8-GPU, liquid-cooled | P4 | - | $7,892,461 | weak grid: air-cooled only | costlier |
 | GB300 NVL72, liquid-cooled rack | P2 | - | $57,756,392 | weak grid: air-cooled only | costlier |
-| H100 80GB, single-GPU cloud instance (rental only) | P0 | - | $7,297,445 | rental only | costlier |
+| H100 80GB, single-GPU cloud instance (rental only) | P0 | - | $7,706,597 | rental only | costlier |
 
 
 ## Step 7. Cost of the four options over 10 years
@@ -146,24 +146,24 @@ Base scenario, hardware as chosen in Step 6, prices at the Base column of the ca
 
 | Option | Present value over 10 years | Against the cheapest |
 |---|---|---|
-| API (cheapest) | $4,430,058 | 1.00x |
-| GPU-as-a-service | $5,658,067 | 1.28x |
-| Owned + colocation | $5,783,738 | 1.31x |
-| Owned + own data centre | $7,407,847 | 1.67x |
+| API (cheapest) | $4,305,291 | 1.00x |
+| GPU-as-a-service | $6,228,839 | 1.45x |
+| Owned + colocation | $6,653,365 | 1.55x |
+| Owned + own data centre | $8,277,474 | 1.92x |
 
 Where the money goes:
 
 | Option | Part | Present value |
 |---|---|---|
-| GPU-as-a-service | rental | $4,415,286 |
-| GPU-as-a-service | staff | $457,716 |
-| GPU-as-a-service | software | $343,536 |
-| GPU-as-a-service | cloud_overhead | $441,529 |
+| GPU-as-a-service | rental | $4,982,839 |
+| GPU-as-a-service | staff | $454,370 |
+| GPU-as-a-service | software | $293,346 |
+| GPU-as-a-service | cloud_overhead | $498,284 |
 | Owned + colocation | gpu_servers | $1,744,467 |
 | Owned + colocation | network_storage_security | $261,670 |
 | Owned + colocation | software | $677,012 |
 | Owned + colocation | maintenance_gpu | $376,118 |
-| Owned + colocation | staff | $959,895 |
+| Owned + colocation | staff | $1,829,521 |
 | Owned + colocation | energy | $180,581 |
 | Owned + colocation | resale | -$40,835 |
 | Owned + colocation | colocation | $1,624,830 |
@@ -171,7 +171,7 @@ Where the money goes:
 | Owned + own data centre | network_storage_security | $261,670 |
 | Owned + own data centre | software | $677,012 |
 | Owned + own data centre | maintenance_gpu | $376,118 |
-| Owned + own data centre | staff | $959,895 |
+| Owned + own data centre | staff | $1,829,521 |
 | Owned + own data centre | energy | $180,581 |
 | Owned + own data centre | resale | -$40,835 |
 | Owned + own data centre | facility_build | $2,384,815 |
@@ -181,16 +181,16 @@ Year by year (undiscounted, then multiplied by the discount factor):
 
 | Year | Discount factor | API | GPU rental | Own + colo | Own + own DC |
 |---|---|---|---|---|---|
-| 1 | 1.000 | $1,027,215 | $1,061,249 | $1,970,344 | $4,215,199 |
-| 2 | 0.926 | $922,658 | $995,644 | $591,094 | $451,135 |
-| 3 | 0.857 | $770,094 | $890,133 | $591,357 | $451,398 |
-| 4 | 0.794 | $640,078 | $800,044 | $591,634 | $451,675 |
-| 5 | 0.735 | $533,838 | $726,357 | $591,950 | $451,990 |
-| 6 | 0.681 | $446,972 | $666,044 | $1,292,118 | $1,238,558 |
-| 7 | 0.630 | $375,896 | $616,642 | $432,254 | $378,695 |
-| 8 | 0.583 | $317,694 | $576,141 | $432,413 | $378,854 |
-| 9 | 0.540 | $269,989 | $542,904 | $432,599 | $379,040 |
-| 10 | 0.500 | $230,845 | $542,550 | $432,818 | $379,258 |
+| 1 | 1.000 | $993,175 | $993,675 | $2,090,344 | $4,335,199 |
+| 2 | 0.926 | $895,426 | $993,675 | $711,094 | $571,135 |
+| 3 | 0.857 | $748,308 | $993,675 | $711,357 | $571,398 |
+| 4 | 0.794 | $622,649 | $993,675 | $711,634 | $571,675 |
+| 5 | 0.735 | $519,895 | $728,752 | $711,950 | $571,990 |
+| 6 | 0.681 | $435,817 | $728,752 | $1,412,118 | $1,358,558 |
+| 7 | 0.630 | $366,973 | $728,752 | $552,254 | $498,695 |
+| 8 | 0.583 | $310,556 | $728,752 | $552,413 | $498,854 |
+| 9 | 0.540 | $264,278 | $728,752 | $552,599 | $499,040 |
+| 10 | 0.500 | $226,276 | $728,752 | $552,818 | $499,258 |
 
 Year 1, first six lines of each bill of materials (every cost is a quantity times a unit price; the full bill is on the Bill of materials tab of the app and in the ZIP download):
 
@@ -202,43 +202,57 @@ Year 1, first six lines of each bill of materials (every cost is a quantity time
 | API | Input tokens, medium model (~70B) | 1,086,277.5 | million tokens | 0.72 | $782,120 |
 | API | Cached input tokens, medium model (~70B) | 172,425 | million tokens | 0.18 | $31,036 |
 | API | Output tokens, medium model (~70B) | 137,940.0 | million tokens | 0.72 | $99,317 |
-| GPU rental | GPU-hours reserved (8 GPUs kept running all year) | 70,080 | GPU-hours | 5.76 | $403,773 |
-| GPU rental | GPU-hours on demand (above the reserved GPUs) | 48,343.0 | GPU-hours | 9.26 | $447,463 |
-| GPU rental | Staff to run the models | 1.1 | FTE | 60,000.00 | $64,056 |
-| GPU rental | Serving software licence | 13.5 | GPU-years | 4,500.00 | $60,834 |
-| GPU rental | Cloud overhead (support plan, storage, network, egress) | 851,236.0 | USD of rental | 0.10 | $85,124 |
+| GPU rental | GPU-hours reserved (8 GPUs kept running all year) | 70,080 | GPU-hours | 8.18 | $573,047 |
+| GPU rental | GPU-hours on demand (above the reserved GPUs) | 17,664.0 | GPU-hours | 13.14 | $232,041 |
+| GPU rental | Staff to run the models | 1.1 | FTE | 60,000.00 | $63,005 |
+| GPU rental | Serving software licence | 10.0 | GPU-years | 4,500.00 | $45,074 |
+| GPU rental | Cloud overhead (support plan, storage, network, egress) | 805,087.7 | USD of rental | 0.10 | $80,509 |
 | Own + colo | HGX B200 8-GPU, air-cooled (8 GPUs) | 3 | servers bought | 400,000.00 | $1,200,000 |
 | Own + colo | Network, storage and security equipment | 1,200,000 | USD of servers bought | 0.15 | $180,000 |
 | Own + colo | Serving software licence | 24 | GPU-years | 4,500.00 | $108,000 |
 | Own + colo | Maintenance, GPUs under warranty | 24 | GPU-years | 2,500.00 | $60,000 |
-| Own + colo | Staff (operations, security, platform) | 2.2 | FTE | 60,000.00 | $134,400 |
+| Own + colo | Staff (operations, security, platform) | 4.2 | FTE | 60,000.00 | $254,400 |
 | Own + colo | Electricity (IT x PUE) | 287.4 | MWh | 100.00 | $28,744 |
 | Own + own DC | HGX B200 8-GPU, air-cooled (8 GPUs) | 3 | servers bought | 400,000.00 | $1,200,000 |
 | Own + own DC | Network, storage and security equipment | 1,200,000 | USD of servers bought | 0.15 | $180,000 |
 | Own + own DC | Serving software licence | 24 | GPU-years | 4,500.00 | $108,000 |
 | Own + own DC | Maintenance, GPUs under warranty | 24 | GPU-years | 2,500.00 | $60,000 |
-| Own + own DC | Staff (operations, security, platform) | 2.2 | FTE | 60,000.00 | $134,400 |
+| Own + own DC | Staff (operations, security, platform) | 4.2 | FTE | 60,000.00 | $254,400 |
 | Own + own DC | Electricity (IT x PUE) | 287.4 | MWh | 100.00 | $28,744 |
 
 
 ## Step 8. Reading the result: ranking and sensitivity
 
-The cheapest option is **API** at $4,430,058.
+The cheapest option is **API** at $4,305,291.
 
 The tool reruns the engine with one input changed:
 
 | API price reference | API, 10-year cost |
 |---|---|
-| hyperscaler (default) | $4,430,058 |
-| open_market | $3,813,205 |
-| frontier | $7,760,011 |
+| hyperscaler (default) | $4,305,291 |
+| open_market | $3,688,438 |
+| frontier | $7,635,244 |
 
 | Compute gain a year | API | GPU rental | Own + colo | Own + own DC |
 |---|---|---|---|---|
-| 0% | $4,430,058 | $9,279,934 | $6,613,589 | $8,813,550 |
-| 10% | $4,430,058 | $7,153,973 | $6,429,753 | $7,859,101 |
-| 25% (default) | $4,430,058 | $5,658,067 | $5,783,738 | $7,407,847 |
+| 0% | $4,305,291 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 10% | $4,305,291 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 25% (default) | $4,305,291 | $6,228,839 | $6,653,365 | $8,277,474 |
 
-Reserving the rented peak all year would cost $12,976,056 for GPU rental.
+Reserving the rented peak all year would cost $9,908,031 for GPU rental.
 
-The API price decline (default 20% a year) is not in this table. It decides the winner here: see [decision 0009](decisions/0009-api-price-decline.md).
+API price decline against compute gain. The two are separate assumptions: compute gain is hardware only, API price decline also covers cheaper models and competition:
+
+| API price decline a year | Compute gain a year | API | GPU rental | Own + colo | Own + own DC |
+|---|---|---|---|---|---|
+| 0% | 0% | $9,276,134 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 0% | 10% | $9,276,134 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 0% | 25% (default) | $9,276,134 | $6,228,839 | $6,653,365 | $8,277,474 |
+| 10% | 0% | $6,163,437 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 10% | 10% | $6,163,437 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 10% | 25% (default) | $6,163,437 | $6,228,839 | $6,653,365 | $8,277,474 |
+| 20% (default) | 0% | $4,305,291 | $8,988,531 | $7,483,215 | $9,683,177 |
+| 20% (default) | 10% | $4,305,291 | $7,201,054 | $7,299,379 | $8,728,727 |
+| 20% (default) | 25% (default) | $4,305,291 | $6,228,839 | $6,653,365 | $8,277,474 |
+
+The API is the cheapest option only if its prices fall more than **9.7% a year** (default 20%), everything else as set. Below that, another option is cheaper. See [decision 0009](decisions/0009-api-price-decline.md).
