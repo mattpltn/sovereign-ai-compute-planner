@@ -56,3 +56,11 @@ def test_decisions_state_their_status_and_evidence():
         t = f.read_text()
         assert re.search(r"\*\*Status:\*\*", t), f.name
         assert "## Decision" in t or "**Status:** open" in t, f.name
+
+
+def test_footer_link_leaves_the_app_iframe():
+    """The exported app runs at /app_<id>/ and its service worker answers every path below it with the app. A link
+    to docs/ resolved there and showed 'An internal server error occurred' (v0.11.2); ../docs/ reaches /docs/."""
+    src = (ROOT / "app.py").read_text()
+    assert 'href="../docs/"' in src
+    assert 'href="docs/"' not in src

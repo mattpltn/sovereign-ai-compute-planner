@@ -5,6 +5,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-01
+### Fixed
+- The Documentation link in the footer showed "An internal server error occurred". The app runs in an iframe at `/app_<id>/`, so the relative link `docs/` pointed at `/app_<id>/docs/`, a path the app's service worker answers with an error. The link is now `../docs/`, which reaches `/docs/` next to the app.
+
 ## [0.11.1] - 2026-12-01
 ### Fixed
 - N+1 redundancy over-built: it added a whole extra server of the newest generation every year on top of a need the two-server minimum already covered (DRC: own + colocation $8.68M, own data centre $11.56M; year-10 capacity 146.6 GPU-equivalents for a need of 29.3). N+1 now means the fleet meets the need after losing its largest server. Still off by default.
