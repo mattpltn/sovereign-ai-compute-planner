@@ -65,6 +65,14 @@ Recommended step, worded after the option chosen:
   · Step 2 own servers in a colocation data centre · Step 3 dedicated facility via PPP
 ```
 
+**How the app presents the calculation (v0.10.0).** Three tabs follow the same order as the calculation:
+
+- *3 · Sizing*: what the workload needs and where it runs. For each application, its model size and the model each option uses (API: the model priced by the API reference; GPU rental and owned servers: an open model of the same size on the chosen hardware); every GPU profile with the reason it was or was not chosen and its 10-year cost for owning and for renting; requests, tokens and peak load per application; the pooled need, GPUs and servers year by year.
+- *4 · Bill of materials*: what each option acquires, in quantities only, for a year chosen by the user (by default the peak year, the year with the most GPUs needed): tokens by model size and per-unit API volumes for the API; reserved and on-demand GPU-hours, staff and licences for GPU rental; servers bought, licences, maintenance, staff, energy and colocation kW for owning; the data centre built and its maintenance for the own data centre. Lines in italics show what is in place that year (servers installed, GPUs rented at the peak, data-centre capacity).
+- *5 · Costs*: the comparison, and every bill-of-materials line × its unit price = its cost.
+
+The engine records each cost as a bill-of-materials line (quantity, unit, unit price, cost) at the point where it computes it. A test checks, for every option and year of several example portfolios and policies, that the lines add up to the yearly cost and to each cost item, so the bill of materials and the costs cannot drift apart. Some lines are allowances, a share of another line (network, storage and security equipment: 15% of servers bought; cloud overhead: 10% of rental; facility maintenance: 5% of the build). The bill of materials for every year is in the full calculation download (file 8) and as its own CSV.
+
 The token layers follow the structure of the NVIDIA AI Tokenomics worksheet [S01], with two corrections: input and output tokens are kept separate, because they load the hardware differently [S07], and the system prompt is added to input before cache savings are removed.
 
 ## 3. Inputs

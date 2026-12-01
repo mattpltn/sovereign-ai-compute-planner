@@ -1012,3 +1012,23 @@ def test_agents_default_to_medium_reasoning_v0923():
     rl = _opts(big, {"ag": {"start_year": 1, "growth": 0}}, iso="IND")["total"]["base"]
     assert rl["rental_floor_gpus"] == 8
     assert rl["pv"]["GPU-as-a-service"] > r["pv"]["GPU-as-a-service"]
+def test_bill_of_materials_reconciles_v0100():
+    """Every cost is a bill-of-materials line, quantity x unit price: lines add up to each part and each yearly cost."""
+    from engine.archetypes import example_portfolio
+    for iso, fin in (("GTM", {}), ("IND", {"gpu_rental_mode": "reserved", "idle_sharing_share": 0.3}),
+                     ("LAO", {"server_end_policy": "sell", "software_stack": "open_source"}),
+                     ("KEN", {"gpu_rental_reference": "neocloud", "server_end_policy": "keep"})):
+        c = dict(COUNTRIES_[iso], iso3=iso)
+        lst, _ = example_portfolio(c)
+        apps = [dict(a, uid=f"a{i}") for i, a in enumerate(lst)]
+        meta = {a["uid"]: {"start_year": a.get("start_year", 1), "growth": a.get("growth", 0)} for a in apps}
+        o = _opts(apps, meta, iso=iso, finance=fin)
+        for key, res in [("total", o["total"])] + list(o["apps"].items()):
+            b = res["base"]
+            for opt, yearly in b["yearly"].items():
+                for y, v in yearly.items():
+                    lines = b["bom"][opt].get(y, [])
+                    assert sum(l["cost"] for l in lines) == pytest.approx(v, rel=1e-9, abs=1e-6), (iso, key, opt, y)
+                    for part, pv_ in (b["yearly_parts"].get(opt, {}).get(y) or {}).items():
+                        got = sum(l["cost"] for l in lines if l["part"] == part)
+                        assert got == pytest.approx(pv_, rel=1e-9, abs=1e-6), (iso, key, opt, y, part)

@@ -376,8 +376,55 @@ apps_panel = ui.nav_panel(
     ),
 )
 
+YEAR_CHOICES = {"peak": "Peak year", **{str(y): f"Year {y}" for y in range(1, 11)}}
+
+sizing_panel = ui.nav_panel(
+    "3 · Sizing",
+    ui.output_ui("warnings_sz"),
+    ui.output_ui("answer_line"),
+    ui.h4("1 · Where each application runs", class_="sec"),
+    ui.card(ui.card_header("Model and GPUs per application, by option"), ui.output_ui("sz_grid"),
+            ui.p("Model sizes are set per application type (Evidence tab) and can be changed per application in step 2. "
+                 "API: the model priced by the API reference in Setup. GPU rental and owned servers run an open model of "
+                 "the same size on the hardware chosen below. Owned servers are shared by all applications. GPUs rented: "
+                 "the peak fleet in the application's first year; on demand, fewer are billed most hours.", class_="hint")),
+    ui.h4("2 · Hardware choice", class_="sec"),
+    ui.card(ui.card_header("Every GPU profile, why it was or was not chosen (portfolio, 10-year present value)"),
+            ui.output_ui("sz_hw")),
+    ui.h4("3 · Workload behind the sizing", class_="sec"),
+    ui.card(ui.card_header("Requests, tokens and peak load per application"), ui.output_ui("tokens_panel")),
+    ui.h4("4 · Pooled sizing by year", class_="sec"),
+    ui.card(ui.card_header("Peak need, GPUs and servers, year by year (portfolio)"), ui.output_ui("sz_years")),
+)
+
+bom_panel = ui.nav_panel(
+    "4 · Bill of materials",
+    ui.output_ui("answer_line_bom"),
+    ui.layout_columns(
+        ui.input_select("bom_year", "Year shown", YEAR_CHOICES, selected="peak"),
+        ui.output_ui("bom_spec"),
+        col_widths=[3, 9]),
+    ui.p("What each option acquires, in quantities. Prices are in step 5: each cost there is one of these lines times a "
+         "unit price.", class_="hint"),
+    ui.layout_columns(
+        ui.card(ui.card_header("API"), ui.output_ui("bom_api")),
+        ui.card(ui.card_header("GPU rental"), ui.output_ui("bom_rent")),
+        col_widths=[6, 6]),
+    ui.layout_columns(
+        ui.card(ui.card_header("Own + colocation"), ui.output_ui("bom_colo")),
+        ui.card(ui.card_header("Own + own data centre"), ui.output_ui("bom_own")),
+        col_widths=[6, 6]),
+    ui.card(ui.card_header("Servers installed by year (owned options, shared by all applications)"),
+            ui.output_plot("chart_fleet", height="280px"), ui.output_ui("fleet_note")),
+    ui.card(ui.card_header("Download"),
+            ui.layout_columns(
+                ui.div(ui.download_button("dl_bom", "Bill of materials, every year (CSV)", class_="w-100"),
+                       ui.p("One row per option, year and line: quantity, unit, unit price and cost.", class_="hint")),
+                col_widths=[4])),
+)
+
 results_panel = ui.nav_panel(
-    "3 · Results",
+    "5 · Costs",
     ui.output_ui("warnings"),
     ui.output_ui("answer"),
     ui.h4("1 · 10-year cost of the portfolio, four ways", class_="sec"),
@@ -401,15 +448,13 @@ results_panel = ui.nav_panel(
                  "If the government owns or rents GPUs for other applications, this work runs on their spare capacity at no "
                  "extra cost.",
                  class_="hint")),
-    ui.h4("3 · What owning means", class_="sec"),
-    ui.layout_columns(
-        ui.card(ui.card_header("Servers installed by year (owned options, shared by all applications)"),
-                ui.output_plot("chart_fleet", height="280px"), ui.output_ui("fleet_note")),
-        ui.card(ui.card_header("Where the money goes when owning (10-year present value)"), ui.output_ui("owned_parts")),
-        col_widths=[6, 6]),
+    ui.h4("3 · Where the money goes", class_="sec"),
+    ui.card(ui.card_header("Owned options and GPU rental by item (10-year present value)"), ui.output_ui("owned_parts")),
+    ui.h4("4 · From quantities to costs", class_="sec"),
+    ui.card(ui.card_header("Quantity × unit price, by option (year selected in the bill of materials)"),
+            ui.output_ui("cost_lines")),
     ui.output_ui("footnote"),
     ui.accordion(
-        ui.accordion_panel("For specialists: tokens and sizing factors behind the figures", ui.output_ui("tokens_panel")),
         ui.accordion_panel("Details: assumptions used", ui.output_table("assumptions")),
         ui.accordion_panel("Details: year by year (portfolio, not discounted)", ui.output_table("yearly")),
         open=False),
@@ -420,7 +465,8 @@ results_panel = ui.nav_panel(
                    ui.p("The 10-year cost of each application and of the portfolio under the four options.", class_="hint")),
             ui.div(ui.download_button("dl_detail", "Full calculation (ZIP)", class_="w-100"),
                    ui.p("Every step: inputs, requests and tokens by year, GPUs, servers, kW and energy by year, "
-                        "yearly costs by item, and every assumption used, with a README.", class_="hint")),
+                        "the bill of materials, yearly costs by item, and every assumption used, with a README.",
+                        class_="hint")),
             ui.div(ui.download_button("dl_scenario", "Save scenario (JSON)", class_="w-100"),
                    ui.input_file("ul_scenario", None, accept=[".json"], button_label="Load scenario",
                                  placeholder="scenario.json")),
@@ -452,10 +498,10 @@ saved_panel = ui.nav_panel(
 )
 
 app_ui = ui.page_navbar(
-    setup_panel, apps_panel, results_panel, evidence_panel, saved_panel,
+    setup_panel, apps_panel, sizing_panel, bom_panel, results_panel, evidence_panel, saved_panel,
     title="Sovereign AI Compute Planner",
     header=ui.TagList(ui.tags.style(CSS), ui.tags.script(SAVE_JS)),
-    footer=ui.div("v0.9.23 draft · planning-grade estimates · every default is sourced in the Evidence tab",
+    footer=ui.div("v0.10.0 draft · planning-grade estimates · every default is sourced in the Evidence tab",
                   class_="hint", style="text-align:center;padding:16px"),
     fillable=False,
 )
@@ -732,10 +778,17 @@ def server(input, output, session):
     # ---- results
     @render.ui
     def warnings():
+        return _warn_ui()
+
+    @render.ui
+    def warnings_sz():
+        return _warn_ui()
+
+    def _warn_ui():
         _, notes = country()
         msgs = list(notes)
         if not apps.get():
-            msgs.append("Add applications in step 2 to see results.")
+            msgs.append("Add applications in step 2 to see the sizing, the bill of materials and the costs.")
         if input.iso() == "XEX":
             msgs.append("Example country (fictional) selected in Setup.")
         if "fallback" in API_PROV:
@@ -774,6 +827,244 @@ def server(input, output, session):
         return ui.p(f'Colocation price used: ${cp["wholesale"]:,.0f} per kW of IT per month wholesale '
                     f'({cp["src"]}), x{small:g} for deployments under '
                     f'{D["colocation"]["small_deployment_kw"]["value"]:,.0f} kW. Energy is paid on top.', class_="hint")
+
+    # ---- v0.10.0: sizing and bill of materials
+    SIZE_LONG = {"S": "Small (~8B)", "M": "Medium (~70B)", "R": "Medium reasoning (~120B)", "L": "Large reasoning (~670B)"}
+    GPU_SHORT = {"P0": "H100", "P1": "H200", "P3": "B200", "P4": "B300", "P2": "GB300 rack"}
+
+    def _short_answer():
+        if not apps.get():
+            return None
+        r = opt()["total"]
+        pv, best = r["base"]["pv"], r["cheapest"]
+        return ui.div(ui.tags.b(f"Cheapest over 10 years: {OPT_SHORT[best]}, {usd(pv[best])}. "),
+                      "Full comparison in step 5 · Costs.", class_="hint",
+                      style="background:#f1f5f9;border-radius:6px;padding:8px 12px;margin:8px 0")
+
+    @render.ui
+    def answer_line():
+        return _short_answer()
+
+    @render.ui
+    def answer_line_bom():
+        return _short_answer()
+
+    def _model_name(cls, kind):
+        names = D["model_names"]
+        if kind == "hosted":
+            return names["hosted"][cls]
+        ref = opt()["total"]["base"]["api_reference"]
+        return names["api"].get(ref, names["api"]["hyperscaler"])[cls]
+
+    def _cls(a):
+        t = A()[a["type"]]
+        return (a.get("model_class") or t.get("model_class")) if is_llm(t) else None
+
+    @render.ui
+    def sz_grid():
+        if not apps.get():
+            return None
+        o_ = opt()
+        nm = _names()
+        tb = o_["total"]["base"]
+        own_hw = tb["hardware_name"]
+        rows = []
+        for uid, res in o_["apps"].items():
+            a = nm.get(uid)
+            if not a:
+                continue
+            b, cls = res["base"], _cls(a)
+            y0 = a.get("start_year", 1)
+            rented = b["sizing"].get(y0, b["sizing"][1]).get("gpus_rented", 0)
+            gpu = GPU_SHORT.get(b.get("rental_hardware"), b.get("rental_hardware"))
+            if cls:
+                api = _model_name(cls, "api")
+                hosted = _model_name(cls, "hosted")
+                rent = f"{hosted} on {rented} × {gpu}" if rented else "spare capacity of other GPUs"
+                own = f"{hosted} on the shared {GPU_SHORT.get(tb['hardware'], own_hw)} servers"
+            else:
+                t = A()[a["type"]]
+                ap = processing_for(a, t)[1] or {}
+                api = (f'cloud API, ${ap["base"]:g} {ap.get("unit", "per unit")}' if ap.get("available", True) and "base" in ap
+                       else "no API: rented GPUs")
+                rent = f"{rented} × {gpu}" if rented else "spare capacity of other GPUs"
+                own = f"the shared {GPU_SHORT.get(tb['hardware'], own_hw)} servers"
+            rows.append(ui.tags.tr(ui.tags.td(a["name"]), ui.tags.td(SIZE_LONG.get(cls, "GPU work, no language model")),
+                                   ui.tags.td(api), ui.tags.td(rent), ui.tags.td(own)))
+        servers = max(f["servers"] for f in tb["fleet"].values())
+        rented = max(s_["gpus_rented"] for s_ in tb["sizing"].values())
+        rows.append(ui.tags.tr(ui.tags.td(ui.tags.b("Portfolio, shared")), ui.tags.td(""),
+                               ui.tags.td(f'{tb["api_reference"].replace("_", " ")} prices'),
+                               ui.tags.td(f'up to {rented} × {GPU_SHORT.get(tb["rental_hardware"], tb["rental_hardware"])} '
+                                          f'({tb["rental_reference"]}, {tb["rental_mode"].replace("_", " ")})'),
+                               ui.tags.td(f'up to {servers} × {own_hw}'), style="border-top:2px solid #cbd5e1"))
+        return ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
+            "Application", "Model size", "API", "GPU rental", "Own (colocation or own data centre)")])),
+            ui.tags.tbody(*rows), class_="table table-sm")
+
+    @render.ui
+    def sz_hw():
+        if not apps.get():
+            return None
+        tb = opt()["total"]["base"]
+        rows = []
+        for c_ in tb.get("hardware_candidates", []):
+            own = (ui.tags.b(f'{usd(c_["own_pv"])} ✓ chosen') if c_["own_chosen"] and c_["own_pv"] is not None
+                   else usd(c_["own_pv"]) if c_["own_pv"] is not None else ui.span(c_["own_reason"], class_="hint"))
+            rent = (ui.tags.b(f'{usd(c_["rent_pv"])} ✓ chosen') if c_["rent_chosen"] and c_["rent_pv"] is not None
+                    else usd(c_["rent_pv"]) if c_["rent_pv"] is not None else ui.span(c_["rent_reason"], class_="hint"))
+            rows.append(ui.tags.tr(ui.tags.td(c_["name"]), ui.tags.td(own), ui.tags.td(rent)))
+        return ui.div(
+            ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
+                "GPU profile", "Owning: lower of colocation and own data centre", "GPU rental")])),
+                ui.tags.tbody(*rows), class_="table table-sm"),
+            ui.p("Owning takes the profile with the lowest 10-year cost among those it can buy: weak or unknown grids and "
+                 "loads under 1 MW of IT are limited to air-cooled servers, and a profile must hold the largest model in "
+                 "use. GPU rental is chosen separately among all profiles, since rented GPUs sit in the provider's data "
+                 "centre. A profile can be forced in Setup.", class_="hint"))
+
+    @render.ui
+    def sz_years():
+        if not apps.get():
+            return None
+        tb = opt()["total"]["base"]
+        rows = []
+        for y, s_ in tb["sizing"].items():
+            f_ = tb["fleet"][y]
+            use = s_["gpu_need"] / f_["capacity"] if f_["capacity"] else 0
+            rows.append(ui.tags.tr(*[ui.tags.td(v) for v in (
+                f"Year {y}", f'{sum(s_["peak_eq_tps"].values()):,.0f}', f'{s_["gpus"]:,.1f}', f'{f_["servers"]} ({f_["gpus"]} GPUs)',
+                f"{use:.0%}" if f_["capacity"] else "-", f'{s_["utilisation"]:.0%}',
+                f'{s_["gpus_rented"]}', f'{s_.get("gpu_hours_billed", 0):,.0f}', f'{f_["gpus"] * tb["kw_per_gpu"]:,.0f}')]))
+        return ui.div(
+            ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
+                "Year", "Peak equivalent tokens/s", "GPUs needed (year-1 GPUs)", "Servers owned",
+                "Used at peak", "Average use", f'GPUs rented ({GPU_SHORT.get(tb["rental_hardware"], "")})',
+                "GPU-hours billed", "IT kW owned")])), ui.tags.tbody(*rows), class_="table table-sm"),
+            ui.p("GPUs needed are in year-1 GPUs: a GPU bought later does more work (compute gain in Setup), so fewer are "
+                 "bought. Average use is busy GPU-hours over installed GPU-hours across the year.", class_="hint"))
+
+    def _bom_year(tb):
+        v = input.bom_year()
+        if v != "peak":
+            return int(v)
+        sz = tb["sizing"]
+        if any(s_["gpus"] for s_ in sz.values()):
+            return max(sz, key=lambda y: (sz[y]["gpus"], y))
+        return max(tb["yearly"]["API"], key=tb["yearly"]["API"].get)
+
+    def _fmt_qty(l):
+        if l["kind"] == "allowance":
+            what = l["unit"].replace("USD of ", "")
+            return f'{l["unit_price"]:.0%} of {what}', ""
+        v, u = l["qty"], l["unit"]
+        if u == "million tokens":
+            return (f"{v / 1e6:,.2f} trillion" if v >= 1e6 else f"{v / 1e3:,.1f} billion" if v >= 1e3
+                    else f"{v:,.1f} million"), "tokens"
+        if u in ("FTE", "GPU-years"):
+            return f"{v:,.2f}", u
+        return f"{v:,.0f}", u
+
+    def _bom_table(o):
+        if not apps.get():
+            return None
+        tb = opt()["total"]["base"]
+        y = _bom_year(tb)
+        lines = tb["bom"][o].get(y, [])
+        if not lines and not tb["fleet"][y]["servers"]:
+            return ui.p(f"Nothing to acquire in year {y}.", class_="hint")
+        rows = [ui.tags.tr(ui.tags.td(l["item"]), ui.tags.td(_fmt_qty(l)[0], style="text-align:right"),
+                           ui.tags.td(_fmt_qty(l)[1])) for l in lines]
+        # What is in place that year (not a cost line): installed servers, rented fleet, data centre capacity
+        f_, s_ = tb["fleet"][y], tb["sizing"][y]
+        stock = []
+        if o.startswith("Owned") and f_["servers"]:
+            stock.append((f'Installed: {tb["hardware_name"]}', f'{f_["servers"]}',
+                          f'server{"s" if f_["servers"] != 1 else ""} ({f_["gpus"]} GPUs, '
+                          f'{f_["gpus"] * tb["kw_per_gpu"]:,.0f} kW of IT)'))
+        if o == "Owned + own data centre" and tb["design_it_kw"]:
+            stock.append(("In place: own data centre", f'{tb["design_it_kw"]:,.0f}',
+                          f'kW of IT ({tb["design_it_kw"] * tb["pue"]:,.0f} kW with cooling)'))
+        if o == "GPU-as-a-service" and s_.get("gpus_rented"):
+            stock.append((f'Rented at the peak: {tb["rental_hardware_name"]}', f'{s_["gpus_rented"]}', "GPUs"))
+        rows = [ui.tags.tr(ui.tags.td(ui.tags.i(a)), ui.tags.td(ui.tags.i(b), style="text-align:right"),
+                           ui.tags.td(ui.tags.i(c))) for a, b, c in stock] + rows
+        return ui.div(ui.p(f"Year {y}" + (" (peak)" if input.bom_year() == "peak" else "")
+                           + ". In italics: what is in place that year; the other lines are acquired or paid that year.",
+                           class_="hint"),
+                      ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in ("Item", "Quantity", "Unit")])),
+                                    ui.tags.tbody(*rows), class_="table table-sm"))
+
+    @render.ui
+    def bom_api():
+        return _bom_table("API")
+
+    @render.ui
+    def bom_rent():
+        return _bom_table("GPU-as-a-service")
+
+    @render.ui
+    def bom_colo():
+        return _bom_table("Owned + colocation")
+
+    @render.ui
+    def bom_own():
+        return _bom_table("Owned + own data centre")
+
+    @render.ui
+    def bom_spec():
+        if not apps.get():
+            return None
+        tb = opt()["total"]["base"]
+        return ui.p(ui.tags.b("Owned servers: "), f'{tb["hardware_name"]}, {tb["gpus_per_server"]} GPUs per server, '
+                    f'{tb["kw_per_gpu"]:g} kW per GPU, {tb["cooling"]} cooling, PUE {tb["pue"]:.2f}. ',
+                    ui.tags.b("GPU rental: "), f'{tb["rental_hardware_name"]}, {tb["rental_reference"]}, '
+                    f'{tb["rental_mode"].replace("_", " ")}, rented by {tb["rental_unit_gpus"]} GPU'
+                    f'{"s" if tb["rental_unit_gpus"] > 1 else ""}. ',
+                    ui.tags.b("API: "), f'{tb["api_reference"].replace("_", " ")} prices.', class_="hint")
+
+    @render.ui
+    def cost_lines():
+        if not apps.get():
+            return None
+        tb = opt()["total"]["base"]
+        y = _bom_year(tb)
+        out = []
+        for o in OPTIONS:
+            lines = tb["bom"][o].get(y, [])
+            rows = []
+            for l in lines:
+                q, u = _fmt_qty(l)
+                up = (f'{l["unit_price"]:.0%}' if l["kind"] == "allowance" else
+                      f'${l["unit_price"]:,.4f}' if abs(l["unit_price"]) < 1 else f'${l["unit_price"]:,.2f}')
+                rows.append(ui.tags.tr(ui.tags.td(l["item"]), ui.tags.td(q, style="text-align:right"), ui.tags.td(u),
+                                       ui.tags.td(up, style="text-align:right"),
+                                       ui.tags.td(usd(l["cost"]), style="text-align:right")))
+            rows.append(ui.tags.tr(ui.tags.td(ui.tags.b(f"Total, year {y}")), ui.tags.td(""), ui.tags.td(""), ui.tags.td(""),
+                                   ui.tags.td(ui.tags.b(usd(tb["yearly"][o][y])), style="text-align:right")))
+            out.append(ui.accordion_panel(f'{OPT_SHORT[o]}: {usd(tb["yearly"][o][y])} in year {y}',
+                       ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
+                           "Item", "Quantity", "Unit", "Unit price", "Cost")])), ui.tags.tbody(*rows),
+                           class_="table table-sm")))
+        return ui.div(ui.accordion(*out, open=False),
+                      ui.p("Costs of that year in US dollars, before discounting. Unit prices already include the price "
+                           "decline for that year, the scenario multipliers and any negotiated discount; per-token prices "
+                           "are per million tokens. Each total equals the year's cost in the year-by-year table.",
+                           class_="hint"))
+
+    def _bom_frame():
+        tb = opt()["total"]["base"]
+        return pd.DataFrame([{"option": o, "year": y, "part": l["part"], "item": l["item"], "quantity": l["qty"],
+                              "unit": l["unit"], "unit_price_usd": l["unit_price"], "cost_usd": l["cost"],
+                              "kind": l["kind"]}
+                             for o in OPTIONS for y, ls in tb["bom"][o].items() for l in ls])
+
+    @render.download(filename="bill_of_materials.csv")
+    def dl_bom():
+        if not apps.get():
+            yield "No applications\n"
+            return
+        yield _bom_frame().to_csv(index=False)
 
     @render.ui
     def answer():
@@ -1094,8 +1385,9 @@ def server(input, output, session):
         sz = b["sizing"][H]
         short = {"S": "Small", "M": "Medium", "R": "Medium reasoning", "L": "Large"}
         eff = ", ".join(f'{short[c]} {sz["eff_tps"][c]:,.0f}' for c in ("S", "M", "R", "L"))
-        pr = ", ".join(f'{size[c].split(" ")[0]} ${API_PRICES[c]["input"]:g} in / ${API_PRICES[c]["output"]:g} out'
-                       for c in ("S", "M", "R", "L"))
+        used = b["api_prices_used"]
+        pr = ", ".join(f'{short[c]} ${used[c]["input"]:g} in / ${used[c]["output"]:g} out'
+                       for c in ("S", "M", "R", "L") if c in used)
         hw = {h["id"]: h["name"] for h in CAT["hardware"]}[b["hardware"]]
         fac = [
             f"Tokens per request include the system prompt, agent steps (calls per task) and a retry allowance (x{ARCH['staff_copilot']['retry']:g} for most types). "
@@ -1108,7 +1400,8 @@ def server(input, output, session):
             f"capacity with a factor of {sz['diversity']:.2f} on their summed peaks.",
             f"Throughput per GPU on {hw} at the chosen response speed, tokens/s: {eff} (InferenceX measurements; "
             "derived figures derated).",
-            f"API prices per million tokens: {pr} ({API_PROV}).",
+            f"API prices per million tokens, {b['api_reference'].replace('_', ' ')} reference (Setup): {pr}. "
+            f"Open-market prices: {API_PROV}.",
             f"Portfolio in year {H}: {big(sz['annual_eq_m'] * 1e6)} equivalent tokens per year, {sz['gpus']} GPUs at the busiest hour.",
         ]
         return ui.div(
@@ -1340,6 +1633,7 @@ def server(input, output, session):
             if isinstance(v, dict) and "value" in v:
                 rows.append((f"default.{k}", v["value"], v.get("source", "")))
         files["7_assumptions.csv"] = csv([{"item": k, "value": v, "source": s_} for k, v, s_ in rows])
+        files["8_bill_of_materials.csv"] = _bom_frame().to_csv(index=False)
         files["README.txt"] = """Sovereign AI Compute Planner - full calculation
 Base prices, the adoption scenario chosen in Setup, US dollars, present value at the discount rate shown in 7_assumptions.csv.
 
@@ -1375,6 +1669,10 @@ Base prices, the adoption scenario chosen in Setup, US dollars, present value at
                                night_share_value when idle hours are shared.
 6_options_per_application.csv  Each application priced alone, and the portfolio priced together.
 7_assumptions.csv              Every price, factor and default used, with its source ID (see the methodology).
+8_bill_of_materials.csv        What each option acquires, year by year, one row per line: quantity, unit, unit price
+                               (after that year's price decline, scenario multipliers and discounts) and cost =
+                               quantity x unit price. kind = allowance: a share of another line (quantity in USD, unit
+                               price = the share). The lines of an option and year add up to its yearly cost in file 5.
 """
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
