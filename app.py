@@ -440,7 +440,6 @@ results_panel = ui.nav_panel(
                      "dollars, present value, rounded to the dollar.",
                      class_="hint")),
         col_widths=[7, 5]),
-    ui.card(ui.card_header("What moves the ranking (portfolio, 10-year present value)"), ui.output_ui("sensitivity")),
     ui.h4("2 · Cost per application", class_="sec"),
     ui.card(ui.card_header("10-year cost of each application if bought on its own, by option (present value)"),
             ui.output_ui("app_opts"),
@@ -501,7 +500,7 @@ saved_panel = ui.nav_panel(
     ui.card(ui.card_header("Saved versions (this browser)"), ui.output_ui("saved_list_ui")),
 )
 
-APP_VERSION = "0.11.9"
+APP_VERSION = "0.11.10"
 SCENARIO_SCHEMA = "0.9"  # layout of the saved scenario file, not the app version; loading ignores both fields
 
 app_ui = ui.page_navbar(
@@ -923,57 +922,6 @@ def server(input, output, session):
         return ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
             "Application", "Model size", "API", "GPU rental (application alone)", "Own (colocation or own data centre)")])),
             ui.tags.tbody(*rows), class_="table table-sm")
-
-    @render.ui
-    def sensitivity():
-        if not apps.get():
-            return None
-        t = opt()["total"]
-        sv = t.get("sensitivity")
-        if not sv:
-            return None
-        pv = t["base"]["pv"]
-        REF = {"hyperscaler": "hyperscaler in region", "open_market": "open market", "frontier": "frontier models"}
-        dref = sv["defaults"]["api_reference"]
-        api = " · ".join(f'{REF[r]} {usd(v)}' + (" (used)" if r == dref else "") for r, v in sv["api_reference"].items())
-        rows = []
-        for g, p_ in sv["compute_gain"].items():
-            best = min(p_, key=p_.get)
-            rows.append(ui.tags.tr(ui.tags.td(f"{g:.0%} a year" + (" (used)" if g == sv["defaults"]["compute_gain"] else "")),
-                                   *[ui.tags.td(usd(p_[o]), style="font-weight:700" if o == best else "") for o in OPTIONS]))
-        items = [ui.tags.li(ui.tags.b("API price reference: "), api + ". The API figure above uses the reference set in "
-                            "Setup; open-market prices are the cheapest providers of the same open models.")]
-        if sv.get("reserved") is not None:
-            items.append(ui.tags.li(ui.tags.b("GPU rental capacity: "),
-                f'{usd(pv["GPU-as-a-service"])} on demand assumes GPUs are there when the peak needs them. Large on-demand '
-                f'GPU capacity is often not available at short notice; reserving the peak fleet all year costs '
-                f'{usd(sv["reserved"])}.'))
-        grid = []
-        for ad, row in (sv.get("api_decline_grid") or {}).items():
-            for g, p_ in row.items():
-                best = min(p_, key=p_.get)
-                used = ad == sv["defaults"]["api_decline"] and g == sv["defaults"]["compute_gain"]
-                grid.append(ui.tags.tr(ui.tags.td(f"{ad:.0%}"), ui.tags.td(f"{g:.0%}" + (" (used)" if used else "")),
-                                       *[ui.tags.td(usd(p_[o]), style="font-weight:700" if o == best else "") for o in OPTIONS]))
-        be = sv.get("break_even_api_decline")
-        if be is not None:
-            items.append(ui.tags.li(ui.tags.b("API price decline: "),
-                f'the API is the cheapest option only if its prices fall more than {be:.1%} a year (set in Setup: '
-                f'{sv["defaults"]["api_decline"]:.0%}), with the other settings as they are.'))
-        else:
-            items.append(ui.tags.li(ui.tags.b("API price decline: "), "the API is not the cheapest option at any decline up to 90% a year."))
-        return ui.div(ui.tags.ul(*items),
-                      ui.p(ui.tags.b("API price decline and compute gain "),
-                           "(both set in Setup; they are different assumptions and are not merged):", style="margin:6px 0 2px"),
-                      ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("API decline a year"), ui.tags.th("Compute gain a year"),
-                                                             *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
-                                    ui.tags.tbody(*grid), class_="table table-sm"),
-                      ui.p(ui.tags.b("Compute gain "), "(work per dollar of hardware bought or rented later; Setup):",
-                           style="margin:6px 0 2px"),
-                      ui.tags.table(ui.tags.thead(ui.tags.tr(ui.tags.th("Gain"), *[ui.tags.th(OPT_SHORT[o]) for o in OPTIONS])),
-                                    ui.tags.tbody(*rows), class_="table table-sm"),
-                      ui.p("Each line changes one assumption; the hardware stays as chosen. Compute gain lowers GPU rental "
-                           "and owning, not the API, whose prices have their own yearly decline.", class_="hint"))
 
     @render.ui
     def sz_hw():
