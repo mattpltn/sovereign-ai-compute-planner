@@ -7,6 +7,10 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.10] - 2026-12-02
+### Removed
+- The "What moves the ranking" section at the end of the Costs tab (API price references, compute gain rows, the API decline by compute gain grid, reserved-peak cost). The user can change the inputs in Setup to see the same results. The headline keeps the API break-even decline and the rental cost at 0% compute gain, and the documentation site still shows the full set for the worked example.
+
 ## [0.11.9] - 2026-12-01
 ### Changed
 - The H100 rental profile (P0) now prices the neocloud at $3.10 an hour (Silicon Data H100 index, 1 December 2026, S133) instead of $2.00, and carries its own hyperscaler rates ($4.43 reserved, $7.12 on demand, the AWS and Azure list prices). The default hyperscaler results do not change; neocloud results with the H100 profile rise by about 55%. The hardware profile gains an optional `gpu_hour_usd_hyperscaler` field.
