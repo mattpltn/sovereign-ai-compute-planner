@@ -1165,3 +1165,15 @@ def test_h100_profile_prices_neocloud_and_hyperscaler_separately_v0119():
     nc = _eval(apps, meta, "P0", finance={"gpu_rental_reference": "neocloud"})
     assert round(hs["gpu_hour"], 3) == 4.432 and round(hs["gpu_hour_on_demand"], 2) == 7.12
     assert round(nc["gpu_hour"], 2) == 3.10 and round(nc["gpu_hour_on_demand"], 2) == 3.10
+
+
+def test_yearly_cost_groups_add_up_to_each_yearly_cost_v01111():
+    """The chart's cost groups cover every recorded item: for each option and year they sum to the yearly cost."""
+    from engine.options import yearly_by_group
+    for apps, meta in ((APPS3, META3), ([dict(COP, uid="cop", volume=40000)], FLAT)):
+        b = _opts(apps, meta)["total"]["base"]
+        for o in b["yearly"]:
+            g = yearly_by_group(b, o)
+            assert all(abs(v) < 1e-6 for v in g["Other"].values()), (o, "an item has no group")
+            for y, total in b["yearly"][o].items():
+                assert sum(g[k][y] for k in g) == pytest.approx(total, rel=1e-9, abs=1e-6), (o, y)

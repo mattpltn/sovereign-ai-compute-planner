@@ -662,3 +662,36 @@ def _break_even_api_decline(pv, run):
 def with_no_placement(p):
     """All applications in one pool: placement does not apply in the options view."""
     return dataclasses.replace(p, class_to_tier={c: POOL for c in (1, 2, 3, 4)})
+
+
+# Cost items grouped for the yearly cost chart (v0.11.11). Every item the engine records falls in one group, so the
+# groups of a year add up to that year's cost; an item not listed here goes to "Other".
+COST_GROUPS = (
+    ("Hardware", ("gpu_servers", "network_storage_security", "resale")),
+    ("Facility", ("colocation", "facility_build", "maintenance_facility")),
+    ("Energy", ("energy",)),
+    ("Staff", ("staff",)),
+    ("Software and maintenance", ("software", "maintenance_gpu", "cloud_overhead")),
+    ("Rental or API", ("rental",)),
+)
+
+
+def yearly_by_group(b: dict, option: str) -> dict:
+    """Yearly cost of one option split into COST_GROUPS (not discounted): {group: {year: usd}}.
+
+    The API has no item breakdown: its yearly cost is all "Rental or API".
+    """
+    parts = (b.get("yearly_parts") or {}).get(option) or {}
+    out = {g: {} for g, _ in COST_GROUPS}
+    out["Other"] = {}
+    where = {k: g for g, ks in COST_GROUPS for k in ks}
+    for y, total in b["yearly"][option].items():
+        items = parts.get(y)
+        for g in out:
+            out[g][y] = 0.0
+        if not items:
+            out["Rental or API"][y] = total
+            continue
+        for k, v in items.items():
+            out[where.get(k, "Other")][y] += v
+    return out
