@@ -7,6 +7,13 @@ Every change to the model, defaults or sources must also update `docs/METHODOLOG
 
 ## [Unreleased]
 
+## [0.11.11] - 2026-12-02
+### Added
+- A chart on the Costs tab, "How the cost spreads over ten years": one panel per option, stacked bars by year and by type (hardware, facility, energy, staff, software and maintenance, rental or API), not discounted, same scale in every panel. The engine gains `yearly_by_group` and a test that the groups add up to each yearly cost.
+
+### Removed
+- The "From quantities to costs" table on the Costs tab (quantity × unit price for a chosen year). The bill of materials tab and its CSV download keep every line.
+
 ## [0.11.10] - 2026-12-02
 ### Removed
 - The "What moves the ranking" section at the end of the Costs tab (API price references, compute gain rows, the API decline by compute gain grid, reserved-peak cost). The user can change the inputs in Setup to see the same results. The headline keeps the API break-even decline and the rental cost at 0% compute gain, and the documentation site still shows the full set for the worked example.

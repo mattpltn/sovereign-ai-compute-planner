@@ -453,9 +453,12 @@ results_panel = ui.nav_panel(
                  class_="hint")),
     ui.h4("3 · Where the money goes", class_="sec"),
     ui.card(ui.card_header("Owned options and GPU rental by item (10-year present value)"), ui.output_ui("owned_parts")),
-    ui.h4("4 · From quantities to costs", class_="sec"),
-    ui.card(ui.card_header("Quantity × unit price, by option (year selected in the bill of materials)"),
-            ui.output_ui("cost_lines")),
+    ui.h4("4 · How the cost spreads over ten years", class_="sec"),
+    ui.card(ui.card_header("Cost by year and by type, one panel per option (not discounted)"),
+            ui.output_plot("chart_years", height="340px"),
+            ui.p("Same scale in every panel. Years are not discounted, so the totals differ from the present values above. "
+                 "Owned hardware is bought in year 1 and again for growth and refresh; resale lowers the hardware bar.",
+                 class_="hint")),
     ui.output_ui("footnote"),
     ui.accordion(
         ui.accordion_panel("Details: assumptions used", ui.output_table("assumptions")),
@@ -1044,35 +1047,6 @@ def server(input, output, session):
                     f'{"s" if tb["rental_unit_gpus"] > 1 else ""}. ',
                     ui.tags.b("API: "), f'{tb["api_reference"].replace("_", " ")} prices.', class_="hint")
 
-    @render.ui
-    def cost_lines():
-        if not apps.get():
-            return None
-        tb = opt()["total"]["base"]
-        y = _bom_year(tb)
-        out = []
-        for o in OPTIONS:
-            lines = tb["bom"][o].get(y, [])
-            rows = []
-            for l in lines:
-                q, u = _fmt_qty(l)
-                up = (f'{l["unit_price"]:.0%}' if l["kind"] == "allowance" else
-                      f'${l["unit_price"]:,.4f}' if abs(l["unit_price"]) < 1 else f'${l["unit_price"]:,.2f}')
-                rows.append(ui.tags.tr(ui.tags.td(l["item"]), ui.tags.td(q, style="text-align:right"), ui.tags.td(u),
-                                       ui.tags.td(up, style="text-align:right"),
-                                       ui.tags.td(usd(l["cost"]), style="text-align:right")))
-            rows.append(ui.tags.tr(ui.tags.td(ui.tags.b(f"Total, year {y}")), ui.tags.td(""), ui.tags.td(""), ui.tags.td(""),
-                                   ui.tags.td(ui.tags.b(usd(tb["yearly"][o][y])), style="text-align:right")))
-            out.append(ui.accordion_panel(f'{OPT_SHORT[o]}: {usd(tb["yearly"][o][y])} in year {y}',
-                       ui.tags.table(ui.tags.thead(ui.tags.tr(*[ui.tags.th(h) for h in (
-                           "Item", "Quantity", "Unit", "Unit price", "Cost")])), ui.tags.tbody(*rows),
-                           class_="table table-sm")))
-        return ui.div(ui.accordion(*out, open=False),
-                      ui.p("Costs of that year in US dollars, before discounting. Unit prices already include the price "
-                           "decline for that year, the scenario multipliers and any negotiated discount; per-token prices "
-                           "are per million tokens. Each total equals the year's cost in the year-by-year table.",
-                           class_="hint"))
-
     def _bom_frame():
         tb = opt()["total"]["base"]
         return pd.DataFrame([{"option": o, "year": y, "part": l["part"], "item": l["item"], "quantity": l["qty"],
@@ -1139,6 +1113,52 @@ def server(input, output, session):
         ax.set_axisbelow(True)
         ax.set_ylim(0, max(pv.values()) / 1e6 * 1.15)
         fig.subplots_adjust(left=0.1, right=0.98, top=0.95, bottom=0.12)
+        return fig
+
+    @render.plot(alt="Cost by year and by type, one panel per option")
+    def chart_years():
+        import matplotlib.pyplot as plt
+        from engine.options import COST_GROUPS, yearly_by_group
+        if not apps.get():
+            return None
+        b = opt()["total"]["base"]
+        colors = {"Hardware": "#0072B2", "Facility": "#56B4E9", "Energy": "#E69F00", "Staff": "#009E73",
+                  "Software and maintenance": "#CC79A7", "Rental or API": "#D55E00", "Other": "#999999"}
+        names = {"API": "API", "GPU-as-a-service": "GPU rental", "Owned + colocation": "Own, colocation",
+                 "Owned + own data centre": "Own, own DC"}
+        fig, axes = plt.subplots(1, len(OPTIONS), figsize=(9.5, 3.3), sharey=True)
+        years = sorted(b["yearly"][OPTIONS[0]])
+        top = 0.0
+        used = []
+        for ax, o in zip(axes, OPTIONS):
+            groups = yearly_by_group(b, o)
+            pos, neg = {y: 0.0 for y in years}, {y: 0.0 for y in years}
+            for g in [g for g, _ in COST_GROUPS] + ["Other"]:
+                vals = [groups[g][y] for y in years]
+                if not any(abs(v) > 0.5 for v in vals):
+                    continue
+                if g not in used:
+                    used.append(g)
+                base = [pos[y] if v >= 0 else neg[y] for y, v in zip(years, vals)]
+                ax.bar(years, vals, bottom=base, width=0.75, color=colors[g], label=g, lw=0)
+                for y, v in zip(years, vals):
+                    (pos if v >= 0 else neg)[y] += v
+            top = max(top, max(pos.values()))
+            total = sum(b["yearly"][o].values())
+            ax.set_title(f"{names[o]}\n{usd(total)}", fontsize=8, fontweight="bold" if o == opt()["total"]["cheapest"] else "normal")
+            ax.set_xticks(years)
+            ax.tick_params(labelsize=6.5, length=2)
+            ax.spines[["top", "right"]].set_visible(False)
+            ax.grid(axis="y", color="#e5e7eb", lw=0.6)
+            ax.set_axisbelow(True)
+        axes[0].yaxis.set_major_formatter(lambda v, _: f"${v / 1e6:g}M")
+        axes[0].set_ylim(top=top * 1.08)
+        axes[0].set_xlabel("")
+        used = [g for g in [g for g, _ in COST_GROUPS] + ["Other"] if g in used]
+        handles = [plt.Rectangle((0, 0), 1, 1, color=colors[g]) for g in used]
+        fig.legend(handles, used, loc="lower center", ncol=len(used), fontsize=7, frameon=False)
+        fig.text(0.5, 0.13, "Year", ha="center", fontsize=7)
+        fig.subplots_adjust(left=0.07, right=0.99, top=0.84, bottom=0.30, wspace=0.08)
         return fig
 
     @render.ui
